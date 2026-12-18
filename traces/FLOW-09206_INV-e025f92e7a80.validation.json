@@ -1,0 +1,85 @@
+{
+  "investigation_id": "INV-e025f92e7a80",
+  "case_id": "FLOW-09206",
+  "passed": false,
+  "traceable": false,
+  "required_tools_completed": true,
+  "checks": [
+    {
+      "check": "Trace structure",
+      "passed": true,
+      "detail": "15 events from one investigation, in time order"
+    },
+    {
+      "check": "Unique call IDs",
+      "passed": true,
+      "detail": "4 tool calls and 5 LLM calls, each with its own ID; every tool call links to the LLM reply that requested it"
+    },
+    {
+      "check": "Evidence IDs",
+      "passed": true,
+      "detail": "E1 = inspect_traffic (CALL-80d61c50), E2 = run_detector (CALL-02f75af0), E3 = explain_prediction (CALL-6b8badb5), E4 = retrieve_knowledge (CALL-70a017fd)"
+    },
+    {
+      "check": "Results preserved",
+      "passed": true,
+      "detail": "4 results stored in full, hashes match, schemas valid; 0 failed calls kept with their errors"
+    },
+    {
+      "check": "Cached results marked",
+      "passed": true,
+      "detail": "no cached results: every result came from running the tool in this investigation"
+    },
+    {
+      "check": "Required tools completed",
+      "passed": true,
+      "detail": "inspect_traffic: E1; run_detector: E2; explain_prediction: E3; retrieve_knowledge: E4"
+    },
+    {
+      "check": "Status consistent",
+      "passed": true,
+      "detail": "completed (agent finished), assessment written by the agent"
+    },
+    {
+      "check": "Assessment valid",
+      "passed": false,
+      "detail": [
+        "assessment is not valid: 1 validation error for AttackAssessment\nrests_on\n  Field required [type=missing, input_value={'case_id': 'FLOW-09206',...g if confirmed as DoS.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      ]
+    },
+    {
+      "check": "Cited evidence resolves",
+      "passed": true,
+      "detail": "3 observed values and 1 explanation (6 features in all) resolve to recorded results, with the right sign for each contribution"
+    },
+    {
+      "check": "Cited passages resolve",
+      "passed": true,
+      "detail": "1 of 1 passages were returned by the search they cite"
+    },
+    {
+      "check": "Totals consistent",
+      "passed": true,
+      "detail": "tool_calls 4, llm_calls 5, prompt_tokens 8980, completion_tokens 888, rejected_replies 0"
+    },
+    {
+      "check": "Grounding matches results",
+      "passed": false,
+      "detail": [
+        "the grounded justification differs from the one rebuilt from the recorded results"
+      ]
+    }
+  ],
+  "for_review": {
+    "numbers_not_in_evidence": [
+      {
+        "field": "observed_behaviour 1",
+        "number": "18.6"
+      },
+      {
+        "field": "observed_behaviour 2",
+        "number": "2.56"
+      }
+    ]
+  }
+}

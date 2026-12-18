@@ -1,0 +1,233 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-00442",
+  "investigation_id": "INV-14c74124ea9f",
+  "finished": "2026-12-17T10:30:12.751+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "certainty": "high",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-6a935ecf",
+    "predicted_class": "web",
+    "top_score": 0.9873,
+    "class_scores": {
+      "benign": 0.0007,
+      "bruteforce": 0.0002,
+      "dos": 0.0119,
+      "web": 0.9873
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The detector strongly classifies as web attack (0.9873) and explanation confirms features (http_status_error, GET method) support web attack over benign. Duration and packet counts are within benign ranges, but HTTP transaction depth and error indicate malicious intent.",
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E2": "run_detector",
+      "E3": "explain_prediction",
+      "E4": "retrieve_knowledge"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts web with score 0.9873 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-00442"
+      ],
+      "statement": "http_trans_depth = 2 (benign reference: 98% of benign flows: 0 to 1, median 0; unusual).",
+      "agent_note": "Depth of HTTP transaction (2) is deeper than typical benign flows (0-1), suggesting more complex interaction"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-00442"
+      ],
+      "statement": "http_status_error = 1 (benign reference: same value in 0.0% of benign flows; unusual).",
+      "agent_note": "Presence of HTTP error (1) is unusual for benign flows (0.0%)"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-00442"
+      ],
+      "statement": "duration = 29.1 (benign reference: 98% of benign flows: 0 to 994.6, median 2.171; within it).",
+      "agent_note": "Flow duration (29.1s) is within benign range (0-994.6s)"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "Detector's SHAP values show features that favor web attack",
+      "statement": "Explanation of class web on the web logit (before softmax); positive supports web, negative opposes it: supporting http_status_error = 1 (+2.286), is_GET_mthd = 1 (+1.269); opposing files_total_bytes = 274 (-1.199)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-d11a52d0",
+    "explained_class": "web",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "web logit (before softmax); positive supports web, negative opposes it",
+    "base_value": -0.681,
+    "target_logit": 5.112,
+    "other_features_total": 3.436,
+    "supporting": [
+      {
+        "feature": "http_status_error",
+        "value": 1,
+        "contribution": 2.286
+      },
+      {
+        "feature": "is_GET_mthd",
+        "value": 1,
+        "contribution": 1.269
+      }
+    ],
+    "opposing": [
+      {
+        "feature": "files_total_bytes",
+        "value": 274,
+        "contribution": -1.199
+      }
+    ],
+    "meaning": "Detector's SHAP values show features that favor web attack",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "OWASP-XSS-P1",
+      "evidence_id": "E4",
+      "call_id": "CALL-87b257b7",
+      "source_title": "OWASP Cross Site Scripting (XSS), Overview",
+      "source_reference": "https://community.owasp.org/attacks/xss/",
+      "passage": "Cross-Site Scripting (XSS) attacks are a type of injection, in which malicious scripts are injected into otherwise benign and trusted websites. XSS attacks occur when an attacker uses a web application to send malicious code, generally in the form of a browser side script, to a different end user. Flaws that allow these attacks to succeed are quite widespread and occur anywhere a web application uses input from a user within the output it generates without validating or encoding it.",
+      "how_it_relates": "Cross-Site Scripting is a web application attack; flow's features align with injection attempts"
+    },
+    {
+      "passage_id": "OWASP-XSS-P3",
+      "evidence_id": "E4",
+      "call_id": "CALL-87b257b7",
+      "source_title": "OWASP Cross Site Scripting (XSS), Description",
+      "source_reference": "https://community.owasp.org/attacks/xss/",
+      "passage": "Cross-Site Scripting (XSS) attacks occur when: Data enters a Web application through an untrusted source, most frequently a web request. The data is included in dynamic content that is sent to a web user without being validated for malicious content.",
+      "how_it_relates": "Describes XSS as malicious script injection, consistent with web attack classification"
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.9873 for web (E2) is the classifier's output. The assessment certainty, high, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": [
+      "files_total_bytes = 274 opposes web (contribution -1.199)"
+    ]
+  },
+  "alternative_explanations": [
+    "Flow could be legitimate web traffic with unusual HTTP depth, but error and depth anomalies make web attack more likely"
+  ],
+  "limitations": [
+    "Only one flow is analyzed; no context on actual service or user behavior"
+  ],
+  "response": {
+    "tier": "contain",
+    "policy": "Contain the source in proportion to the attack (for example rate-limit or block it) once its scope is confirmed.",
+    "agent_recommendation": "Monitor for further indicators; if confirmed, apply containment (rate limiting, logging) and investigate source"
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-b2e889d5",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-00442",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.015,
+      "started": "2026-12-17T10:26:30.168+00:00",
+      "result_sha256": "73863d0cb6e7f76a9a43cbd857284d0e4863ff32a15aa12c590bc16833aecf23"
+    },
+    {
+      "call_id": "CALL-6a935ecf",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-00442"
+      },
+      "status": "ok",
+      "duration_s": 0.015,
+      "started": "2026-12-17T10:27:03.812+00:00",
+      "result_sha256": "e414a7c5fa55672c41d2ee5678cdc36f50456cf79f150357bdb0997d1f4a98e2"
+    },
+    {
+      "call_id": "CALL-d11a52d0",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-00442",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-17T10:27:24.274+00:00",
+      "result_sha256": "1fc982c0bdb3baf33fbb2579d1624fe1ec36a437177f3ad79cb527c4b959e114"
+    },
+    {
+      "call_id": "CALL-87b257b7",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "web application attack detection 5g oran testbed",
+        "top_k": 2
+      },
+      "status": "ok",
+      "duration_s": 0.0,
+      "started": "2026-12-17T10:27:44.636+00:00",
+      "result_sha256": "302b27c595ad7bb469b25cf501bffe32504fe8c4b0fa1484cb3e3b8372ea0537"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/part4/lean_run1/FLOW-00442_INV-14c74124ea9f.jsonl",
+    "trace_sha256": "e22c6b1e4d30587c50a4a143ddd616b7d0031304474099a11e808ba38204d7e2",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "cfccbc21def6441affa50d73e8a5c38b1892de4f7ce59aa56745afb8b7ef1d77",
+    "cases": "agent",
+    "totals": {
+      "elapsed_s": 238.92,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 9394,
+      "completion_tokens": 781,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

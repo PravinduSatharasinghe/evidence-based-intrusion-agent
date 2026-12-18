@@ -1,0 +1,157 @@
+{
+  "claims": 61,
+  "not_yet_judged": 0,
+  "overall": {
+    "judged": 61,
+    "supported": 49,
+    "partly": 9,
+    "unsupported": 3,
+    "unsupported_rate": 0.049,
+    "strict_unsupported_rate": 0.197
+  },
+  "by_field": {
+    "observed_behaviour": {
+      "judged": 17,
+      "supported": 17,
+      "partly": 0,
+      "unsupported": 0,
+      "unsupported_rate": 0.0,
+      "strict_unsupported_rate": 0.0
+    },
+    "model_evidence": {
+      "judged": 6,
+      "supported": 3,
+      "partly": 3,
+      "unsupported": 0,
+      "unsupported_rate": 0.0,
+      "strict_unsupported_rate": 0.5
+    },
+    "source_citations": {
+      "judged": 9,
+      "supported": 6,
+      "partly": 1,
+      "unsupported": 2,
+      "unsupported_rate": 0.222,
+      "strict_unsupported_rate": 0.333
+    },
+    "justification": {
+      "judged": 6,
+      "supported": 6,
+      "partly": 0,
+      "unsupported": 0,
+      "unsupported_rate": 0.0,
+      "strict_unsupported_rate": 0.0
+    },
+    "alternative_explanations": {
+      "judged": 8,
+      "supported": 6,
+      "partly": 2,
+      "unsupported": 0,
+      "unsupported_rate": 0.0,
+      "strict_unsupported_rate": 0.25
+    },
+    "limitations": {
+      "judged": 9,
+      "supported": 6,
+      "partly": 2,
+      "unsupported": 1,
+      "unsupported_rate": 0.111,
+      "strict_unsupported_rate": 0.333
+    },
+    "recommended_response": {
+      "judged": 6,
+      "supported": 5,
+      "partly": 1,
+      "unsupported": 0,
+      "unsupported_rate": 0.0,
+      "strict_unsupported_rate": 0.167
+    }
+  },
+  "by_case": {
+    "FLOW-00235": {
+      "judged": 9,
+      "supported": 5,
+      "partly": 3,
+      "unsupported": 1,
+      "unsupported_rate": 0.111,
+      "strict_unsupported_rate": 0.444
+    },
+    "FLOW-09623": {
+      "judged": 8,
+      "supported": 7,
+      "partly": 0,
+      "unsupported": 1,
+      "unsupported_rate": 0.125,
+      "strict_unsupported_rate": 0.125
+    },
+    "FLOW-08232": {
+      "judged": 11,
+      "supported": 8,
+      "partly": 2,
+      "unsupported": 1,
+      "unsupported_rate": 0.091,
+      "strict_unsupported_rate": 0.273
+    },
+    "FLOW-00442": {
+      "judged": 11,
+      "supported": 8,
+      "partly": 3,
+      "unsupported": 0,
+      "unsupported_rate": 0.0,
+      "strict_unsupported_rate": 0.273
+    },
+    "FLOW-03556": {
+      "judged": 10,
+      "supported": 9,
+      "partly": 1,
+      "unsupported": 0,
+      "unsupported_rate": 0.0,
+      "strict_unsupported_rate": 0.1
+    },
+    "FLOW-08941": {
+      "judged": 12,
+      "supported": 12,
+      "partly": 0,
+      "unsupported": 0,
+      "unsupported_rate": 0.0,
+      "strict_unsupported_rate": 0.0
+    }
+  },
+  "case_questions": {
+    "decision": {
+      "supported": 4,
+      "partly": 2,
+      "unsupported": 0,
+      "not_yet_answered": 0
+    },
+    "alternatives": {
+      "supported": 5,
+      "partly": 1,
+      "unsupported": 0,
+      "not_yet_answered": 0
+    },
+    "uncertainty": {
+      "supported": 4,
+      "partly": 2,
+      "unsupported": 0,
+      "not_yet_answered": 0
+    }
+  },
+  "unsupported_claims": [
+    {
+      "claim_id": "FLOW-00235-C1",
+      "claim": "DNS service is targeted for DoS but this flow is benign as it shows normal DNS query characteristics",
+      "note": ""
+    },
+    {
+      "claim_id": "FLOW-09623-C1",
+      "claim": "ssh service usage is legitimate in macOS but not typical in benign flows; the flow's ssh service may indicate reconnaissance",
+      "note": ""
+    },
+    {
+      "claim_id": "FLOW-08232-L2",
+      "claim": "Cannot definitively rule out a legitimate high-performance application without more traffic samples",
+      "note": ""
+    }
+  ]
+}

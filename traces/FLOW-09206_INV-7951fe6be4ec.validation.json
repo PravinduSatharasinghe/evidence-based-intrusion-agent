@@ -1,0 +1,69 @@
+{
+  "investigation_id": "INV-7951fe6be4ec",
+  "case_id": "FLOW-09206",
+  "passed": true,
+  "traceable": true,
+  "required_tools_completed": true,
+  "checks": [
+    {
+      "check": "Trace structure",
+      "passed": true,
+      "detail": "15 events from one investigation, in time order"
+    },
+    {
+      "check": "Unique call IDs",
+      "passed": true,
+      "detail": "4 tool calls and 5 LLM calls, each with its own ID; every tool call links to the LLM reply that requested it"
+    },
+    {
+      "check": "Evidence IDs",
+      "passed": true,
+      "detail": "E1 = inspect_traffic (CALL-721f58d8), E2 = run_detector (CALL-f96b1067), E3 = explain_prediction (CALL-4a9b8af7), E4 = retrieve_knowledge (CALL-ef8f7239)"
+    },
+    {
+      "check": "Results preserved",
+      "passed": true,
+      "detail": "4 results stored in full, hashes match, schemas valid; 0 failed calls kept with their errors"
+    },
+    {
+      "check": "Cached results marked",
+      "passed": true,
+      "detail": "no cached results: every result came from running the tool in this investigation"
+    },
+    {
+      "check": "Required tools completed",
+      "passed": true,
+      "detail": "inspect_traffic: E1; run_detector: E2; explain_prediction: E3; retrieve_knowledge: E4"
+    },
+    {
+      "check": "Status consistent",
+      "passed": true,
+      "detail": "completed (agent finished), assessment written by the agent"
+    },
+    {
+      "check": "Assessment valid",
+      "passed": true,
+      "detail": "attack for FLOW-09206"
+    },
+    {
+      "check": "Cited evidence resolves",
+      "passed": true,
+      "detail": "9 of 9 evidence references (4 distinct IDs) resolve to recorded results"
+    },
+    {
+      "check": "Cited passages resolve",
+      "passed": true,
+      "detail": "3 of 3 passages were returned by the search they cite"
+    },
+    {
+      "check": "Totals consistent",
+      "passed": true,
+      "detail": "tool_calls 4, llm_calls 5, prompt_tokens 8211, completion_tokens 809, rejected_replies 0"
+    },
+    {
+      "check": "Tool results reproduce",
+      "passed": true,
+      "detail": "4 of 4 successful calls run again with the recorded arguments give identical results"
+    }
+  ]
+}

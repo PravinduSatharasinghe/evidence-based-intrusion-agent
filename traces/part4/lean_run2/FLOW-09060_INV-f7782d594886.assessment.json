@@ -1,0 +1,217 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-09060",
+  "investigation_id": "INV-f7782d594886",
+  "finished": "2026-12-18T03:54:51.907+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "benign",
+  "suspected_class": null,
+  "severity": "none",
+  "certainty": "high",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-61c58b12",
+    "predicted_class": "benign",
+    "top_score": 0.9991,
+    "class_scores": {
+      "benign": 0.9991,
+      "bruteforce": 0.0,
+      "dos": 0.0,
+      "web": 0.0008
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "Flow shows large file transfer (unusual) but detector and explanation classify as benign due to normal duration and HTTP error status; no clear attack indicators.",
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E2": "run_detector",
+      "E3": "explain_prediction",
+      "E4": "retrieve_knowledge"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts benign with score 0.9991 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-09060"
+      ],
+      "statement": "files_total_bytes = 4932370 (benign reference: 98% of benign flows: 0 to 36915, median 0; unusual).",
+      "agent_note": "4932370 bytes, significantly larger than benign flows (median 0), indicating possible file enumeration or large payload"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-09060"
+      ],
+      "statement": "duration = 30.03 (benign reference: 98% of benign flows: 0 to 994.6, median 2.171; within it).",
+      "agent_note": "30.03 seconds, within normal range for benign flows"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "Large file transfer supports benign; GET method opposes benign; overall logit favors benign",
+      "statement": "Explanation of class benign on the benign logit (before softmax); positive supports benign, negative opposes it: supporting files_total_bytes = 4932370 (+4.962), http_status_error = 0 (+1.578); opposing is_GET_mthd = 1 (-1.858)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-81c8fd8f",
+    "explained_class": "benign",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "benign logit (before softmax); positive supports benign, negative opposes it",
+    "base_value": 3.327,
+    "target_logit": 6.836,
+    "other_features_total": -1.174,
+    "supporting": [
+      {
+        "feature": "files_total_bytes",
+        "value": 4932370,
+        "contribution": 4.962
+      },
+      {
+        "feature": "http_status_error",
+        "value": 0,
+        "contribution": 1.578
+      }
+    ],
+    "opposing": [
+      {
+        "feature": "is_GET_mthd",
+        "value": 1,
+        "contribution": -1.858
+      }
+    ],
+    "meaning": "Large file transfer supports benign; GET method opposes benign; overall logit favors benign",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "T1499.002-P2",
+      "evidence_id": "E4",
+      "call_id": "CALL-58734c36",
+      "source_title": "MITRE ATT&CK T1499.002 Endpoint Denial of Service: Service Exhaustion Flood, Description",
+      "source_reference": "https://attack.mitre.org/techniques/T1499/002/",
+      "passage": "One example of this type of attack is known as a simple HTTP flood, where an adversary sends a large number of HTTP requests to a web server to overwhelm it and/or an application that runs on top of it. This flood relies on raw volume to accomplish the objective, exhausting any of the various resources required by the victim software to provide the service.",
+      "how_it_relates": "Describes HTTP flood attack that overwhelms service; flow's large file size could indicate such attempt"
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.9991 for benign (E2) is the classifier's output. The assessment certainty, high, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": [
+      "files_total_bytes = 4932370 is unusual for benign traffic (98% of benign flows: 0 to 36915, median 0, E1)"
+    ]
+  },
+  "alternative_explanations": [
+    "Flow could be legitimate large file upload; or benign test with oversized payload",
+    "If files_total_bytes were extremely large with many HTTP requests, it might indicate dos attempt"
+  ],
+  "limitations": [
+    "Only one unusual feature detected; insufficient evidence to confirm attack",
+    "No timing anomalies or repeated connections observed"
+  ],
+  "response": {
+    "tier": "no_action",
+    "policy": "Close the alert and keep routine monitoring. No containment.",
+    "agent_recommendation": "Monitor for repeated large file transfers; continue normal inspection. No immediate action needed."
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-93e53ba6",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-09060",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.015,
+      "started": "2026-12-18T03:51:11.919+00:00",
+      "result_sha256": "dd3e12afbcf59ec2b6de46d6c54d76e884a3d86c0b7410830286bd788fd1fffc"
+    },
+    {
+      "call_id": "CALL-61c58b12",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-09060"
+      },
+      "status": "ok",
+      "duration_s": 0.031,
+      "started": "2026-12-18T03:51:42.252+00:00",
+      "result_sha256": "69d5b751b440f830cd9f20bfbd74282b0be178580f774d49fd8a1687d6c24ff0"
+    },
+    {
+      "call_id": "CALL-81c8fd8f",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-09060",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.031,
+      "started": "2026-12-18T03:52:00.394+00:00",
+      "result_sha256": "1b6a1821be3d461958d63a823fd41608c5d3e2315340ed13d214f4f2688872c4"
+    },
+    {
+      "call_id": "CALL-58734c36",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "files_total_bytes large http service",
+        "top_k": 2
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-18T03:52:20.533+00:00",
+      "result_sha256": "e66c05b464803a8d5362c9522b3ee314a9798b867637e698e577a8c34b1018f6"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/part4/lean_run2/FLOW-09060_INV-f7782d594886.jsonl",
+    "trace_sha256": "dfaed6a11078d5e38b974d3337a89b1d4715083d9cdc3340bed63f6919b7bf5b",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "cfccbc21def6441affa50d73e8a5c38b1892de4f7ce59aa56745afb8b7ef1d77",
+    "cases": "agent",
+    "totals": {
+      "elapsed_s": 234.0,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 9260,
+      "completion_tokens": 762,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

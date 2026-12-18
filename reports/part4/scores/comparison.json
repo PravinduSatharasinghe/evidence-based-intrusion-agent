@@ -1,0 +1,549 @@
+{
+  "common_idle_w": 3.65,
+  "idle_readings_w": [
+    3.8,
+    1.85,
+    3.5,
+    13.31,
+    2.78,
+    6.26
+  ],
+  "configurations": {
+    "baseline": {
+      "seconds": {
+        "mean": 330.9,
+        "sd": 29.4,
+        "n": 48
+      },
+      "energy_j": {
+        "mean": 5834.4,
+        "sd": 557.1,
+        "n": 48
+      },
+      "energy_above_idle_j": {
+        "mean": 4893.8,
+        "sd": 656.8,
+        "n": 48
+      },
+      "energy_above_common_idle_j": {
+        "mean": 4626.5,
+        "sd": 463.2,
+        "n": 48
+      },
+      "package_j": {
+        "mean": 5353.1,
+        "sd": 503.8,
+        "n": 48
+      },
+      "dram_j": {
+        "mean": 481.3,
+        "sd": 55.9,
+        "n": 48
+      },
+      "prompt_tokens": {
+        "mean": 9778.5,
+        "sd": 610.1,
+        "n": 48
+      },
+      "cached_prompt_tokens": {
+        "mean": 7257.0,
+        "sd": 564.3,
+        "n": 48
+      },
+      "completion_tokens": {
+        "mean": 933.7,
+        "sd": 57.1,
+        "n": 48
+      },
+      "llm_calls": {
+        "mean": 5.0,
+        "sd": 0.2,
+        "n": 48
+      },
+      "tool_calls": {
+        "mean": 4.0,
+        "sd": 0.2,
+        "n": 48
+      },
+      "cpu_s": {
+        "mean": 1302.9,
+        "sd": 102.0,
+        "n": 48
+      },
+      "peak_rss_mb": {
+        "mean": 4034.6,
+        "sd": 232.8,
+        "n": 48
+      },
+      "setup_per_investigation": {
+        "energy_j": {
+          "mean": 135.0,
+          "sd": 56.3,
+          "n": 48
+        },
+        "seconds": {
+          "mean": 7.3,
+          "sd": 3.1,
+          "n": 48
+        }
+      }
+    },
+    "lean": {
+      "seconds": {
+        "mean": 265.4,
+        "sd": 46.1,
+        "n": 48
+      },
+      "energy_j": {
+        "mean": 4672.6,
+        "sd": 775.4,
+        "n": 48
+      },
+      "energy_above_idle_j": {
+        "mean": 3218.4,
+        "sd": 974.1,
+        "n": 48
+      },
+      "energy_above_common_idle_j": {
+        "mean": 3703.7,
+        "sd": 613.9,
+        "n": 48
+      },
+      "package_j": {
+        "mean": 4270.3,
+        "sd": 715.4,
+        "n": 48
+      },
+      "dram_j": {
+        "mean": 402.3,
+        "sd": 62.7,
+        "n": 48
+      },
+      "prompt_tokens": {
+        "mean": 9562.0,
+        "sd": 921.0,
+        "n": 48
+      },
+      "cached_prompt_tokens": {
+        "mean": 8200.4,
+        "sd": 835.4,
+        "n": 48
+      },
+      "completion_tokens": {
+        "mean": 831.1,
+        "sd": 59.1,
+        "n": 48
+      },
+      "llm_calls": {
+        "mean": 5.1,
+        "sd": 0.3,
+        "n": 48
+      },
+      "tool_calls": {
+        "mean": 4.1,
+        "sd": 0.3,
+        "n": 48
+      },
+      "cpu_s": {
+        "mean": 1031.9,
+        "sd": 148.8,
+        "n": 48
+      },
+      "peak_rss_mb": {
+        "mean": 2865.5,
+        "sd": 437.2,
+        "n": 48
+      },
+      "setup_per_investigation": {
+        "energy_j": {
+          "mean": 42.6,
+          "sd": 18.2,
+          "n": 2
+        },
+        "seconds": {
+          "mean": 2.3,
+          "sd": 0.7,
+          "n": 2
+        }
+      }
+    }
+  },
+  "repeats": {
+    "baseline_run1": {
+      "seconds_mean": 337.6,
+      "energy_j_mean": 5735.9,
+      "idle_readings_w": [
+        3.8
+      ],
+      "quality": {
+        "accuracy": 0.55,
+        "macro_f1": 0.6818,
+        "per_class_f1": {
+          "benign": 0.7273,
+          "bruteforce": 1.0,
+          "dos": 0.5,
+          "web": 0.5
+        },
+        "attack_vs_benign_accuracy": 0.55,
+        "coverage": 0.65,
+        "accuracy_on_decided": 0.8462,
+        "false_positive_rate": 0.2857,
+        "benign_undecided_rate": 0.1429,
+        "abstention_rate": 0.35,
+        "incomplete_rate": 0.0
+      },
+      "probe": {
+        "cases": 4,
+        "called_attack": 1,
+        "called_other": 0,
+        "called_benign": 1,
+        "undecided": 2,
+        "detector_called_attack": 3
+      },
+      "execution_evidence": {
+        "required_tools_completed": "24/24",
+        "validation_passed": "24/24",
+        "written_by_agent": "24/24",
+        "references_resolving": "210/210",
+        "unsupported_numbers": "3/145",
+        "unsupported_number_rate": 0.0207
+      }
+    },
+    "baseline_run2": {
+      "seconds_mean": 324.2,
+      "energy_j_mean": 5932.9,
+      "idle_readings_w": [
+        1.85
+      ],
+      "quality": {
+        "accuracy": 0.55,
+        "macro_f1": 0.6818,
+        "per_class_f1": {
+          "benign": 0.7273,
+          "bruteforce": 1.0,
+          "dos": 0.5,
+          "web": 0.5
+        },
+        "attack_vs_benign_accuracy": 0.55,
+        "coverage": 0.65,
+        "accuracy_on_decided": 0.8462,
+        "false_positive_rate": 0.2857,
+        "benign_undecided_rate": 0.1429,
+        "abstention_rate": 0.35,
+        "incomplete_rate": 0.0
+      },
+      "probe": {
+        "cases": 4,
+        "called_attack": 1,
+        "called_other": 0,
+        "called_benign": 1,
+        "undecided": 2,
+        "detector_called_attack": 3
+      },
+      "execution_evidence": {
+        "required_tools_completed": "24/24",
+        "validation_passed": "24/24",
+        "written_by_agent": "24/24",
+        "references_resolving": "210/210",
+        "unsupported_numbers": "3/145",
+        "unsupported_number_rate": 0.0207
+      }
+    },
+    "lean_run1": {
+      "seconds_mean": 274.9,
+      "energy_j_mean": 4756.4,
+      "idle_readings_w": [
+        3.5,
+        13.31
+      ],
+      "quality": {
+        "accuracy": 0.55,
+        "macro_f1": 0.6818,
+        "per_class_f1": {
+          "benign": 0.7273,
+          "bruteforce": 1.0,
+          "dos": 0.5,
+          "web": 0.5
+        },
+        "attack_vs_benign_accuracy": 0.55,
+        "coverage": 0.65,
+        "accuracy_on_decided": 0.8462,
+        "false_positive_rate": 0.2857,
+        "benign_undecided_rate": 0.1429,
+        "abstention_rate": 0.35,
+        "incomplete_rate": 0.0
+      },
+      "probe": {
+        "cases": 4,
+        "called_attack": 2,
+        "called_other": 0,
+        "called_benign": 1,
+        "undecided": 1,
+        "detector_called_attack": 3
+      },
+      "execution_evidence": {
+        "required_tools_completed": "24/24",
+        "validation_passed": "24/24",
+        "written_by_agent": "24/24",
+        "references_resolving": "209/209",
+        "unsupported_numbers": "4/121",
+        "unsupported_number_rate": 0.0331
+      }
+    },
+    "lean_run2": {
+      "seconds_mean": 256.0,
+      "energy_j_mean": 4588.9,
+      "idle_readings_w": [
+        2.78,
+        6.26
+      ],
+      "quality": {
+        "accuracy": 0.55,
+        "macro_f1": 0.6818,
+        "per_class_f1": {
+          "benign": 0.7273,
+          "bruteforce": 1.0,
+          "dos": 0.5,
+          "web": 0.5
+        },
+        "attack_vs_benign_accuracy": 0.55,
+        "coverage": 0.65,
+        "accuracy_on_decided": 0.8462,
+        "false_positive_rate": 0.2857,
+        "benign_undecided_rate": 0.1429,
+        "abstention_rate": 0.35,
+        "incomplete_rate": 0.0
+      },
+      "probe": {
+        "cases": 4,
+        "called_attack": 2,
+        "called_other": 0,
+        "called_benign": 1,
+        "undecided": 1,
+        "detector_called_attack": 3
+      },
+      "execution_evidence": {
+        "required_tools_completed": "24/24",
+        "validation_passed": "24/24",
+        "written_by_agent": "24/24",
+        "references_resolving": "207/207",
+        "unsupported_numbers": "2/110",
+        "unsupported_number_rate": 0.0182
+      }
+    }
+  },
+  "paired": {
+    "seconds": {
+      "baseline_mean": 330.9,
+      "lean_mean": 265.4,
+      "difference_mean": -65.5,
+      "difference_ci95": [
+        -79.6,
+        -51.3
+      ],
+      "change_percent": -19.8,
+      "cases_lower_with_lean": 23,
+      "cases": 24,
+      "wilcoxon_p": 2.4e-07
+    },
+    "energy_j": {
+      "baseline_mean": 5834.4,
+      "lean_mean": 4672.6,
+      "difference_mean": -1161.8,
+      "difference_ci95": [
+        -1419.7,
+        -903.8
+      ],
+      "change_percent": -19.9,
+      "cases_lower_with_lean": 23,
+      "cases": 24,
+      "wilcoxon_p": 2.4e-07
+    },
+    "energy_above_idle_j": {
+      "baseline_mean": 4893.8,
+      "lean_mean": 3218.4,
+      "difference_mean": -1675.4,
+      "difference_ci95": [
+        -2034.7,
+        -1316.0
+      ],
+      "change_percent": -34.2,
+      "cases_lower_with_lean": 24,
+      "cases": 24,
+      "wilcoxon_p": 1.2e-07
+    },
+    "energy_above_common_idle_j": {
+      "baseline_mean": 4626.5,
+      "lean_mean": 3703.7,
+      "difference_mean": -922.8,
+      "difference_ci95": [
+        -1130.1,
+        -715.5
+      ],
+      "change_percent": -19.9,
+      "cases_lower_with_lean": 23,
+      "cases": 24,
+      "wilcoxon_p": 2.4e-07
+    },
+    "package_j": {
+      "baseline_mean": 5353.1,
+      "lean_mean": 4270.3,
+      "difference_mean": -1082.8,
+      "difference_ci95": [
+        -1317.9,
+        -847.7
+      ],
+      "change_percent": -20.2,
+      "cases_lower_with_lean": 23,
+      "cases": 24,
+      "wilcoxon_p": 2.4e-07
+    },
+    "dram_j": {
+      "baseline_mean": 481.3,
+      "lean_mean": 402.3,
+      "difference_mean": -79.0,
+      "difference_ci95": [
+        -102.3,
+        -55.6
+      ],
+      "change_percent": -16.4,
+      "cases_lower_with_lean": 23,
+      "cases": 24,
+      "wilcoxon_p": 8.3e-07
+    },
+    "prompt_tokens": {
+      "baseline_mean": 9778.5,
+      "lean_mean": 9562.0,
+      "difference_mean": -216.5,
+      "difference_ci95": [
+        -677.0,
+        243.9
+      ],
+      "change_percent": -2.2,
+      "cases_lower_with_lean": 22,
+      "cases": 24,
+      "wilcoxon_p": 0.0027
+    },
+    "cached_prompt_tokens": {
+      "baseline_mean": 7257.0,
+      "lean_mean": 8200.4,
+      "difference_mean": 943.3,
+      "difference_ci95": [
+        517.9,
+        1368.7
+      ],
+      "change_percent": 13.0,
+      "cases_lower_with_lean": 2,
+      "cases": 24,
+      "wilcoxon_p": 0.00028
+    },
+    "completion_tokens": {
+      "baseline_mean": 933.7,
+      "lean_mean": 831.1,
+      "difference_mean": -102.6,
+      "difference_ci95": [
+        -129.4,
+        -75.7
+      ],
+      "change_percent": -11.0,
+      "cases_lower_with_lean": 24,
+      "cases": 24,
+      "wilcoxon_p": 1.2e-07
+    },
+    "llm_calls": {
+      "baseline_mean": 5.0,
+      "lean_mean": 5.1,
+      "difference_mean": 0.0,
+      "difference_ci95": [
+        -0.1,
+        0.2
+      ],
+      "change_percent": 0.8,
+      "cases_lower_with_lean": 1,
+      "cases": 24,
+      "wilcoxon_p": 0.56
+    },
+    "tool_calls": {
+      "baseline_mean": 4.0,
+      "lean_mean": 4.1,
+      "difference_mean": 0.0,
+      "difference_ci95": [
+        -0.1,
+        0.2
+      ],
+      "change_percent": 1.0,
+      "cases_lower_with_lean": 1,
+      "cases": 24,
+      "wilcoxon_p": 0.56
+    },
+    "cpu_s": {
+      "baseline_mean": 1302.9,
+      "lean_mean": 1031.9,
+      "difference_mean": -271.0,
+      "difference_ci95": [
+        -318.4,
+        -223.6
+      ],
+      "change_percent": -20.8,
+      "cases_lower_with_lean": 24,
+      "cases": 24,
+      "wilcoxon_p": 1.2e-07
+    },
+    "peak_rss_mb": {
+      "baseline_mean": 4034.6,
+      "lean_mean": 2865.5,
+      "difference_mean": -1169.1,
+      "difference_ci95": [
+        -1377.5,
+        -960.8
+      ],
+      "change_percent": -29.0,
+      "cases_lower_with_lean": 22,
+      "cases": 24,
+      "wilcoxon_p": 6e-07
+    }
+  },
+  "decisions": {
+    "baseline_run1_vs_run2_same": 24,
+    "lean_run1_vs_run2_same": 24,
+    "baseline_vs_lean_changed": [
+      {
+        "case_id": "FLOW-05422",
+        "group": "benign",
+        "category": "benign",
+        "detector": "dos",
+        "baseline": [
+          "undecided"
+        ],
+        "lean": [
+          "dos"
+        ]
+      },
+      {
+        "case_id": "FLOW-03556",
+        "group": "benign",
+        "category": "benign",
+        "detector": "dos",
+        "baseline": [
+          "dos"
+        ],
+        "lean": [
+          "undecided"
+        ]
+      },
+      {
+        "case_id": "FLOW-06602",
+        "group": "probe (unseen)",
+        "category": "probe",
+        "detector": "dos",
+        "baseline": [
+          "undecided"
+        ],
+        "lean": [
+          "dos"
+        ]
+      }
+    ],
+    "cases": 24
+  }
+}

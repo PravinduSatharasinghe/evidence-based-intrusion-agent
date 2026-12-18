@@ -1,0 +1,215 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-09941",
+  "investigation_id": "INV-800f963c1e65",
+  "finished": "2026-12-18T03:05:23.438+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "benign",
+  "suspected_class": null,
+  "severity": "none",
+  "certainty": "high",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-9046d740",
+    "predicted_class": "benign",
+    "top_score": 0.9997,
+    "class_scores": {
+      "benign": 0.9997,
+      "bruteforce": 0.0001,
+      "dos": 0.0,
+      "web": 0.0001
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The detector's high benign score (0.9997) and SHAP analysis indicate the flow is benign; the single unusual feature (http_status_error) is opposed by the model, and no attack features are present.",
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E2": "run_detector",
+      "E3": "explain_prediction",
+      "E4": "retrieve_knowledge"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts benign with score 0.9997 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-09941"
+      ],
+      "statement": "http_status_error = 1 (benign reference: same value in 0.0% of benign flows; unusual).",
+      "agent_note": "value 1, which is 0.0% in benign flows, indicating an error condition"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-09941"
+      ],
+      "statement": "dst_port_group = other_high (benign reference: same value in 25.7% of benign flows; within it).",
+      "agent_note": "value other_high, which is unusual but benign in this context"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "Detector's SHAP values show benign classification is supported by some features and opposed by one",
+      "statement": "Explanation of class benign on the benign logit (before softmax); positive supports benign, negative opposes it: supporting dst_port_group = other_high (+4.441), is_GET_mthd = 0 (+1.01); opposing http_status_error = 1 (-4.008)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-4d882227",
+    "explained_class": "benign",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "benign logit (before softmax); positive supports benign, negative opposes it",
+    "base_value": 3.327,
+    "target_logit": 7.246,
+    "other_features_total": 2.476,
+    "supporting": [
+      {
+        "feature": "dst_port_group",
+        "value": "other_high",
+        "contribution": 4.441
+      },
+      {
+        "feature": "is_GET_mthd",
+        "value": 0,
+        "contribution": 1.01
+      }
+    ],
+    "opposing": [
+      {
+        "feature": "http_status_error",
+        "value": 1,
+        "contribution": -4.008
+      }
+    ],
+    "meaning": "Detector's SHAP values show benign classification is supported by some features and opposed by one",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "T1499.002-P2",
+      "evidence_id": "E4",
+      "call_id": "CALL-04faa503",
+      "source_title": "MITRE ATT&CK T1499.002 Endpoint Denial of Service: Service Exhaustion Flood, Description",
+      "source_reference": "https://attack.mitre.org/techniques/T1499/002/",
+      "passage": "One example of this type of attack is known as a simple HTTP flood, where an adversary sends a large number of HTTP requests to a web server to overwhelm it and/or an application that runs on top of it. This flood relies on raw volume to accomplish the objective, exhausting any of the various resources required by the victim software to provide the service.",
+      "how_it_relates": "Describes HTTP flood attacks which are similar in type but not necessarily the same as this flow's error condition"
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.9997 for benign (E2) is the classifier's output. The assessment certainty, high, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": [
+      "http_status_error = 1 is unusual for benign traffic (same value in 0.0% of benign flows, E1)"
+    ]
+  },
+  "alternative_explanations": [
+    "The flow could be a probing attempt if http_status_error indicates an error response, but the detector and traffic characteristics show no attack patterns."
+  ],
+  "limitations": [
+    "Only one unusual feature was observed; additional context would strengthen the assessment."
+  ],
+  "response": {
+    "tier": "no_action",
+    "policy": "Close the alert and keep routine monitoring. No containment.",
+    "agent_recommendation": "No action needed; the flow is benign based on traffic analysis and detector confidence."
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-579d2830",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-09941",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.047,
+      "started": "2026-12-18T03:01:37.542+00:00",
+      "result_sha256": "308f630c24eefd7a35fd165fd66578e370b8732bea589fdcba50a6426894dc20"
+    },
+    {
+      "call_id": "CALL-9046d740",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-09941"
+      },
+      "status": "ok",
+      "duration_s": 0.219,
+      "started": "2026-12-18T03:02:08.149+00:00",
+      "result_sha256": "843689118d258a581d25171db1c4d8de7aa582d6bb1a9654648c28885ce2a138"
+    },
+    {
+      "call_id": "CALL-4d882227",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-09941",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.015,
+      "started": "2026-12-18T03:02:26.630+00:00",
+      "result_sha256": "df8040d1421247b3237b00c855f048b8f61cb3515441be83e432f9fda2d033cb"
+    },
+    {
+      "call_id": "CALL-04faa503",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "http_status_error, tcp, high port",
+        "top_k": 2
+      },
+      "status": "ok",
+      "duration_s": 0.0,
+      "started": "2026-12-18T03:02:47.543+00:00",
+      "result_sha256": "6b3a0a8afeb9e67ab9af9ec9e3e2368e2a13a38272c0191884a73c7559138ef1"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/part4/lean_run2/FLOW-09941_INV-800f963c1e65.jsonl",
+    "trace_sha256": "a76fe42d890c98ba52e2e39e91e205d346d1a34d1de448f2411e15fa12554774",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "cfccbc21def6441affa50d73e8a5c38b1892de4f7ce59aa56745afb8b7ef1d77",
+    "cases": "agent",
+    "totals": {
+      "elapsed_s": 279.36,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 9407,
+      "completion_tokens": 785,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

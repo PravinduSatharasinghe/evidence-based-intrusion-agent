@@ -1,0 +1,226 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-08232",
+  "investigation_id": "INV-0a5743bf2e90",
+  "finished": "2026-12-17T14:11:51.378+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "certainty": "high",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-20dc5838",
+    "predicted_class": "dos",
+    "top_score": 0.9995,
+    "class_scores": {
+      "benign": 0.0001,
+      "bruteforce": 0.0001,
+      "dos": 0.9995,
+      "web": 0.0003
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The flow exhibits characteristics consistent with a denial-of-service attack: unusual connection state (RSTRH), extremely high byte rates per packet compared to benign flows, and detector classification (dos) with high confidence (0.9995).",
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E2": "run_detector",
+      "E3": "explain_prediction",
+      "E4": "retrieve_knowledge"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts dos with score 0.9995 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-08232"
+      ],
+      "statement": "conn_state = RSTRH (benign reference: same value in 0.2% of benign flows; unusual).",
+      "agent_note": "RSTRH is unusual (0.2% in benign flows) and is supported by the detector's explanation as a dos indicator"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-08232"
+      ],
+      "statement": "src_bytes_per_pkt = 119500000 (benign reference: 98% of benign flows: 0 to 1250, median 40; unusual).",
+      "agent_note": "119500000 is far above benign reference (0 to 1250), indicating high data volume per packet"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-08232"
+      ],
+      "statement": "dst_bytes_per_pkt = 2377000 (benign reference: 98% of benign flows: 0 to 833.3, median 32; unusual).",
+      "agent_note": "2377000 is also far above benign reference (0 to 833.3), showing large payload per packet"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "Detector's SHAP values show strong positive contributions (3.438, 1.898) for these features, pushing toward dos class",
+      "statement": "Explanation of class dos on the dos logit (before softmax); positive supports dos, negative opposes it: supporting hist_dst_data = 0 (+3.438), conn_state = RSTRH (+1.898)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-929ffeae",
+    "explained_class": "dos",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "dos logit (before softmax); positive supports dos, negative opposes it",
+    "base_value": -0.493,
+    "target_logit": 6.859,
+    "other_features_total": 1.258,
+    "supporting": [
+      {
+        "feature": "hist_dst_data",
+        "value": 0,
+        "contribution": 3.438
+      },
+      {
+        "feature": "conn_state",
+        "value": "RSTRH",
+        "contribution": 1.898
+      }
+    ],
+    "opposing": [],
+    "meaning": "Detector's SHAP values show strong positive contributions (3.438, 1.898) for these features, pushing toward dos class",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "RFC4732-P5",
+      "evidence_id": "E4",
+      "call_id": "CALL-4eeacfe8",
+      "source_title": "RFC 4732 Internet Denial-of-Service Considerations, Section 2.1.3. Operating System Resource Exhaustion",
+      "source_reference": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "passage": "Perhaps the best-known DoS attack on an operating system is the TCP SYN-flood [19], which is essentially a memory-exhaustion attack. The attacker sends a flood of TCP SYN packets to the victim, requesting connection setup, but then does not complete the connection setup. The victim instantiates state to handle the incoming connections. If the attacker can instantiate state faster than the victim times it out, then the victim will run out of memory that it can use to hold TCP state, and so it cannot service legitimate TCP connection setup attempts. This issue was exacerbated in some implementations by the use of a small dedicated storage space for half-open connections, which made the attack easier than it might otherwise have been. In the case of a poorly coded operating system, running out of resources may also cause a system crash.",
+      "how_it_relates": "Explains TCP SYN-flood dos attack which matches the RSTRH connection state and high byte rates observed"
+    },
+    {
+      "passage_id": "ZEEK-P1",
+      "evidence_id": "E4",
+      "call_id": "CALL-4eeacfe8",
+      "source_title": "Zeek conn.log documentation, Connection state (conn_state) values",
+      "source_reference": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+      "passage": "S0: Connection attempt seen, no reply. S1: Connection established, not terminated. SF: Normal establishment and termination. Note that this is the same symbol as for state S1. You can tell the two apart because for S1 there will not be any byte counts in the summary, while for SF there will be. REJ: Connection attempt rejected. S2: Connection established and close attempt by originator seen (but no reply from responder). S3: Connection established and close attempt by responder seen (but no reply from originator). RSTO: Connection established, originator aborted (sent a RST). RSTR: Responder sent a RST.",
+      "how_it_relates": "Provides definition of RSTRH state that aligns with the observed conn_state value"
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.9995 for dos (E2) is the classifier's output. The assessment certainty, high, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": []
+  },
+  "alternative_explanations": [
+    "The flow could be legitimate high-throughput traffic if the connection state and byte rates are normal for a specific application, but the detector's high confidence and the presence of unusual values"
+  ],
+  "limitations": [
+    "We lack full packet-level details to confirm if the traffic is actually causing resource exhaustion",
+    "The detector's confidence is high but not absolute; additional context would strengthen the classification"
+  ],
+  "response": {
+    "tier": "contain",
+    "policy": "Contain the source in proportion to the attack (for example rate-limit or block it) once its scope is confirmed.",
+    "agent_recommendation": "Monitor for resource exhaustion indicators (memory, CPU) on the affected host. If confirmed, apply rate limiting and block the source IP. Continue analysis to determine if the flow is part of a larger"
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-0e7c5822",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-08232",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.313,
+      "started": "2026-12-17T14:06:45.832+00:00",
+      "result_sha256": "9ffc2d2142251d2b04f930073f4a3f700c861772532827d2cdd16d0cdc3ed744"
+    },
+    {
+      "call_id": "CALL-20dc5838",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-08232"
+      },
+      "status": "ok",
+      "duration_s": 0.484,
+      "started": "2026-12-17T14:07:23.476+00:00",
+      "result_sha256": "998dd2469016d4ffbdd9dbe7b4aa1f7e4855fdde9a2cad1f3b5e597830e1d6c3"
+    },
+    {
+      "call_id": "CALL-929ffeae",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-08232",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-17T14:07:41.947+00:00",
+      "result_sha256": "67a092bac27424f878d199b4681e73f14ef91c37b6013025b7801f4c086f56da"
+    },
+    {
+      "call_id": "CALL-4eeacfe8",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "dos attack characteristics tcp connection state RSTRH high byte rates",
+        "top_k": 2
+      },
+      "status": "ok",
+      "duration_s": 0.015,
+      "started": "2026-12-17T14:08:02.184+00:00",
+      "result_sha256": "65196de90e7919c846dbb1c3d333500679118b04195c75758902e6b71d39b847"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/part4/lean_run1/FLOW-08232_INV-0a5743bf2e90.jsonl",
+    "trace_sha256": "a23e6d0b1d95684f17854a53f08d548c5d5196b4f137f3920574fbd31d0066c0",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "cfccbc21def6441affa50d73e8a5c38b1892de4f7ce59aa56745afb8b7ef1d77",
+    "cases": "agent",
+    "totals": {
+      "elapsed_s": 398.0,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 9660,
+      "completion_tokens": 984,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

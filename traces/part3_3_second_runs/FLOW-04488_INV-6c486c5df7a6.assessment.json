@@ -1,0 +1,230 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-04488",
+  "investigation_id": "INV-6c486c5df7a6",
+  "finished": "2026-12-16T18:50:57.830+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "benign",
+  "suspected_class": null,
+  "severity": "none",
+  "certainty": "high",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-379ce50a",
+    "predicted_class": "benign",
+    "top_score": 0.9998,
+    "class_scores": {
+      "benign": 0.9998,
+      "bruteforce": 0.0,
+      "dos": 0.0002,
+      "web": 0.0
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The flow shows typical benign characteristics: TCP with SSL, web destination, reasonable packet counts, and the detector with 0.9998 confidence classifies it as benign. No attack indicators are present.",
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E2": "run_detector",
+      "E3": "explain_prediction",
+      "E4": "retrieve_knowledge"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts benign with score 0.9998 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-04488"
+      ],
+      "statement": "proto = tcp (benign reference: same value in 53.7% of benign flows; within it).",
+      "agent_note": "TCP protocol used (same in 53.7% of benign flows)"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-04488"
+      ],
+      "statement": "service = ssl (benign reference: same value in 24.1% of benign flows; within it).",
+      "agent_note": "SSL service (same in 24.1% of benign flows)"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-04488"
+      ],
+      "statement": "conn_state = RSTR (benign reference: same value in 2.8% of benign flows; within it).",
+      "agent_note": "RSTR state (same in 2.8% of benign flows)"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "Detector SHAP values show strong positive contributions supporting benign classification",
+      "statement": "Explanation of class benign on the benign logit (before softmax); positive supports benign, negative opposes it: supporting service = ssl (+1.906), http_status_error = 0 (+1.578), is_GET_mthd = 0 (+1.01)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-c6498612",
+    "explained_class": "benign",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "benign logit (before softmax); positive supports benign, negative opposes it",
+    "base_value": 3.327,
+    "target_logit": 8.606,
+    "other_features_total": 0.786,
+    "supporting": [
+      {
+        "feature": "service",
+        "value": "ssl",
+        "contribution": 1.906
+      },
+      {
+        "feature": "http_status_error",
+        "value": 0,
+        "contribution": 1.578
+      },
+      {
+        "feature": "is_GET_mthd",
+        "value": 0,
+        "contribution": 1.01
+      }
+    ],
+    "opposing": [],
+    "meaning": "Detector SHAP values show strong positive contributions supporting benign classification",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "OWASP-XSS-P5",
+      "evidence_id": "E4",
+      "call_id": "CALL-4f92b64b",
+      "source_title": "OWASP Cross Site Scripting (XSS), Reflected and Stored XSS Attacks",
+      "source_reference": "https://community.owasp.org/attacks/xss/",
+      "passage": "XSS attacks can generally be categorized into two categories: reflected and stored. There is a third, much less well-known type of XSS attack called DOM Based XSS that is discussed separately here.",
+      "how_it_relates": "XSS patterns are not present in this flow as indicated by missing error or GET method features"
+    },
+    {
+      "passage_id": "RFC4987-P13",
+      "evidence_id": "E4",
+      "call_id": "CALL-4f92b64b",
+      "source_title": "RFC 4987 TCP SYN Flooding Attacks and Common Mitigations, Section 2.2. Theory of Operation",
+      "source_reference": "https://www.rfc-editor.org/rfc/rfc4987.txt",
+      "passage": "In practice, an attacker might choose not to use spoofed IP addresses, but instead to use a multitude of hosts to initiate a SYN flooding attack. For instance, a collection of compromised hosts under the attacker's control (i.e., a \"botnet\") could be used. In this case, each host utilized in the attack would have to suppress its operating system's native response to the SYN-ACKs coming from the target. It is also possible for the attack TCP segments to arrive in a more continuous fashion than the \"barrage\" terminology used here suggests; as long as the rate of new SYNs exceeds the rate at which TCBs are reaped, the attack will be successful.",
+      "how_it_relates": "SYN flooding requires many packets; this flow has only 28 src_pkts, well below attack threshold"
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.9998 for benign (E2) is the classifier's output. The assessment certainty, high, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": []
+  },
+  "alternative_explanations": [
+    "Could be a legitimate user session if not properly authenticated"
+  ],
+  "limitations": [
+    "No authentication or user context available in flow data"
+  ],
+  "response": {
+    "tier": "no_action",
+    "policy": "Close the alert and keep routine monitoring. No containment.",
+    "agent_recommendation": "Continue monitoring; no immediate action needed as flow is benign based on traffic analysis and detector confidence."
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-c364c324",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-04488",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.047,
+      "started": "2026-12-16T18:46:37.256+00:00",
+      "result_sha256": "0e988fd8ccde629a94b108aeffe693fe6c292230f1850c1b20cd87a9cb09b444"
+    },
+    {
+      "call_id": "CALL-379ce50a",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-04488"
+      },
+      "status": "ok",
+      "duration_s": 0.187,
+      "started": "2026-12-16T18:47:16.861+00:00",
+      "result_sha256": "0c55f58d96c1b563aae3b4a12ce620b65c905283eb5872de2e60b7e71f720725"
+    },
+    {
+      "call_id": "CALL-c6498612",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-04488",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-16T18:47:41.697+00:00",
+      "result_sha256": "f144e944e39c7fba8f99c4ff74fb69c4f76410614db48ff6f8ba1dd43c01c54b"
+    },
+    {
+      "call_id": "CALL-4f92b64b",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "5G O-RAN testbed attack detection patterns",
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.0,
+      "started": "2026-12-16T18:48:05.897+00:00",
+      "result_sha256": "cd6f268b1cf7cfd6a2fea60a4417619464a3a729a1211661c44baf52ad66e4cd"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/FLOW-04488_INV-6c486c5df7a6.jsonl",
+    "trace_sha256": "2153ddd33d6b8f840a6fe791e7a071805d0f4a672773e14df5627f9ba921caed",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "5bd30dcd2e46d78245fb433a8424d6757372f1332b6aef8f0350b6a71a46471a",
+    "cases": "validation",
+    "totals": {
+      "elapsed_s": 326.55,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 9336,
+      "completion_tokens": 903,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

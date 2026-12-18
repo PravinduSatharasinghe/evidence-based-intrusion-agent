@@ -1,0 +1,207 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-08974",
+  "investigation_id": "INV-b0648eb3c81a",
+  "finished": "2026-12-16T18:18:42.562+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "undetermined",
+  "certainty": "low",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-7afac383",
+    "predicted_class": "dos",
+    "top_score": 0.5909,
+    "class_scores": {
+      "benign": 0.0241,
+      "bruteforce": 0.0009,
+      "dos": 0.5909,
+      "web": 0.3842
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The flow shows features consistent with a denial-of-service attack: repeated HTTP errors and abnormal connection history. The detector's score (0.59) and SHAP contributions support dos classification.",
+    "evidence_ids": [],
+    "tools": {}
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts dos with score 0.5909 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-08974"
+      ],
+      "statement": "http_status_error = 1 (benign reference: same value in 0.0% of benign flows; unusual).",
+      "agent_note": "1 error in HTTP responses, unusual as benign flows have 0 errors"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-08974"
+      ],
+      "statement": "history = ShADTadtFR (not compared with benign traffic).",
+      "agent_note": "ShADTadtFR indicates repeated connection resets or abnormal history"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "The detector's SHAP values show hist_src_reset and http_status_error strongly support dos, while duration opposes it.",
+      "statement": "Explanation of class dos on the dos logit (before softmax); positive supports dos, negative opposes it: supporting hist_src_reset = 1 (+2.065), http_status_error = 1 (+1.845); opposing duration = 0.3731 (-1.012)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-d5f8655f",
+    "explained_class": "dos",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "dos logit (before softmax); positive supports dos, negative opposes it",
+    "base_value": -0.493,
+    "target_logit": 2.541,
+    "other_features_total": 0.136,
+    "supporting": [
+      {
+        "feature": "hist_src_reset",
+        "value": 1,
+        "contribution": 2.065
+      },
+      {
+        "feature": "http_status_error",
+        "value": 1,
+        "contribution": 1.845
+      }
+    ],
+    "opposing": [
+      {
+        "feature": "duration",
+        "value": 0.3731,
+        "contribution": -1.012
+      }
+    ],
+    "meaning": "The detector's SHAP values show hist_src_reset and http_status_error strongly support dos, while duration opposes it.",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "T1499.002-P2",
+      "evidence_id": "E4",
+      "call_id": "CALL-84bcee00",
+      "source_title": "MITRE ATT&CK T1499.002 Endpoint Denial of Service: Service Exhaustion Flood, Description",
+      "source_reference": "https://attack.mitre.org/techniques/T1499/002/",
+      "passage": "One example of this type of attack is known as a simple HTTP flood, where an adversary sends a large number of HTTP requests to a web server to overwhelm it and/or an application that runs on top of it. This flood relies on raw volume to accomplish the objective, exhausting any of the various resources required by the victim software to provide the service.",
+      "how_it_relates": "Describes HTTP flood attacks that overwhelm services, matching the dos classification."
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.5909 for dos (E2) is the classifier's output. The assessment certainty, low, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": [
+      "Harness note: the top detector score is only 0.59."
+    ]
+  },
+  "alternative_explanations": [
+    "The flow could be benign if the errors are due to client issues or network problems.",
+    "The detector may be misled by the single HTTP error without volume or timing patterns typical of dos attacks."
+  ],
+  "limitations": [
+    "We lack full flow details (e.g., packet count, timing) to confirm volume or sustained attack.",
+    "The history string 'ShADTadtFR' is cryptic; without Zeek documentation, its meaning is unclear."
+  ],
+  "response": {
+    "tier": "human_review",
+    "policy": "An analyst reviews the case before any action. No automatic containment.",
+    "agent_recommendation": "Request additional flow details (packet count, timestamps) and clarify the history string interpretation before final classification."
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-8458973c",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-08974",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.047,
+      "started": "2026-12-16T18:14:37.110+00:00",
+      "result_sha256": "8dfb4638a2b5a3c20406bd575ed3d75a0e3f64a4ac9e75b7f95216ab742df436"
+    },
+    {
+      "call_id": "CALL-7afac383",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-08974"
+      },
+      "status": "ok",
+      "duration_s": 0.203,
+      "started": "2026-12-16T18:15:07.848+00:00",
+      "result_sha256": "b730f94afe767796a62c77c0225f66d36693545ec08d696ee853c2351b19d1c3"
+    },
+    {
+      "call_id": "CALL-d5f8655f",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-08974",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.031,
+      "started": "2026-12-16T18:15:30.547+00:00",
+      "result_sha256": "8dca66056efc252d6eeb8b747e9b40ac500832a858960ee866796c35cd2fe088"
+    },
+    {
+      "call_id": "CALL-84bcee00",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "dos attack pattern http_status_error reset history",
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.421,
+      "started": "2026-12-16T18:15:54.773+00:00",
+      "result_sha256": "b1df9068c8bd66d69e226597174324d409c0a5a8b82b9aebc7899d18d260e114"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/FLOW-08974_INV-b0648eb3c81a.jsonl",
+    "trace_sha256": "bd0208c8a06ceac7105aaec3e05410d869a3f9b0fb62be43bdba3557a56ec334",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "12c57104f53934dde8a06768d105a25053b44f78be124e96d38df5fb3ef550c2",
+    "cases": "validation",
+    "totals": {
+      "elapsed_s": 297.14,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 9598,
+      "completion_tokens": 861,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

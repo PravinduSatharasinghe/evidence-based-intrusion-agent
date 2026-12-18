@@ -1,0 +1,3 @@
+# Store every file byte for byte. The traces record SHA-256 hashes of the code and data files, so a clone must
+# have exactly the same bytes; line-ending conversion would change the hashes.
+* -text

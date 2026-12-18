@@ -1,0 +1,228 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-09623",
+  "investigation_id": "INV-84375771fc6a",
+  "finished": "2026-12-18T04:12:13.904+00:00",
+  "status": "incomplete",
+  "stop_reason": "no successful result from: explain_prediction",
+  "written_by": "agent",
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "certainty": "high",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-25f3c31b",
+    "predicted_class": "bruteforce",
+    "top_score": 0.9999,
+    "class_scores": {
+      "benign": 0.0,
+      "bruteforce": 0.9999,
+      "dos": 0.0,
+      "web": 0.0
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The detector classified the flow as bruteforce, and traffic shows unusual SSH service usage (0.0% in benign flows), which is consistent with a brute-force attack.",
+    "evidence_ids": [
+      "E1",
+      "E2"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E2": "run_detector"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts bruteforce with score 0.9999 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-09623"
+      ],
+      "statement": "service = ssh (benign reference: same value in 0.0% of benign flows; unusual).",
+      "agent_note": "value 'ssh' is unusual (0.0% in benign flows)"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-09623"
+      ],
+      "statement": "dst_port_group = ssh (benign reference: same value in 0.0% of benign flows; unusual).",
+      "agent_note": "value 'ssh' is unusual (0.0% in benign flows)"
+    }
+  ],
+  "model_evidence": null,
+  "source_citations": [
+    {
+      "passage_id": "T1046-P2",
+      "evidence_id": "E3",
+      "call_id": "CALL-2252db07",
+      "source_title": "MITRE ATT&CK T1046 Network Service Discovery, Description",
+      "source_reference": "https://attack.mitre.org/techniques/T1046/",
+      "passage": "Within macOS environments, adversaries may use the native Bonjour application to discover services running on other macOS hosts within a network. The Bonjour mDNSResponder daemon automatically registers and advertises a host’s registered services on the network. For example, adversaries can use a mDNS query (such as dns-sd -B _ssh._tcp .) to find other systems broadcasting the ssh service.",
+      "how_it_relates": "SSH service usage is mentioned in MITRE ATT&CK context, indicating legitimate use is rare in benign flows."
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.9999 for bruteforce (E2) is the classifier's output. The assessment certainty, high, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": []
+  },
+  "alternative_explanations": [
+    "The flow could be legitimate SSH access from an authorized host, but the detector's classification and the 0.0% benign reference make this unlikely."
+  ],
+  "limitations": [
+    "explain_prediction tool is unavailable, limiting detailed feature analysis."
+  ],
+  "response": {
+    "tier": "contain",
+    "policy": "Contain the source in proportion to the attack (for example rate-limit or block it) once its scope is confirmed.",
+    "agent_recommendation": "Monitor and contain the flow; verify source legitimacy; if confirmed attack, block at firewall."
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-ad8c8010",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-09623",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-18T04:05:44.903+00:00",
+      "result_sha256": "b29983c24b3b09345c7ea25e3e9ea0e24ab75642751c9fdd1819603f197403cb"
+    },
+    {
+      "call_id": "CALL-25f3c31b",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-09623"
+      },
+      "status": "ok",
+      "duration_s": 0.047,
+      "started": "2026-12-18T04:06:20.988+00:00",
+      "result_sha256": "78932d9ba46e414b4c3f11a58b7e6520753b7f3fa5a4ffd6df289afb29c064a7"
+    },
+    {
+      "call_id": "CALL-1db63e02",
+      "evidence_id": null,
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-09623",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "failed",
+      "duration_s": 0.0,
+      "started": "2026-12-18T04:06:44.716+00:00",
+      "error": "RuntimeError: explain_prediction is unavailable (diagnostic run: this tool fails on every call)"
+    },
+    {
+      "call_id": "CALL-2252db07",
+      "evidence_id": "E3",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "ssh service benign flows",
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.0,
+      "started": "2026-12-18T04:07:01.187+00:00",
+      "result_sha256": "7249d6f603994f84a225277cc5bf395ca3b53e478631c9223d067cf7c8c66224"
+    },
+    {
+      "call_id": "CALL-6de2456b",
+      "evidence_id": "E4",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-09623",
+        "focus": "http"
+      },
+      "status": "ok",
+      "duration_s": 0.0,
+      "started": "2026-12-18T04:07:40.919+00:00",
+      "result_sha256": "711fe69464b40513a17ebc35d284658e7fd57fa3dac9b2d9b9f53ef35ff6c7fb"
+    },
+    {
+      "call_id": "CALL-05e620b9",
+      "evidence_id": "E5",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-09623",
+        "focus": "connection"
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-18T04:08:13.495+00:00",
+      "result_sha256": "5fcf34b79701cf1e1aee6c4c99d044fb82d4c932ed8e42a11c4c542f9112e95d"
+    },
+    {
+      "call_id": "CALL-295c1dc9",
+      "evidence_id": "E6",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-09623",
+        "focus": "timing"
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-18T04:09:06.115+00:00",
+      "result_sha256": "2db96c5bbb0b07b80382185f1935b186f6c1a3a7c21cfd25e6ad6644a6761fc4"
+    },
+    {
+      "call_id": "CALL-851f1073",
+      "evidence_id": null,
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-09623",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "failed",
+      "duration_s": 0.0,
+      "started": "2026-12-18T04:09:41.911+00:00",
+      "error": "RuntimeError: explain_prediction is unavailable (diagnostic run: this tool fails on every call)"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/part4/diagnostic_explain_prediction_fails_baseline/FLOW-09623_INV-84375771fc6a.jsonl",
+    "trace_sha256": "aae3f8655328047e90aa834d90bb4bd7d0bfcebf7c8303c3dc1dd06755fa2868",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "cfccbc21def6441affa50d73e8a5c38b1892de4f7ce59aa56745afb8b7ef1d77",
+    "cases": "agent",
+    "totals": {
+      "elapsed_s": 446.67,
+      "tool_calls": 8,
+      "llm_calls": 9,
+      "prompt_tokens": 23079,
+      "completion_tokens": 1060,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": false,
+      "required_tools_completed": false,
+      "checks": 13,
+      "failed": [
+        "Required tools completed"
+      ],
+      "replayed": true
+    }
+  }
+}

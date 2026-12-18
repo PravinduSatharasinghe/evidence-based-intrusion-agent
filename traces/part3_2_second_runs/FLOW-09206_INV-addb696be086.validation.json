@@ -1,0 +1,77 @@
+{
+  "investigation_id": "INV-addb696be086",
+  "case_id": "FLOW-09206",
+  "passed": true,
+  "traceable": true,
+  "required_tools_completed": true,
+  "checks": [
+    {
+      "check": "Trace structure",
+      "passed": true,
+      "detail": "21 events from one investigation, in time order"
+    },
+    {
+      "check": "Unique call IDs",
+      "passed": true,
+      "detail": "4 tool calls and 7 LLM calls, each with its own ID; every tool call links to the LLM reply that requested it"
+    },
+    {
+      "check": "Evidence IDs",
+      "passed": true,
+      "detail": "E1 = inspect_traffic (CALL-2bb71a93), E2 = run_detector (CALL-113f5ecf), E3 = explain_prediction (CALL-a52a7b68), E4 = retrieve_knowledge (CALL-74f0e66b)"
+    },
+    {
+      "check": "Results preserved",
+      "passed": true,
+      "detail": "4 results stored in full, hashes match, schemas valid; 0 failed calls kept with their errors"
+    },
+    {
+      "check": "Cached results marked",
+      "passed": true,
+      "detail": "no cached results: every result came from running the tool in this investigation"
+    },
+    {
+      "check": "Required tools completed",
+      "passed": true,
+      "detail": "inspect_traffic: E1; run_detector: E2; explain_prediction: E3; retrieve_knowledge: E4"
+    },
+    {
+      "check": "Status consistent",
+      "passed": true,
+      "detail": "completed (agent finished), assessment written by the agent"
+    },
+    {
+      "check": "Assessment valid",
+      "passed": true,
+      "detail": "attack for FLOW-09206"
+    },
+    {
+      "check": "Cited evidence resolves",
+      "passed": true,
+      "detail": "2 observed values and 1 explanation (5 features in all) resolve to recorded results, with the right sign for each contribution"
+    },
+    {
+      "check": "Cited passages resolve",
+      "passed": true,
+      "detail": "2 of 2 passages were returned by the search they cite"
+    },
+    {
+      "check": "Totals consistent",
+      "passed": true,
+      "detail": "tool_calls 4, llm_calls 7, prompt_tokens 16764, completion_tokens 2096, rejected_replies 2"
+    },
+    {
+      "check": "Grounding matches results",
+      "passed": true,
+      "detail": "the values, benign references, contributions and sources in the grounded justification are exactly those in the recorded results"
+    },
+    {
+      "check": "Tool results reproduce",
+      "passed": true,
+      "detail": "4 of 4 successful calls run again with the recorded arguments give identical results"
+    }
+  ],
+  "for_review": {
+    "numbers_not_in_evidence": []
+  }
+}

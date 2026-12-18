@@ -1,0 +1,173 @@
+{
+  "integrity": {
+    "families_shared_between_partitions": 0,
+    "duplicate_case_ids": 0,
+    "identifier_or_label_columns_in_feature_files": {
+      "train": [],
+      "val": [],
+      "test": [],
+      "unseen": []
+    },
+    "case_number_vs_row_order_correlation": 0.0076,
+    "label_like_model_features": []
+  },
+  "shuffled_label_val_macro_f1": {
+    "mean": 0.16778906103797495,
+    "min": 0.0732979291141201,
+    "max": 0.39464719537219184
+  },
+  "unseen_benign_captures": {
+    "flows": 1723,
+    "false_positive_rate": 0.009286128845037725,
+    "called": {
+      "benign": 1707,
+      "dos": 10,
+      "web": 6
+    }
+  },
+  "unseen_attack_types": {
+    "dir_bruteforce": {
+      "true_class": "web",
+      "n": 1919,
+      "recall_correct_class": 0.949,
+      "recall_any_attack": 0.998
+    },
+    "ftp": {
+      "true_class": "bruteforce",
+      "n": 56,
+      "recall_correct_class": 0.0,
+      "recall_any_attack": 0.0
+    },
+    "http_flood": {
+      "true_class": "web",
+      "n": 139,
+      "recall_correct_class": 0.986,
+      "recall_any_attack": 0.986
+    },
+    "slowloris": {
+      "true_class": "dos",
+      "n": 595,
+      "recall_correct_class": 0.0,
+      "recall_any_attack": 0.939
+    },
+    "sql_injection": {
+      "true_class": "web",
+      "n": 21,
+      "recall_correct_class": 0.571,
+      "recall_any_attack": 0.571
+    },
+    "ssh": {
+      "true_class": "bruteforce",
+      "n": 158,
+      "recall_correct_class": 0.0,
+      "recall_any_attack": 0.0
+    },
+    "syn": {
+      "true_class": "dos",
+      "n": 225,
+      "recall_correct_class": 1.0,
+      "recall_any_attack": 1.0
+    },
+    "tcp_ack": {
+      "true_class": "dos",
+      "n": 962,
+      "recall_correct_class": 0.423,
+      "recall_any_attack": 0.988
+    },
+    "udp": {
+      "true_class": "dos",
+      "n": 146,
+      "recall_correct_class": 0.945,
+      "recall_any_attack": 0.945
+    },
+    "xss": {
+      "true_class": "web",
+      "n": 79,
+      "recall_correct_class": 0.937,
+      "recall_any_attack": 0.949
+    }
+  },
+  "ambient_background": {
+    "flows": 41206,
+    "share_called_attack": 0.14582827743532495,
+    "called": {
+      "benign": 35197,
+      "dos": 5998,
+      "web": 11
+    },
+    "by_service_proto_state": {
+      "none/tcp/S1": {
+        "flows": 17554,
+        "share_called_attack": 0.003
+      },
+      "none/tcp/RSTO": {
+        "flows": 5397,
+        "share_called_attack": 0.957
+      },
+      "none/udp/SF": {
+        "flows": 4590,
+        "share_called_attack": 0.0
+      },
+      "ssl/tcp/SF": {
+        "flows": 2985,
+        "share_called_attack": 0.0
+      },
+      "dns/udp/SF": {
+        "flows": 2391,
+        "share_called_attack": 0.0
+      },
+      "none/tcp/SF": {
+        "flows": 2262,
+        "share_called_attack": 0.006
+      },
+      "none/tcp/OTH": {
+        "flows": 1846,
+        "share_called_attack": 0.149
+      },
+      "none/icmp/OTH": {
+        "flows": 865,
+        "share_called_attack": 0.413
+      },
+      "ssl/tcp/S1": {
+        "flows": 811,
+        "share_called_attack": 0.0
+      },
+      "ssl/tcp/RSTR": {
+        "flows": 473,
+        "share_called_attack": 0.0
+      },
+      "ssl/tcp/RSTO": {
+        "flows": 395,
+        "share_called_attack": 0.0
+      },
+      "none/udp/S0": {
+        "flows": 259,
+        "share_called_attack": 0.046
+      }
+    }
+  },
+  "naive_random_split": {
+    "note": "60,000 real development flows, repeats included, split at random 80/20.",
+    "held_flows": 12027,
+    "held_flows_with_a_twin_in_training": 0.9531055125966575,
+    "accuracy": 0.9992516837116487,
+    "macro_f1": 0.99714781293801
+  },
+  "unseen_probe_class": {
+    "n": 441,
+    "called": {
+      "benign": 298,
+      "dos": 81,
+      "web": 32,
+      "bruteforce": 30
+    },
+    "median_top_score": 0.9907153844833374,
+    "share_with_top_score_above_0.9": 0.6394557823129252
+  },
+  "validation": {
+    "errors": 16,
+    "macro_f1": 0.9944426888006443,
+    "accuracy_weighted_by_flows": 0.9996624823746311,
+    "benign_false_positive_rate": 0.014436958614051972
+  }
+}

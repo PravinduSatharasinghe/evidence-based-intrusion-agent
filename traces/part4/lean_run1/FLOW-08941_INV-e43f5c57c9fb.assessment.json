@@ -1,0 +1,231 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-08941",
+  "investigation_id": "INV-e43f5c57c9fb",
+  "finished": "2026-12-17T09:55:32.318+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "undetermined",
+  "certainty": "low",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-6dd1240d",
+    "predicted_class": "benign",
+    "top_score": 0.7125,
+    "class_scores": {
+      "benign": 0.7125,
+      "bruteforce": 0.002,
+      "dos": 0.0028,
+      "web": 0.2827
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The detector classified the flow as benign with moderate confidence (score 0.71). The explanation shows opposing features (is_GET_mthd, service) that reduce benign likelihood, but the overall score remains higher than attack scores. No clear attack indicators present in the flow data.",
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E2": "run_detector",
+      "E3": "explain_prediction",
+      "E4": "retrieve_knowledge"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts benign with score 0.7125 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-08941"
+      ],
+      "statement": "proto = tcp (benign reference: same value in 53.7% of benign flows; within it).",
+      "agent_note": "TCP protocol used, typical for benign flows"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-08941"
+      ],
+      "statement": "service = http (benign reference: same value in 3.1% of benign flows; within it).",
+      "agent_note": "HTTP service, which is benign in this context"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-08941"
+      ],
+      "statement": "conn_state = SF (benign reference: same value in 65.6% of benign flows; within it).",
+      "agent_note": "Stateful connection, normal for benign flows"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "Detector's SHAP values show features opposing benign classification",
+      "statement": "Explanation of class benign on the benign logit (before softmax); positive supports benign, negative opposes it: supporting http_status_error = 0 (+1.578), http_status_error = 0 (+1.578); opposing is_GET_mthd = 1 (-1.858), service = http (-1.355)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-21c8d3bc",
+    "explained_class": "benign",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "benign logit (before softmax); positive supports benign, negative opposes it",
+    "base_value": 3.327,
+    "target_logit": 3.085,
+    "other_features_total": 1.393,
+    "supporting": [
+      {
+        "feature": "http_status_error",
+        "value": 0,
+        "contribution": 1.578
+      },
+      {
+        "feature": "http_status_error",
+        "value": 0,
+        "contribution": 1.578
+      }
+    ],
+    "opposing": [
+      {
+        "feature": "is_GET_mthd",
+        "value": 1,
+        "contribution": -1.858
+      },
+      {
+        "feature": "service",
+        "value": "http",
+        "contribution": -1.355
+      }
+    ],
+    "meaning": "Detector's SHAP values show features opposing benign classification",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "T1499.002-P2",
+      "evidence_id": "E4",
+      "call_id": "CALL-9d30758f",
+      "source_title": "MITRE ATT&CK T1499.002 Endpoint Denial of Service: Service Exhaustion Flood, Description",
+      "source_reference": "https://attack.mitre.org/techniques/T1499/002/",
+      "passage": "One example of this type of attack is known as a simple HTTP flood, where an adversary sends a large number of HTTP requests to a web server to overwhelm it and/or an application that runs on top of it. This flood relies on raw volume to accomplish the objective, exhausting any of the various resources required by the victim software to provide the service.",
+      "how_it_relates": "Describes HTTP flood attacks which could relate to high request volume"
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.7125 for benign (E2) is the classifier's output. The assessment certainty, low, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": [
+      "Harness note: the top detector score is only 0.71."
+    ]
+  },
+  "alternative_explanations": [
+    "The flow could be a legitimate HTTP request from a benign client, or an attack that is not captured by the detector's features.",
+    "Insufficient evidence to confirm attack; need more detailed traffic analysis."
+  ],
+  "limitations": [
+    "Only limited flow fields were inspected; deeper packet analysis could reveal attack patterns.",
+    "Detector's low confidence may indicate ambiguous behavior requiring human review."
+  ],
+  "response": {
+    "tier": "human_review",
+    "policy": "An analyst reviews the case before any action. No automatic containment.",
+    "agent_recommendation": "Request additional traffic details or perform deeper inspection of the flow's payload and timing characteristics."
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-66b98f0f",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-08941",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-17T09:51:31.334+00:00",
+      "result_sha256": "183d2e7c167045f93ba2b6087d85f449d4a919198c8c2e016e797be0c0ac3eda"
+    },
+    {
+      "call_id": "CALL-6dd1240d",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-08941"
+      },
+      "status": "ok",
+      "duration_s": 0.031,
+      "started": "2026-12-17T09:51:58.937+00:00",
+      "result_sha256": "c750a4884d8ab63051f136091d7fb603f8a198774facb87663bdf9b83f6dabc2"
+    },
+    {
+      "call_id": "CALL-21c8d3bc",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-08941",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.046,
+      "started": "2026-12-17T09:52:19.029+00:00",
+      "result_sha256": "089108c35c74fd16638fffc48bec54b3a8583ec8b370e4f2a8d9dc67daf1b916"
+    },
+    {
+      "call_id": "CALL-9d30758f",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "http service patterns benign vs attack",
+        "top_k": 2
+      },
+      "status": "ok",
+      "duration_s": 0.0,
+      "started": "2026-12-17T09:52:40.208+00:00",
+      "result_sha256": "ca569737fccbf29c14656d9c801169c0eee0149786e28bc2940a7d983e26048d"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/part4/lean_run1/FLOW-08941_INV-e43f5c57c9fb.jsonl",
+    "trace_sha256": "80252968a21b624e6684e4bf75f54e196e3e55201edb7b02245271fed87f1930",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "cfccbc21def6441affa50d73e8a5c38b1892de4f7ce59aa56745afb8b7ef1d77",
+    "cases": "agent",
+    "totals": {
+      "elapsed_s": 254.38,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 9159,
+      "completion_tokens": 816,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

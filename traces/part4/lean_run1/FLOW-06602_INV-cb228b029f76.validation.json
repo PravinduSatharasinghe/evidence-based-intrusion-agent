@@ -1,0 +1,77 @@
+{
+  "investigation_id": "INV-cb228b029f76",
+  "case_id": "FLOW-06602",
+  "passed": true,
+  "traceable": true,
+  "required_tools_completed": true,
+  "checks": [
+    {
+      "check": "Trace structure",
+      "passed": true,
+      "detail": "19 events from one investigation, in time order"
+    },
+    {
+      "check": "Unique call IDs",
+      "passed": true,
+      "detail": "5 tool calls and 6 LLM calls, each with its own ID; every tool call links to the LLM reply that requested it"
+    },
+    {
+      "check": "Evidence IDs",
+      "passed": true,
+      "detail": "E1 = inspect_traffic (CALL-7dfb4f38), E2 = run_detector (CALL-86f51741), E3 = explain_prediction (CALL-3857603e), E4 = retrieve_knowledge (CALL-63dc6e32), E5 = inspect_traffic (CALL-a0ed08d2)"
+    },
+    {
+      "check": "Results preserved",
+      "passed": true,
+      "detail": "5 results stored in full, hashes match, schemas valid; 0 failed calls kept with their errors"
+    },
+    {
+      "check": "Cached results marked",
+      "passed": true,
+      "detail": "no cached results: every result came from running the tool in this investigation"
+    },
+    {
+      "check": "Required tools completed",
+      "passed": true,
+      "detail": "inspect_traffic: E1, E5; run_detector: E2; explain_prediction: E3; retrieve_knowledge: E4"
+    },
+    {
+      "check": "Status consistent",
+      "passed": true,
+      "detail": "completed (agent finished), assessment written by the agent"
+    },
+    {
+      "check": "Assessment valid",
+      "passed": true,
+      "detail": "attack for FLOW-06602"
+    },
+    {
+      "check": "Cited evidence resolves",
+      "passed": true,
+      "detail": "3 observed values and 1 explanation (4 features in all) resolve to recorded results, with the right sign for each contribution"
+    },
+    {
+      "check": "Cited passages resolve",
+      "passed": true,
+      "detail": "1 of 1 passages were returned by the search they cite"
+    },
+    {
+      "check": "Totals consistent",
+      "passed": true,
+      "detail": "tool_calls 5, llm_calls 6, prompt_tokens 12674, completion_tokens 860, rejected_replies 0"
+    },
+    {
+      "check": "Grounding matches results",
+      "passed": true,
+      "detail": "the values, benign references, contributions and sources in the grounded justification are exactly those in the recorded results"
+    },
+    {
+      "check": "Tool results reproduce",
+      "passed": true,
+      "detail": "5 of 5 successful calls run again with the recorded arguments give identical results"
+    }
+  ],
+  "for_review": {
+    "numbers_not_in_evidence": []
+  }
+}

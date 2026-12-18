@@ -1,0 +1,231 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-08232",
+  "investigation_id": "INV-700930528419",
+  "finished": "2026-12-17T16:17:21.510+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "certainty": "high",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-2c2209b9",
+    "predicted_class": "dos",
+    "top_score": 0.9995,
+    "class_scores": {
+      "benign": 0.0001,
+      "bruteforce": 0.0001,
+      "dos": 0.9995,
+      "web": 0.0003
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The flow exhibits multiple unusual features (unusual conn_state, extremely high byte rates per packet, and high byte totals) that align with DoS attack patterns, and the detector (99.95% confidence) classifies it as dos. The explanation shows specific features (hist_dst_data, conn_state, hist_src_fin) that strongly support this classification.",
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E2": "run_detector",
+      "E3": "explain_prediction",
+      "E4": "retrieve_knowledge"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts dos with score 0.9995 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-08232"
+      ],
+      "statement": "conn_state = RSTRH (benign reference: same value in 0.2% of benign flows; unusual).",
+      "agent_note": "RSTRH state is unusual (0.2% in benign flows vs 98% typical), supporting dos classification"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-08232"
+      ],
+      "statement": "src_bytes = 1195025345 (benign reference: 98% of benign flows: 0 to 859100, median 80; unusual).",
+      "agent_note": "1195025345 bytes (unusual: 98% benign flows use ≤859100 bytes, median 80 bytes)"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-08232"
+      ],
+      "statement": "src_bytes_per_pkt = 119500000 (benign reference: 98% of benign flows: 0 to 1250, median 40; unusual).",
+      "agent_note": "119500000 bytes/packet (unusual: 98% benign flows use ≤1250 bytes/packet, median 40)"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "SHAP values show positive contributions (3.438, 1.898, 0.758) that strongly support dos classification",
+      "statement": "Explanation of class dos on the dos logit (before softmax); positive supports dos, negative opposes it: supporting hist_dst_data = 0 (+3.438), conn_state = RSTRH (+1.898), hist_src_fin = 0 (+0.758)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-c3d93aba",
+    "explained_class": "dos",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "dos logit (before softmax); positive supports dos, negative opposes it",
+    "base_value": -0.493,
+    "target_logit": 6.859,
+    "other_features_total": 1.258,
+    "supporting": [
+      {
+        "feature": "hist_dst_data",
+        "value": 0,
+        "contribution": 3.438
+      },
+      {
+        "feature": "conn_state",
+        "value": "RSTRH",
+        "contribution": 1.898
+      },
+      {
+        "feature": "hist_src_fin",
+        "value": 0,
+        "contribution": 0.758
+      }
+    ],
+    "opposing": [],
+    "meaning": "SHAP values show positive contributions (3.438, 1.898, 0.758) that strongly support dos classification",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "RFC4732-P10",
+      "evidence_id": "E4",
+      "call_id": "CALL-610da00c",
+      "source_title": "RFC 4732 Internet Denial-of-Service Considerations, Section 2.7. DoS Attacks on Links",
+      "source_reference": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "passage": "The simplest DoS attack is to simply send enough non-congestion-controlled traffic such that a link becomes excessively congested, and legitimate traffic suffers unacceptably high packet loss.",
+      "how_it_relates": "Explains link congestion DoS, matching the high byte rates and unusual state in the flow"
+    },
+    {
+      "passage_id": "RFC4732-P12",
+      "evidence_id": "E4",
+      "call_id": "CALL-610da00c",
+      "source_title": "RFC 4732 Internet Denial-of-Service Considerations, Section 2.7. DoS Attacks on Links",
+      "source_reference": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "passage": "Even if a link DoS does not cause routing packets to be lost, it may prevent remote access to a router using ssh or Simple Network Management Protocol (SNMP) [48]. This might make the router unmanageable, or prevent the attack from being correctly diagnosed. The prioritization of routing packets can itself cause a DoS problem. If the attacker can cause a large amount of routing flux, it may be possible for a router to send routing packets at a high enough rate that normal traffic is effectively excluded. However, this is unlikely except on low-bandwidth links.",
+      "how_it_relates": "Shows how excessive traffic can prevent remote access, consistent with the flow's characteristics"
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.9995 for dos (E2) is the classifier's output. The assessment certainty, high, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": []
+  },
+  "alternative_explanations": [
+    "The flow could be benign if it's a legitimate high-throughput application, but the conn_state (RSTRH) and extremely high byte rates per packet (119500000, 2377000) are atypical for benign flows, and 5"
+  ],
+  "limitations": [
+    "Limited to the evidence from the tools; no additional context from the testbed",
+    "Cannot definitively rule out a legitimate high-performance application without more traffic samples"
+  ],
+  "response": {
+    "tier": "contain",
+    "policy": "Contain the source in proportion to the attack (for example rate-limit or block it) once its scope is confirmed.",
+    "agent_recommendation": "Monitor the flow for impact (packet loss, latency) and if confirmed as DoS, implement rate limiting and traffic shaping on the interface; if benign, continue normal monitoring."
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-09cd1cf5",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-08232",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-17T16:12:31.128+00:00",
+      "result_sha256": "9ffc2d2142251d2b04f930073f4a3f700c861772532827d2cdd16d0cdc3ed744"
+    },
+    {
+      "call_id": "CALL-2c2209b9",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-08232"
+      },
+      "status": "ok",
+      "duration_s": 0.031,
+      "started": "2026-12-17T16:13:02.262+00:00",
+      "result_sha256": "998dd2469016d4ffbdd9dbe7b4aa1f7e4855fdde9a2cad1f3b5e597830e1d6c3"
+    },
+    {
+      "call_id": "CALL-c3d93aba",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-08232",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-17T16:13:21.070+00:00",
+      "result_sha256": "67a092bac27424f878d199b4681e73f14ef91c37b6013025b7801f4c086f56da"
+    },
+    {
+      "call_id": "CALL-610da00c",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "dos attack patterns 5G O-RAN testbed",
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.0,
+      "started": "2026-12-17T16:13:43.376+00:00",
+      "result_sha256": "cc47fbb199bdbf923a15a16c3dbfc83c24fb5c73b34e75f4fbdeeb7a970c8c02"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/part4/baseline_run2/FLOW-08232_INV-700930528419.jsonl",
+    "trace_sha256": "dfdd57dc676efeec01934dbed394d8addcb5348eb1286ad3b0dc84cc54620f91",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "cfccbc21def6441affa50d73e8a5c38b1892de4f7ce59aa56745afb8b7ef1d77",
+    "cases": "agent",
+    "totals": {
+      "elapsed_s": 342.72,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 9848,
+      "completion_tokens": 1028,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

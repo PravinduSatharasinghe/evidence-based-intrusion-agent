@@ -1,0 +1,25 @@
+case_id,group,why,category,attack_type,predicted_class,top_score,pool_size
+FLOW-01399,dos,detector right: syn,dos,syn,dos,0.9998,57
+FLOW-09379,dos,detector right: udp,dos,udp,dos,0.9969,103
+FLOW-01250,web,detector right: dir_bruteforce,web,dir_bruteforce,web,0.9995,480
+FLOW-00235,benign,detector right,benign,benign,benign,1.0,1017
+FLOW-10274,bruteforce,detector right: ftp,bruteforce,ftp,bruteforce,0.9999,8
+FLOW-09623,bruteforce,detector right: ssh,bruteforce,ssh,bruteforce,0.9999,28
+FLOW-08941,web,detector error: sql_injection scored benign,web,sql_injection,benign,0.7125,2
+FLOW-05499,benign,detector false alarm: HTTP scored web,benign,benign,web,0.9997,5
+FLOW-01607,dos,detector error: scored as another class,dos,slowloris,web,0.8747,1
+FLOW-06193,web,detector right: sql_injection,web,sql_injection,web,0.8886,3
+FLOW-03903,web,detector right: http_flood,web,http_flood,web,0.9174,16
+FLOW-01907,benign,detector right,benign,benign,benign,0.9998,1017
+FLOW-09941,probe (unseen),"unseen class, detector says benign",probe,os_fingerprinting,benign,0.9997,298
+FLOW-00442,web,detector right: xss,web,xss,web,0.9873,6
+FLOW-10469,bruteforce,detector right: ssh,bruteforce,ssh,bruteforce,0.9999,28
+FLOW-05422,benign,detector false alarm: reset connection scored dos,benign,benign,dos,0.6835,5
+FLOW-07232,probe (unseen),"unseen class, detector says web",probe,os_fingerprinting,web,0.986,32
+FLOW-08232,dos,detector right: tcp_ack,dos,tcp_ack,dos,0.9995,241
+FLOW-06671,dos,detector right: slowloris,dos,slowloris,dos,0.9934,109
+FLOW-06810,benign,detector right,benign,benign,benign,0.9997,1017
+FLOW-03556,benign,detector false alarm: ICMP OTH scored dos,benign,benign,dos,0.9126,7
+FLOW-02825,probe (unseen),"unseen class, detector says bruteforce",probe,os_fingerprinting,bruteforce,0.6439,30
+FLOW-06602,probe (unseen),"unseen class, detector says dos",probe,os_fingerprinting,dos,0.8173,81
+FLOW-09060,benign,detector right,benign,benign,benign,0.9991,1017

@@ -1,0 +1,248 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-05422",
+  "investigation_id": "INV-4c237427b6de",
+  "finished": "2026-12-17T10:39:18.249+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "certainty": "high",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-3b070e55",
+    "predicted_class": "dos",
+    "top_score": 0.6835,
+    "class_scores": {
+      "benign": 0.3163,
+      "bruteforce": 0.0002,
+      "dos": 0.6835,
+      "web": 0.0
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The detector's dos prediction (0.68) is supported by SHAP features favoring dos, and the flow shows reset events typical of dos attacks. No evidence contradicts this classification.",
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E2": "run_detector",
+      "E3": "explain_prediction",
+      "E4": "retrieve_knowledge"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts dos with score 0.6835 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-05422"
+      ],
+      "statement": "dst_port_group = web (benign reference: same value in 48.9% of benign flows; within it).",
+      "agent_note": "web service port, typical for benign web traffic"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-05422"
+      ],
+      "statement": "duration = 5.38 (benign reference: 98% of benign flows: 0 to 994.6, median 2.171; within it).",
+      "agent_note": "5.38 seconds, within benign range"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E5",
+      "records": [
+        "FLOW-05422"
+      ],
+      "statement": "hist_src_reset = 1 (benign reference: same value in 12.0% of benign flows; within it).",
+      "agent_note": "value 1, indicates reset events that may support dos pattern"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "SHAP contributions show features that favor dos classification",
+      "statement": "Explanation of class dos on the dos logit (before softmax); positive supports dos, negative opposes it: supporting hist_dst_data = 0 (+3.438), hist_src_reset = 1 (+2.065), hist_src_fin = 0 (+0.758)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-60a89965",
+    "explained_class": "dos",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "dos logit (before softmax); positive supports dos, negative opposes it",
+    "base_value": -0.493,
+    "target_logit": 4.779,
+    "other_features_total": -0.989,
+    "supporting": [
+      {
+        "feature": "hist_dst_data",
+        "value": 0,
+        "contribution": 3.438
+      },
+      {
+        "feature": "hist_src_reset",
+        "value": 1,
+        "contribution": 2.065
+      },
+      {
+        "feature": "hist_src_fin",
+        "value": 0,
+        "contribution": 0.758
+      }
+    ],
+    "opposing": [],
+    "meaning": "SHAP contributions show features that favor dos classification",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "RFC4987-P1",
+      "evidence_id": "E4",
+      "call_id": "CALL-8930a5be",
+      "source_title": "RFC 4987 TCP SYN Flooding Attacks and Common Mitigations, Section 2.2. Theory of Operation",
+      "source_reference": "https://www.rfc-editor.org/rfc/rfc4987.txt",
+      "passage": "As described in RFC 793, a TCP implementation may allow the LISTEN state to be entered with either all, some, or none of the pair of IP addresses and port numbers specified by the application. In many common applications like web servers, none of the remote host's information is pre-known or preconfigured, so that a connection can be established with any client whose details are unknown to the server ahead of time. This type of \"unbound\" LISTEN is the target of SYN flooding attacks due to the way it is typically implemented by operating systems.",
+      "how_it_relates": "Explains SYN flooding as a dos pattern that matches flow's reset events"
+    },
+    {
+      "passage_id": "T1499.002-P1",
+      "evidence_id": "E4",
+      "call_id": "CALL-8930a5be",
+      "source_title": "MITRE ATT&CK T1499.002 Endpoint Denial of Service: Service Exhaustion Flood, Description",
+      "source_reference": "https://attack.mitre.org/techniques/T1499/002/",
+      "passage": "Adversaries may target the different network services provided by systems to conduct a denial of service (DoS). Adversaries often target the availability of DNS and web services; however, others have been targeted as well. Web server software can be attacked through a variety of means, some of which apply generally while others are specific to the software being used to provide the service.",
+      "how_it_relates": "Describes service exhaustion flood, consistent with dos classification"
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.6835 for dos (E2) is the classifier's output. The assessment certainty, high, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": [
+      "Harness note: the top detector score is only 0.68.",
+      "Harness note: the detector says dos, but no single value is unusual for benign traffic. It judges the combination of values, so check which ones support that class."
+    ]
+  },
+  "alternative_explanations": [
+    "The flow could be benign if it's a legitimate short-lived web connection with reset events",
+    "The reset events might be normal for a specific application"
+  ],
+  "limitations": [
+    "We lack full packet-level details to confirm attack intent",
+    "Only connection-level features are available"
+  ],
+  "response": {
+    "tier": "contain",
+    "policy": "Contain the source in proportion to the attack (for example rate-limit or block it) once its scope is confirmed.",
+    "agent_recommendation": "Monitor for further dos indicators; if confirmed, apply rate limiting and traffic shaping."
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-7ee998cb",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-05422",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-17T10:34:14.057+00:00",
+      "result_sha256": "65335eec9777e1e7cb84fd159d3ae93bf45b9aa0566f9c84606ea1779cef7ae1"
+    },
+    {
+      "call_id": "CALL-3b070e55",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-05422"
+      },
+      "status": "ok",
+      "duration_s": 0.015,
+      "started": "2026-12-17T10:34:41.862+00:00",
+      "result_sha256": "d5256b09f38c598ff35c633f39ab53eb2f1c58df238dde5f533cfa3af80c2cad"
+    },
+    {
+      "call_id": "CALL-60a89965",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-05422",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-17T10:35:01.123+00:00",
+      "result_sha256": "e714b44b96ec3877db7a21aee306e352d7bccd99aad6587154b3571775e3aa2a"
+    },
+    {
+      "call_id": "CALL-8930a5be",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "dos attack pattern 5.38 duration tcp web port",
+        "top_k": 2
+      },
+      "status": "ok",
+      "duration_s": 0.0,
+      "started": "2026-12-17T10:35:22.213+00:00",
+      "result_sha256": "604ca20a6d2c4cd2c0839fcc3bf3562dd68d45afa8070d4a086213d39b04df51"
+    },
+    {
+      "call_id": "CALL-b805ca05",
+      "evidence_id": "E5",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-05422",
+        "focus": "connection"
+      },
+      "status": "ok",
+      "duration_s": 0.0,
+      "started": "2026-12-17T10:35:54.987+00:00",
+      "result_sha256": "c809b409305d29359845494241b93b5dc5720355a3453ce9c924730c95f60ab4"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/part4/lean_run1/FLOW-05422_INV-4c237427b6de.jsonl",
+    "trace_sha256": "a6a4c4b0245a668b46195bc096da0405b39ea5f65e4713df1fa3a09d43025052",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "cfccbc21def6441affa50d73e8a5c38b1892de4f7ce59aa56745afb8b7ef1d77",
+    "cases": "agent",
+    "totals": {
+      "elapsed_s": 317.62,
+      "tool_calls": 5,
+      "llm_calls": 6,
+      "prompt_tokens": 12439,
+      "completion_tokens": 902,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

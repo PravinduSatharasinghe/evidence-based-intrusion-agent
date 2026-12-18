@@ -1,0 +1,38 @@
+{
+  "selected": "granite-4.2-3b",
+  "generation": {
+    "temperature": 0, "seed": 42, "thinking": false, "context_tokens": 8192,
+    "device": "none", "threads": 4
+  },
+  "runtime": {
+    "name": "llama.cpp", "version": "b13267", "licence": "MIT",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13267/llama-b13267-bin-win-vulkan-x64.zip",
+    "sha256": "c07a71bc3bfd1c7a62aa722c28ca2ee8dae03c10e4435b5590739302065d0800"
+  },
+  "models": {
+    "qwen3.5-0.8b": {
+      "name": "Qwen3.5-0.8B", "developer": "Alibaba Qwen", "source": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+      "source_revision": "2fc06364715b967f1860aea9cf38778875588b17", "licence": "Apache 2.0", "parameters": 873438784,
+      "quantisation": "Q4_K_M (4-bit)", "converted_by": "Unsloth",
+      "repo": "unsloth/Qwen3.5-0.8B-GGUF", "revision": "6ab461498e2023f6e3c1baea90a8f0fe38ab64d0",
+      "file": "Qwen3.5-0.8B-Q4_K_M.gguf",
+      "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517"
+    },
+    "qwen3.5-2b": {
+      "name": "Qwen3.5-2B", "developer": "Alibaba Qwen", "source": "https://huggingface.co/Qwen/Qwen3.5-2B",
+      "source_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc", "licence": "Apache 2.0", "parameters": 2274069824,
+      "quantisation": "Q4_K_M (4-bit)", "converted_by": "Unsloth",
+      "repo": "unsloth/Qwen3.5-2B-GGUF", "revision": "f6d5376be1edb4d416d56da11e5397a961aca8ae",
+      "file": "Qwen3.5-2B-Q4_K_M.gguf",
+      "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223"
+    },
+    "granite-4.2-3b": {
+      "name": "Granite 4.2 3B", "developer": "IBM", "source": "https://huggingface.co/ibm-granite/granite-4.2-3b",
+      "source_revision": "4e9c275e232f10211ec88644d106a1f6a1b60e06", "licence": "Apache 2.0", "parameters": 3659737600,
+      "quantisation": "Q4_K_M (4-bit)", "converted_by": "IBM",
+      "repo": "ibm-granite/granite-4.2-3b-GGUF", "revision": "c40945d71cd90f249a56985e8155551a9188dc30",
+      "file": "granite-4.2-3b-Q4_K_M.gguf",
+      "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5"
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-09623",
+  "investigation_id": "INV-d3dbd6658ea6",
+  "finished": "2026-12-17T07:38:19.815+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "certainty": "high",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-70aa9c3c",
+    "predicted_class": "bruteforce",
+    "top_score": 0.9999,
+    "class_scores": {
+      "benign": 0.0,
+      "bruteforce": 0.9999,
+      "dos": 0.0,
+      "web": 0.0
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The flow exhibits two unusual features (service='ssh' and dst_port_group='ssh') that are absent in benign flows (0.0% prevalence). The detector's prediction (bruteforce, 0.9999) and explanation confirm this is an attack pattern, likely service discovery or reconnaissance.",
+    "evidence_ids": [
+      "E1",
+      "E3"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E3": "explain_prediction"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts bruteforce with score 0.9999 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-09623"
+      ],
+      "statement": "service = ssh (benign reference: same value in 0.0% of benign flows; unusual).",
+      "agent_note": "ssh service, which is 0.0% in benign flows, unusual"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-09623"
+      ],
+      "statement": "dst_port_group = ssh (benign reference: same value in 0.0% of benign flows; unusual).",
+      "agent_note": "ssh port group, 0.0% in benign flows, unusual"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "Detector's SHAP values show strong positive contributions (7.016 and 3.034) supporting bruteforce",
+      "statement": "Explanation of class bruteforce on the bruteforce logit (before softmax); positive supports bruteforce, negative opposes it: supporting dst_port_group = ssh (+7.016), service = ssh (+3.034)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-931c6670",
+    "explained_class": "bruteforce",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "bruteforce logit (before softmax); positive supports bruteforce, negative opposes it",
+    "base_value": -2.153,
+    "target_logit": 8.846,
+    "other_features_total": 0.804,
+    "supporting": [
+      {
+        "feature": "dst_port_group",
+        "value": "ssh",
+        "contribution": 7.016
+      },
+      {
+        "feature": "service",
+        "value": "ssh",
+        "contribution": 3.034
+      }
+    ],
+    "opposing": [],
+    "meaning": "Detector's SHAP values show strong positive contributions (7.016 and 3.034) supporting bruteforce",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "T1046-P2",
+      "evidence_id": "E4",
+      "call_id": "CALL-97b1a355",
+      "source_title": "MITRE ATT&CK T1046 Network Service Discovery, Description",
+      "source_reference": "https://attack.mitre.org/techniques/T1046/",
+      "passage": "Within macOS environments, adversaries may use the native Bonjour application to discover services running on other macOS hosts within a network. The Bonjour mDNSResponder daemon automatically registers and advertises a host’s registered services on the network. For example, adversaries can use a mDNS query (such as dns-sd -B _ssh._tcp .) to find other systems broadcasting the ssh service.",
+      "how_it_relates": "ssh service usage is legitimate in macOS but not typical in benign flows; the flow's ssh service may indicate reconnaissance"
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.9999 for bruteforce (E2) is the classifier's output. The assessment certainty, high, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": []
+  },
+  "alternative_explanations": [
+    "The flow could be legitimate SSH access from a trusted host, but the dst_port_group='ssh' and service='ssh' are unusual in benign flows, and the detector's high confidence suggests an attack."
+  ],
+  "limitations": [
+    "We lack evidence of actual brute-forcing (e.g., repeated login attempts). The detector's classification is based on traffic characteristics, not full attack behavior."
+  ],
+  "response": {
+    "tier": "contain",
+    "policy": "Contain the source in proportion to the attack (for example rate-limit or block it) once its scope is confirmed.",
+    "agent_recommendation": "Monitor the flow, log the traffic, and if confirmed as bruteforce, block the source IP and alert the security team. Since certainty is high, consider containment."
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-36877b25",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-09623",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-17T07:33:54.721+00:00",
+      "result_sha256": "b29983c24b3b09345c7ea25e3e9ea0e24ab75642751c9fdd1819603f197403cb"
+    },
+    {
+      "call_id": "CALL-70aa9c3c",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-09623"
+      },
+      "status": "ok",
+      "duration_s": 0.032,
+      "started": "2026-12-17T07:34:28.282+00:00",
+      "result_sha256": "78932d9ba46e414b4c3f11a58b7e6520753b7f3fa5a4ffd6df289afb29c064a7"
+    },
+    {
+      "call_id": "CALL-931c6670",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-09623",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.015,
+      "started": "2026-12-17T07:34:50.701+00:00",
+      "result_sha256": "b0c3ffa5ef9a8018a3dcb9a320c3ebb82ba41c43dd9ffe47685440d06bbfb329"
+    },
+    {
+      "call_id": "CALL-97b1a355",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "ssh service usage in network flows",
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.0,
+      "started": "2026-12-17T07:35:15.764+00:00",
+      "result_sha256": "31d3ddca5125b02626f0b8478f14f8724eda8fb932dc2d3cee72688879fc84f7"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/part4/baseline_run1/FLOW-09623_INV-d3dbd6658ea6.jsonl",
+    "trace_sha256": "bb26fac3584922c18158d38b896314b223ce2d22e88e12bcae003d774d0e29c6",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "cfccbc21def6441affa50d73e8a5c38b1892de4f7ce59aa56745afb8b7ef1d77",
+    "cases": "agent",
+    "totals": {
+      "elapsed_s": 319.55,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 9595,
+      "completion_tokens": 922,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

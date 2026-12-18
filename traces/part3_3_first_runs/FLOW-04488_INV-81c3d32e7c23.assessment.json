@@ -1,0 +1,220 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-04488",
+  "investigation_id": "INV-81c3d32e7c23",
+  "finished": "2026-12-16T18:07:42.934+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "benign",
+  "suspected_class": null,
+  "severity": "none",
+  "certainty": "high",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-c0522637",
+    "predicted_class": "benign",
+    "top_score": 0.9998,
+    "class_scores": {
+      "benign": 0.9998,
+      "bruteforce": 0.0,
+      "dos": 0.0002,
+      "web": 0.0
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The flow shows typical benign TCP/SSL characteristics with no attack indicators. Detector and explanation both classify as benign with high confidence.",
+    "evidence_ids": [],
+    "tools": {}
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts benign with score 0.9998 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-04488"
+      ],
+      "statement": "proto = tcp (benign reference: same value in 53.7% of benign flows; within it).",
+      "agent_note": "TCP protocol, typical for benign flows"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-04488"
+      ],
+      "statement": "service = ssl (benign reference: same value in 24.1% of benign flows; within it).",
+      "agent_note": "SSL, benign in 24.1% of benign flows"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-04488"
+      ],
+      "statement": "conn_state = RSTR (benign reference: same value in 2.8% of benign flows; within it).",
+      "agent_note": "RSTR (established connection), normal for benign flows"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "Linear model SHAP values show strong positive contributions supporting benign classification",
+      "statement": "Explanation of class benign on the benign logit (before softmax); positive supports benign, negative opposes it: supporting service = ssl (+1.906), http_status_error = 0 (+1.578), is_GET_mthd = 0 (+1.01)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-b7c40a17",
+    "explained_class": "benign",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "benign logit (before softmax); positive supports benign, negative opposes it",
+    "base_value": 3.327,
+    "target_logit": 8.606,
+    "other_features_total": 0.786,
+    "supporting": [
+      {
+        "feature": "service",
+        "value": "ssl",
+        "contribution": 1.906
+      },
+      {
+        "feature": "http_status_error",
+        "value": 0,
+        "contribution": 1.578
+      },
+      {
+        "feature": "is_GET_mthd",
+        "value": 0,
+        "contribution": 1.01
+      }
+    ],
+    "opposing": [],
+    "meaning": "Linear model SHAP values show strong positive contributions supporting benign classification",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "T1499.002-P3",
+      "evidence_id": "E4",
+      "call_id": "CALL-55fde4d6",
+      "source_title": "MITRE ATT&CK T1499.002 Endpoint Denial of Service: Service Exhaustion Flood, Description",
+      "source_reference": "https://attack.mitre.org/techniques/T1499/002/",
+      "passage": "Another variation, known as an SSL renegotiation attack, takes advantage of a protocol feature in SSL/TLS. The SSL/TLS protocol suite includes mechanisms for the client and server to agree on an encryption algorithm to use for subsequent secure connections. If SSL renegotiation is enabled, a request can be made for renegotiation of the crypto algorithm. In a renegotiation attack, the adversary establishes an SSL/TLS connection and then proceeds to make a series of renegotiation requests. Because the cryptographic renegotiation has a meaningful cost in computation cycles, this can cause an impact to the availability of the service when done in volume.",
+      "how_it_relates": "Describes SSL renegotiation attacks which are not present in this flow; the flow's normal SSL connection is benign"
+    },
+    {
+      "passage_id": "RFC4732-P15",
+      "evidence_id": "E4",
+      "call_id": "CALL-55fde4d6",
+      "source_title": "RFC 4732 Internet Denial-of-Service Considerations, Section 4.4.2.2. Establish a Monitoring Framework",
+      "source_reference": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "passage": "Network operators are strongly encouraged to establish a monitoring framework to detect and log abnormal network activity. One cannot defend against an attack that one doesn't detect or understand. Such monitoring tools can be used to set a baseline of \"normal\" traffic, and can be used to detect aberrant flows and determine the type and source of the aberrant flows. This is extremely helpful when responding to distributed DoS attacks or a flash crowd, and should be in place prior to the event.",
+      "how_it_relates": "Provides context that monitoring helps detect abnormal flows; this flow is normal and not anomalous"
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.9998 for benign (E2) is the classifier's output. The assessment certainty, high, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": []
+  },
+  "alternative_explanations": [
+    "The flow could be a legitimate user session; no evidence of brute force, DoS, or web attack patterns"
+  ],
+  "limitations": [
+    "No detailed payload analysis available; only connection-level features observed"
+  ],
+  "response": {
+    "tier": "no_action",
+    "policy": "Close the alert and keep routine monitoring. No containment.",
+    "agent_recommendation": "Continue monitoring; no immediate action needed as flow is benign."
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-c8b898c7",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-04488",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.454,
+      "started": "2026-12-16T18:02:40.697+00:00",
+      "result_sha256": "0e988fd8ccde629a94b108aeffe693fe6c292230f1850c1b20cd87a9cb09b444"
+    },
+    {
+      "call_id": "CALL-c0522637",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-04488"
+      },
+      "status": "ok",
+      "duration_s": 0.515,
+      "started": "2026-12-16T18:03:16.188+00:00",
+      "result_sha256": "0c55f58d96c1b563aae3b4a12ce620b65c905283eb5872de2e60b7e71f720725"
+    },
+    {
+      "call_id": "CALL-b7c40a17",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-04488",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.031,
+      "started": "2026-12-16T18:03:46.462+00:00",
+      "result_sha256": "f144e944e39c7fba8f99c4ff74fb69c4f76410614db48ff6f8ba1dd43c01c54b"
+    },
+    {
+      "call_id": "CALL-55fde4d6",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "SSL connection patterns benign flows dos attacks bruteforce",
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.015,
+      "started": "2026-12-16T18:04:18.443+00:00",
+      "result_sha256": "950cc3868cf07019ecdeccc76d811aee7d8ce79f29a3d3fb7df74579781c0e50"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/FLOW-04488_INV-81c3d32e7c23.jsonl",
+    "trace_sha256": "1a0b83144f6349b366e0f8cd175f454adfed69f558ff7b03f2360f053a6bf62f",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "12c57104f53934dde8a06768d105a25053b44f78be124e96d38df5fb3ef550c2",
+    "cases": "validation",
+    "totals": {
+      "elapsed_s": 381.92,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 9431,
+      "completion_tokens": 858,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

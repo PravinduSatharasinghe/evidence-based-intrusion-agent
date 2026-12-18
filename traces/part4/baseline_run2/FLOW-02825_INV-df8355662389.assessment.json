@@ -1,0 +1,220 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-02825",
+  "investigation_id": "INV-df8355662389",
+  "finished": "2026-12-17T16:39:04.328+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "undetermined",
+  "certainty": "low",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-f4bbfef9",
+    "predicted_class": "bruteforce",
+    "top_score": 0.6439,
+    "class_scores": {
+      "benign": 0.0018,
+      "bruteforce": 0.6439,
+      "dos": 0.3542,
+      "web": 0.0001
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The flow's ssh destination port is unusual (0.0% in benign flows) and the detector's score (0.64) and feature contributions strongly favor bruteforce. No evidence of dos or web attack patterns.",
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E2": "run_detector",
+      "E3": "explain_prediction"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts bruteforce with score 0.6439 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-02825"
+      ],
+      "statement": "dst_port_group = ssh (benign reference: same value in 0.0% of benign flows; unusual).",
+      "agent_note": "value is ssh, which is unusual for benign flows (0.0% in benign reference)"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-02825"
+      ],
+      "statement": "duration = 0.01002 (benign reference: 98% of benign flows: 0 to 994.6, median 2.171; within it).",
+      "agent_note": "value 0.01002 seconds is within benign range (0 to 994.6)"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "Detector's SHAP values show strong support for bruteforce (7.016) and some opposition from historical data (negative contributions).",
+      "statement": "Explanation of class bruteforce on the bruteforce logit (before softmax); positive supports bruteforce, negative opposes it: supporting dst_port_group = ssh (+7.016), dst_port_group = ssh (+7.016); opposing hist_dst_data = 0 (-0.443), hist_src_data = 0 (-0.402)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-c55a8c6d",
+    "explained_class": "bruteforce",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "bruteforce logit (before softmax); positive supports bruteforce, negative opposes it",
+    "base_value": -2.153,
+    "target_logit": 3.785,
+    "other_features_total": -0.232,
+    "supporting": [
+      {
+        "feature": "dst_port_group",
+        "value": "ssh",
+        "contribution": 7.016
+      },
+      {
+        "feature": "dst_port_group",
+        "value": "ssh",
+        "contribution": 7.016
+      }
+    ],
+    "opposing": [
+      {
+        "feature": "hist_dst_data",
+        "value": 0,
+        "contribution": -0.443
+      },
+      {
+        "feature": "hist_src_data",
+        "value": 0,
+        "contribution": -0.402
+      }
+    ],
+    "meaning": "Detector's SHAP values show strong support for bruteforce (7.016) and some opposition from historical data (negative contributions).",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "RFC4732-P15",
+      "evidence_id": "E4",
+      "call_id": "CALL-0d51858a",
+      "source_title": "RFC 4732 Internet Denial-of-Service Considerations, Section 4.4.2.2. Establish a Monitoring Framework",
+      "source_reference": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "passage": "Network operators are strongly encouraged to establish a monitoring framework to detect and log abnormal network activity. One cannot defend against an attack that one doesn't detect or understand. Such monitoring tools can be used to set a baseline of \"normal\" traffic, and can be used to detect aberrant flows and determine the type and source of the aberrant flows. This is extremely helpful when responding to distributed DoS attacks or a flash crowd, and should be in place prior to the event.",
+      "how_it_relates": "Guidance on monitoring abnormal flows; ssh port is not inherently malicious but abnormal if unexpected."
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.6439 for bruteforce (E2) is the classifier's output. The assessment certainty, low, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": [
+      "Harness note: the top detector score is only 0.64."
+    ]
+  },
+  "alternative_explanations": [
+    "Benign: Legitimate SSH connection from a trusted host (e.g., admin workstation).",
+    "Attack: Brute-force SSH login attempts (e.g., guessing weak passwords)."
+  ],
+  "limitations": [
+    "Only one flow is examined; no context of user or host.",
+    "Detection relies on model trained on limited data; may misclassify."
+  ],
+  "response": {
+    "tier": "human_review",
+    "policy": "An analyst reviews the case before any action. No automatic containment.",
+    "agent_recommendation": "Analyze historical data (hist_dst_data, hist_src_data) more deeply; if still unclear, request analyst review."
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-db0526e3",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-02825",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-17T16:35:07.459+00:00",
+      "result_sha256": "53f1ea8d3e82ea6b9c99dfe1f0dfcf4f58707737ea92661be1f42490ff8362b2"
+    },
+    {
+      "call_id": "CALL-f4bbfef9",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-02825"
+      },
+      "status": "ok",
+      "duration_s": 0.0,
+      "started": "2026-12-17T16:35:33.734+00:00",
+      "result_sha256": "0143c18608ed9caf796daebf1a0b03d6ecd3820884ae035205513fb854898261"
+    },
+    {
+      "call_id": "CALL-c55a8c6d",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-02825",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.031,
+      "started": "2026-12-17T16:35:52.760+00:00",
+      "result_sha256": "5561499b6e7e3cea0a468e79f761217fe67a5768ec56b3acad3a89158dbe43a9"
+    },
+    {
+      "call_id": "CALL-0d51858a",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "ssh port usage in network flows",
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.0,
+      "started": "2026-12-17T16:36:14.501+00:00",
+      "result_sha256": "3ef869d5cc32a0175a5df2ceedf6eb4e33ed2267a80eb9e9e7c96c5f46ac1338"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/part4/baseline_run2/FLOW-02825_INV-df8355662389.jsonl",
+    "trace_sha256": "b18ce9edaa5e6b05b9d3229255cf045059711f54a991c5fbdfaf836701e7cf3b",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "cfccbc21def6441affa50d73e8a5c38b1892de4f7ce59aa56745afb8b7ef1d77",
+    "cases": "agent",
+    "totals": {
+      "elapsed_s": 296.64,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 9485,
+      "completion_tokens": 869,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

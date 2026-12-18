@@ -1,0 +1,225 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-09379",
+  "investigation_id": "INV-9a5a13fa4817",
+  "finished": "2026-12-17T07:15:59.596+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "undetermined",
+  "certainty": "low",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-ec5e705d",
+    "predicted_class": "dos",
+    "top_score": 0.9969,
+    "class_scores": {
+      "benign": 0.0031,
+      "bruteforce": 0.0,
+      "dos": 0.9969,
+      "web": 0.0
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The detector classified the flow as dos with high confidence (score 0.9969). The explanation shows specific features (hist_dst_data, proto, duration) that strongly support a dos attack, and the RFC passage confirms that such link congestion attacks are plausible in testbeds.",
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E2": "run_detector",
+      "E3": "explain_prediction",
+      "E4": "retrieve_knowledge"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts dos with score 0.9969 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-09379"
+      ],
+      "statement": "proto = udp (benign reference: same value in 44.7% of benign flows; within it).",
+      "agent_note": "udp protocol used"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-09379"
+      ],
+      "statement": "duration = 125 (benign reference: 98% of benign flows: 0 to 994.6, median 2.171; within it).",
+      "agent_note": "flow lasted 125 seconds"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-09379"
+      ],
+      "statement": "dst_port_group = web (benign reference: same value in 48.9% of benign flows; within it).",
+      "agent_note": "destination port group is web"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "Detector's SHAP values show positive contributions (3.438, 2.256, 1.699) that strongly support dos classification",
+      "statement": "Explanation of class dos on the dos logit (before softmax); positive supports dos, negative opposes it: supporting hist_dst_data = 0 (+3.438), proto = udp (+2.256), duration = 125 (+1.699)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-be8779da",
+    "explained_class": "dos",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "dos logit (before softmax); positive supports dos, negative opposes it",
+    "base_value": -0.493,
+    "target_logit": 9.484,
+    "other_features_total": 2.583,
+    "supporting": [
+      {
+        "feature": "hist_dst_data",
+        "value": 0,
+        "contribution": 3.438
+      },
+      {
+        "feature": "proto",
+        "value": "udp",
+        "contribution": 2.256
+      },
+      {
+        "feature": "duration",
+        "value": 125,
+        "contribution": 1.699
+      }
+    ],
+    "opposing": [],
+    "meaning": "Detector's SHAP values show positive contributions (3.438, 2.256, 1.699) that strongly support dos classification",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "RFC4732-P10",
+      "evidence_id": "E4",
+      "call_id": "CALL-4c08e141",
+      "source_title": "RFC 4732 Internet Denial-of-Service Considerations, Section 2.7. DoS Attacks on Links",
+      "source_reference": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "passage": "The simplest DoS attack is to simply send enough non-congestion-controlled traffic such that a link becomes excessively congested, and legitimate traffic suffers unacceptably high packet loss.",
+      "how_it_relates": "Explains that sending sufficient non-congestion-controlled traffic can cause link congestion, which matches the flow's duration and protocol characteristics"
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.9969 for dos (E2) is the classifier's output. The assessment certainty, low, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": [
+      "Harness note: the detector says dos, but no single value is unusual for benign traffic. It judges the combination of values, so check which ones support that class."
+    ]
+  },
+  "alternative_explanations": [
+    "The flow could be benign if it's normal web traffic with normal duration and no congestion patterns",
+    "The flow might be a legitimate application with extended interaction time"
+  ],
+  "limitations": [
+    "We lack detailed packet content or timing patterns that would confirm congestion or malicious intent",
+    "The flow's dst_port is 80 (web) which is benign in many contexts, but the detector's classification suggests otherwise"
+  ],
+  "response": {
+    "tier": "human_review",
+    "policy": "An analyst reviews the case before any action. No automatic containment.",
+    "agent_recommendation": "Request additional packet-level analysis or packet captures to examine payload patterns, timing variations, and whether the flow exhibits congestion characteristics."
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-aed9468c",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-09379",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.031,
+      "started": "2026-12-17T07:11:31.462+00:00",
+      "result_sha256": "a78b6390c51a416f12bd69aa0d957c898a42a9a3d103d6ebea20423acdb462a0"
+    },
+    {
+      "call_id": "CALL-ec5e705d",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-09379"
+      },
+      "status": "ok",
+      "duration_s": 0.031,
+      "started": "2026-12-17T07:12:00.387+00:00",
+      "result_sha256": "2f90d841dbe8752550de183b94e0ecba4aad21477d267f0596550787ab34ed5d"
+    },
+    {
+      "call_id": "CALL-be8779da",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-09379",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.015,
+      "started": "2026-12-17T07:12:22.881+00:00",
+      "result_sha256": "5e143bdcc53d915d802977fe075d3102361c6172ac0840ab8913035d7041340f"
+    },
+    {
+      "call_id": "CALL-4c08e141",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "dos attack patterns 5g oran testbed",
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-17T07:12:46.915+00:00",
+      "result_sha256": "cc47fbb199bdbf923a15a16c3dbfc83c24fb5c73b34e75f4fbdeeb7a970c8c02"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/part4/baseline_run1/FLOW-09379_INV-9a5a13fa4817.jsonl",
+    "trace_sha256": "2da1bfc213643597974a580c6b1f438e8644c8e09b4e634af447d6bcd7ff8b2c",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "cfccbc21def6441affa50d73e8a5c38b1892de4f7ce59aa56745afb8b7ef1d77",
+    "cases": "agent",
+    "totals": {
+      "elapsed_s": 324.88,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 9546,
+      "completion_tokens": 917,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

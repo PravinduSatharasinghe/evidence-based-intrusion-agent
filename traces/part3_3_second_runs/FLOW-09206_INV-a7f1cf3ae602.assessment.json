@@ -1,0 +1,211 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-09206",
+  "investigation_id": "INV-a7f1cf3ae602",
+  "finished": "2026-12-16T18:56:23.131+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "certainty": "high",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-c629347d",
+    "predicted_class": "dos",
+    "top_score": 0.9993,
+    "class_scores": {
+      "benign": 0.0,
+      "bruteforce": 0.0001,
+      "dos": 0.9993,
+      "web": 0.0006
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The flow shows unusual connection state (RSTRH), large per-packet data transfer, and total bytes far exceeding benign thresholds, which aligns with denial-of-service characteristics. Detector confidence is high (0.9993).",
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E2": "run_detector",
+      "E3": "explain_prediction",
+      "E4": "retrieve_knowledge"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts dos with score 0.9993 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-09206"
+      ],
+      "statement": "conn_state = RSTRH (benign reference: same value in 0.2% of benign flows; unusual).",
+      "agent_note": "RSTRH is unusual (0.2% in benign flows), suggesting abnormal connection handling"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-09206"
+      ],
+      "statement": "src_bytes_per_pkt = 75610000 (benign reference: 98% of benign flows: 0 to 1250, median 40; unusual).",
+      "agent_note": "75610000 bytes per packet is far above benign median (40 bytes), indicating large data transfer"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-09206"
+      ],
+      "statement": "dst_bytes = 347166153 (benign reference: 98% of benign flows: 0 to 3458000, median 128; unusual).",
+      "agent_note": "347166153 bytes total exceeds benign median (3458000 bytes)"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "SHAP contributions show features that strongly support 'dos' classification",
+      "statement": "Explanation of class dos on the dos logit (before softmax); positive supports dos, negative opposes it: supporting hist_dst_data = 0 (+3.438)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-a39cc400",
+    "explained_class": "dos",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "dos logit (before softmax); positive supports dos, negative opposes it",
+    "base_value": -0.493,
+    "target_logit": 6.823,
+    "other_features_total": 1.193,
+    "supporting": [
+      {
+        "feature": "hist_dst_data",
+        "value": 0,
+        "contribution": 3.438
+      }
+    ],
+    "opposing": [],
+    "meaning": "SHAP contributions show features that strongly support 'dos' classification",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "RFC4732-P10",
+      "evidence_id": "E4",
+      "call_id": "CALL-55232c32",
+      "source_title": "RFC 4732 Internet Denial-of-Service Considerations, Section 2.7. DoS Attacks on Links",
+      "source_reference": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "passage": "The simplest DoS attack is to simply send enough non-congestion-controlled traffic such that a link becomes excessively congested, and legitimate traffic suffers unacceptably high packet loss.",
+      "how_it_relates": "Explains link congestion DoS which matches high packet data and unusual connection state"
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.9993 for dos (E2) is the classifier's output. The assessment certainty, high, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": []
+  },
+  "alternative_explanations": [
+    "benign: normal high-volume web traffic with similar connection state"
+  ],
+  "limitations": [
+    "Flow timing and protocol details not fully visible in current snapshot"
+  ],
+  "response": {
+    "tier": "contain",
+    "policy": "Contain the source in proportion to the attack (for example rate-limit or block it) once its scope is confirmed.",
+    "agent_recommendation": "Monitor for sustained high traffic, verify if link congestion is causing service degradation, and consider rate limiting if attack persists."
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-3d066eb4",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-09206",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.047,
+      "started": "2026-12-16T18:52:13.883+00:00",
+      "result_sha256": "3c5f1b5369bf2c3929be01dd7ab1352b085bcfecfd5d0255f85eaa62dff569b1"
+    },
+    {
+      "call_id": "CALL-c629347d",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-09206"
+      },
+      "status": "ok",
+      "duration_s": 0.219,
+      "started": "2026-12-16T18:52:46.869+00:00",
+      "result_sha256": "7b71b92698ba6e69418ea6d75afb8eabd66e1c0e67f280cc28ded03e1684e532"
+    },
+    {
+      "call_id": "CALL-a39cc400",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-09206",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.015,
+      "started": "2026-12-16T18:53:09.564+00:00",
+      "result_sha256": "8567050f241a222069878cea070e347d528ccbc8b603f7314ebf2261d9b04c2f"
+    },
+    {
+      "call_id": "CALL-55232c32",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "5G O-RAN dos attack patterns",
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.0,
+      "started": "2026-12-16T18:53:32.412+00:00",
+      "result_sha256": "cc47fbb199bdbf923a15a16c3dbfc83c24fb5c73b34e75f4fbdeeb7a970c8c02"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/FLOW-09206_INV-a7f1cf3ae602.jsonl",
+    "trace_sha256": "d38e3e255016c332ad436aba72c7ae9886fca4b7ba90577ed41af314a2ea0bfb",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "bbd8a5dcac216c9c374697eb4e5d0a1dfd56fd4a0a3a8b3c6ddcb24f0ca2a022",
+    "cases": "validation",
+    "totals": {
+      "elapsed_s": 304.11,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 9766,
+      "completion_tokens": 880,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

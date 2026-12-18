@@ -1,0 +1,435 @@
+{
+  "raw_rows": 1723817,
+  "unique_flows": 1604266,
+  "null_cells": 0,
+  "flows_without_identified_service": 1160544,
+  "benign_rows_from_three_repeated_uids": 97200,
+  "by_type": [
+    {
+      "category": "benign",
+      "attack_type": "benign",
+      "raw_rows": 170865,
+      "unique_flows": 52569,
+      "at_observation_point": 11081,
+      "aimed_at_lab": 16
+    },
+    {
+      "category": "bruteforce",
+      "attack_type": "ftp",
+      "raw_rows": 13664,
+      "unique_flows": 13664,
+      "at_observation_point": 3086,
+      "aimed_at_lab": 2411
+    },
+    {
+      "category": "bruteforce",
+      "attack_type": "ssh",
+      "raw_rows": 14902,
+      "unique_flows": 14701,
+      "at_observation_point": 3365,
+      "aimed_at_lab": 602
+    },
+    {
+      "category": "ddos",
+      "attack_type": "icmp",
+      "raw_rows": 11217,
+      "unique_flows": 11217,
+      "at_observation_point": 3133,
+      "aimed_at_lab": 1
+    },
+    {
+      "category": "ddos",
+      "attack_type": "slowloris",
+      "raw_rows": 18649,
+      "unique_flows": 18649,
+      "at_observation_point": 5773,
+      "aimed_at_lab": 4116
+    },
+    {
+      "category": "ddos",
+      "attack_type": "syn",
+      "raw_rows": 174087,
+      "unique_flows": 174087,
+      "at_observation_point": 59454,
+      "aimed_at_lab": 58496
+    },
+    {
+      "category": "ddos",
+      "attack_type": "tcp_ack",
+      "raw_rows": 154084,
+      "unique_flows": 154084,
+      "at_observation_point": 51065,
+      "aimed_at_lab": 49993
+    },
+    {
+      "category": "ddos",
+      "attack_type": "udp",
+      "raw_rows": 62245,
+      "unique_flows": 62245,
+      "at_observation_point": 19976,
+      "aimed_at_lab": 15205
+    },
+    {
+      "category": "dos",
+      "attack_type": "icmp",
+      "raw_rows": 13522,
+      "unique_flows": 13521,
+      "at_observation_point": 4156,
+      "aimed_at_lab": 2
+    },
+    {
+      "category": "dos",
+      "attack_type": "slowloris",
+      "raw_rows": 76238,
+      "unique_flows": 76238,
+      "at_observation_point": 24266,
+      "aimed_at_lab": 21847
+    },
+    {
+      "category": "dos",
+      "attack_type": "syn",
+      "raw_rows": 332364,
+      "unique_flows": 332364,
+      "at_observation_point": 135293,
+      "aimed_at_lab": 131277
+    },
+    {
+      "category": "dos",
+      "attack_type": "tcp_ack",
+      "raw_rows": 45220,
+      "unique_flows": 45220,
+      "at_observation_point": 14622,
+      "aimed_at_lab": 7502
+    },
+    {
+      "category": "dos",
+      "attack_type": "udp",
+      "raw_rows": 165163,
+      "unique_flows": 165162,
+      "at_observation_point": 52700,
+      "aimed_at_lab": 45514
+    },
+    {
+      "category": "probe",
+      "attack_type": "os_fingerprinting",
+      "raw_rows": 62957,
+      "unique_flows": 62951,
+      "at_observation_point": 20022,
+      "aimed_at_lab": 19419
+    },
+    {
+      "category": "probe",
+      "attack_type": "portscan_tcp",
+      "raw_rows": 100000,
+      "unique_flows": 100000,
+      "at_observation_point": 36934,
+      "aimed_at_lab": 36903
+    },
+    {
+      "category": "probe",
+      "attack_type": "portscan_udp",
+      "raw_rows": 20336,
+      "unique_flows": 20336,
+      "at_observation_point": 6835,
+      "aimed_at_lab": 6828
+    },
+    {
+      "category": "web",
+      "attack_type": "dir_bruteforce",
+      "raw_rows": 28566,
+      "unique_flows": 28456,
+      "at_observation_point": 9484,
+      "aimed_at_lab": 9483
+    },
+    {
+      "category": "web",
+      "attack_type": "http_flood",
+      "raw_rows": 254314,
+      "unique_flows": 254314,
+      "at_observation_point": 84770,
+      "aimed_at_lab": 84768
+    },
+    {
+      "category": "web",
+      "attack_type": "sql_injection",
+      "raw_rows": 1763,
+      "unique_flows": 1229,
+      "at_observation_point": 210,
+      "aimed_at_lab": 30
+    },
+    {
+      "category": "web",
+      "attack_type": "xss",
+      "raw_rows": 3661,
+      "unique_flows": 3259,
+      "at_observation_point": 602,
+      "aimed_at_lab": 143
+    }
+  ],
+  "captured_at_three_points": [
+    {
+      "category": "benign",
+      "attack_type": "benign",
+      "share_of_connections": 0.301
+    },
+    {
+      "category": "bruteforce",
+      "attack_type": "ftp",
+      "share_of_connections": 0.126
+    },
+    {
+      "category": "bruteforce",
+      "attack_type": "ssh",
+      "share_of_connections": 0.311
+    },
+    {
+      "category": "ddos",
+      "attack_type": "icmp",
+      "share_of_connections": 0.47
+    },
+    {
+      "category": "ddos",
+      "attack_type": "slowloris",
+      "share_of_connections": 0.663
+    },
+    {
+      "category": "ddos",
+      "attack_type": "syn",
+      "share_of_connections": 0.102
+    },
+    {
+      "category": "ddos",
+      "attack_type": "tcp_ack",
+      "share_of_connections": 0.197
+    },
+    {
+      "category": "ddos",
+      "attack_type": "udp",
+      "share_of_connections": 0.885
+    },
+    {
+      "category": "dos",
+      "attack_type": "icmp",
+      "share_of_connections": 0.81
+    },
+    {
+      "category": "dos",
+      "attack_type": "slowloris",
+      "share_of_connections": 0.69
+    },
+    {
+      "category": "dos",
+      "attack_type": "syn",
+      "share_of_connections": 0.284
+    },
+    {
+      "category": "dos",
+      "attack_type": "tcp_ack",
+      "share_of_connections": 0.27
+    },
+    {
+      "category": "dos",
+      "attack_type": "udp",
+      "share_of_connections": 0.56
+    },
+    {
+      "category": "probe",
+      "attack_type": "os_fingerprinting",
+      "share_of_connections": 0.865
+    },
+    {
+      "category": "probe",
+      "attack_type": "portscan_tcp",
+      "share_of_connections": 0.001
+    },
+    {
+      "category": "probe",
+      "attack_type": "portscan_udp",
+      "share_of_connections": 0.0
+    },
+    {
+      "category": "web",
+      "attack_type": "dir_bruteforce",
+      "share_of_connections": 0.999
+    },
+    {
+      "category": "web",
+      "attack_type": "http_flood",
+      "share_of_connections": 1.0
+    },
+    {
+      "category": "web",
+      "attack_type": "sql_injection",
+      "share_of_connections": 0.208
+    },
+    {
+      "category": "web",
+      "attack_type": "xss",
+      "share_of_connections": 0.172
+    }
+  ],
+  "dos_vs_ddos": {
+    "dos_flows": 206142,
+    "ddos_flows": 127811,
+    "dos_flows_sharing_a_ddos_behaviour": 99353,
+    "ddos_flows_sharing_a_dos_behaviour": 60339
+  },
+  "population": {
+    "flows": {
+      "dos": 206140,
+      "web": 94424,
+      "probe": 63150,
+      "benign": 11081,
+      "bruteforce": 3013
+    },
+    "distinct_behaviours": {
+      "web": 5675,
+      "benign": 5196,
+      "dos": 2439,
+      "probe": 441,
+      "bruteforce": 250
+    },
+    "behaviours_after_family_cap": {
+      "benign": 5196,
+      "web": 2665,
+      "dos": 2439,
+      "probe": 441,
+      "bruteforce": 250
+    },
+    "families": {
+      "benign": 1428,
+      "bruteforce": 24,
+      "dos": 196,
+      "probe": 204,
+      "web": 70
+    },
+    "behaviours_shared_between_classes": 11,
+    "ambient_flows_set_aside": 41206,
+    "benign_reference_flows": 7063
+  },
+  "split": {
+    "test": {
+      "benign": 1039,
+      "bruteforce": 36,
+      "dos": 511,
+      "probe": 88,
+      "web": 507
+    },
+    "train": {
+      "benign": 3118,
+      "bruteforce": 184,
+      "dos": 1351,
+      "probe": 266,
+      "web": 1663
+    },
+    "val": {
+      "benign": 1039,
+      "bruteforce": 30,
+      "dos": 577,
+      "probe": 87,
+      "web": 495
+    }
+  },
+  "split_by_type": {
+    "benign": {
+      "test": 1039,
+      "train": 3118,
+      "val": 1039
+    },
+    "dir_bruteforce": {
+      "test": 480,
+      "train": 1440,
+      "val": 479
+    },
+    "ftp": {
+      "test": 8,
+      "train": 49,
+      "val": 7
+    },
+    "http_flood": {
+      "test": 16,
+      "train": 131,
+      "val": 8
+    },
+    "os_fingerprinting": {
+      "test": 83,
+      "train": 247,
+      "val": 82
+    },
+    "portscan_tcp": {
+      "test": 3,
+      "train": 12,
+      "val": 3
+    },
+    "portscan_udp": {
+      "test": 2,
+      "train": 7,
+      "val": 2
+    },
+    "slowloris": {
+      "test": 110,
+      "train": 402,
+      "val": 193
+    },
+    "sql_injection": {
+      "test": 5,
+      "train": 17,
+      "val": 4
+    },
+    "ssh": {
+      "test": 28,
+      "train": 135,
+      "val": 23
+    },
+    "syn": {
+      "test": 57,
+      "train": 171,
+      "val": 54
+    },
+    "tcp_ack": {
+      "test": 241,
+      "train": 722,
+      "val": 240
+    },
+    "udp": {
+      "test": 103,
+      "train": 56,
+      "val": 90
+    },
+    "xss": {
+      "test": 6,
+      "train": 75,
+      "val": 4
+    }
+  },
+  "split_flows_represented": {
+    "test": {
+      "benign": 2413.0,
+      "bruteforce": 61.0,
+      "dos": 80691.0,
+      "probe": 207.0,
+      "web": 1673.0
+    },
+    "train": {
+      "benign": 7063.0,
+      "bruteforce": 2911.0,
+      "dos": 81741.0,
+      "probe": 52910.0,
+      "web": 87728.0
+    },
+    "val": {
+      "benign": 1605.0,
+      "bruteforce": 41.0,
+      "dos": 43708.0,
+      "probe": 10033.0,
+      "web": 5014.0
+    }
+  },
+  "largest_family_share": {
+    "benign": 0.028,
+    "bruteforce": 0.236,
+    "dos": 0.079,
+    "probe": 0.041,
+    "web": 0.075
+  }
+}

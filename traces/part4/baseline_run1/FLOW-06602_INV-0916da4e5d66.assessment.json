@@ -1,0 +1,220 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-06602",
+  "investigation_id": "INV-0916da4e5d66",
+  "finished": "2026-12-17T09:17:56.792+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "undetermined",
+  "certainty": "low",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-ed6e5dd4",
+    "predicted_class": "dos",
+    "top_score": 0.8173,
+    "class_scores": {
+      "benign": 0.0,
+      "bruteforce": 0.1821,
+      "dos": 0.8173,
+      "web": 0.0006
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The flow shows unusual TCP state and destination port, along with large packet sizes, which aligns with DoS characteristics. The detector scored 0.82 for dos, and explanation features support this classification.",
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E2": "run_detector",
+      "E3": "explain_prediction",
+      "E4": "retrieve_knowledge"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts dos with score 0.8173 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-06602"
+      ],
+      "statement": "conn_state = RSTRH (benign reference: same value in 0.2% of benign flows; unusual).",
+      "agent_note": "RSTRH state is unusual (0.2% in benign flows)"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-06602"
+      ],
+      "statement": "dst_port_group = ssh (benign reference: same value in 0.0% of benign flows; unusual).",
+      "agent_note": "ssh destination is unusual (0.0% in benign flows)"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-06602"
+      ],
+      "statement": "src_bytes_per_pkt = 15430000 (benign reference: 98% of benign flows: 0 to 1250, median 40; unusual).",
+      "agent_note": "Large byte per packet (15.43 million) is unusual compared to benign flows"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "Features that support dos classification",
+      "statement": "Explanation of class dos on the dos logit (before softmax); positive supports dos, negative opposes it: supporting hist_dst_data = 0 (+3.438), conn_state = RSTRH (+1.898)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-e3482f19",
+    "explained_class": "dos",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "dos logit (before softmax); positive supports dos, negative opposes it",
+    "base_value": -0.493,
+    "target_logit": 6.131,
+    "other_features_total": 0.529,
+    "supporting": [
+      {
+        "feature": "hist_dst_data",
+        "value": 0,
+        "contribution": 3.438
+      },
+      {
+        "feature": "conn_state",
+        "value": "RSTRH",
+        "contribution": 1.898
+      }
+    ],
+    "opposing": [],
+    "meaning": "Features that support dos classification",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "RFC4732-P5",
+      "evidence_id": "E4",
+      "call_id": "CALL-a001dc51",
+      "source_title": "RFC 4732 Internet Denial-of-Service Considerations, Section 2.1.3. Operating System Resource Exhaustion",
+      "source_reference": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "passage": "Perhaps the best-known DoS attack on an operating system is the TCP SYN-flood [19], which is essentially a memory-exhaustion attack. The attacker sends a flood of TCP SYN packets to the victim, requesting connection setup, but then does not complete the connection setup. The victim instantiates state to handle the incoming connections. If the attacker can instantiate state faster than the victim times it out, then the victim will run out of memory that it can use to hold TCP state, and so it cannot service legitimate TCP connection setup attempts. This issue was exacerbated in some implementations by the use of a small dedicated storage space for half-open connections, which made the attack easier than it might otherwise have been. In the case of a poorly coded operating system, running out of resources may also cause a system crash.",
+      "how_it_relates": "TCP SYN-flood is a known DoS attack that matches the conn_state and dst_port_group features"
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.8173 for dos (E2) is the classifier's output. The assessment certainty, low, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": [
+      "Harness note: the top detector score is only 0.82."
+    ]
+  },
+  "alternative_explanations": [
+    "The flow could be legitimate SSH traffic from a remote host with unusual packet characteristics.",
+    "The large byte per packet might be due to data transfer rather than attack."
+  ],
+  "limitations": [
+    "No evidence of actual DoS behavior (e.g., repeated connections, high volume)",
+    "Only one flow analyzed; need more context for definitive classification"
+  ],
+  "response": {
+    "tier": "human_review",
+    "policy": "An analyst reviews the case before any action. No automatic containment.",
+    "agent_recommendation": "Request additional flow analysis or monitor for repeated patterns; if more evidence shows attack characteristics, re-evaluate."
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-f9307c61",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-06602",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.015,
+      "started": "2026-12-17T09:13:25.058+00:00",
+      "result_sha256": "9325c9d57c8a1c335370ac59045b69518bbb45870bb4289150fab82eb5329d63"
+    },
+    {
+      "call_id": "CALL-ed6e5dd4",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-06602"
+      },
+      "status": "ok",
+      "duration_s": 0.032,
+      "started": "2026-12-17T09:14:01.621+00:00",
+      "result_sha256": "0b9639c5cc649a3c4546ad68a97d6746235984ca0230c9679cc1c96db2759e1c"
+    },
+    {
+      "call_id": "CALL-e3482f19",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-06602",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.015,
+      "started": "2026-12-17T09:14:23.190+00:00",
+      "result_sha256": "4ddbd973983710774a64107410bcbe903e4094c116d20962fed9234451247c6d"
+    },
+    {
+      "call_id": "CALL-a001dc51",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "dos attack 5g oran testbed tcp characteristics",
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.0,
+      "started": "2026-12-17T09:14:45.759+00:00",
+      "result_sha256": "aec499c3c018a65f92bba0ec6396f636ff35855afa62a4f0672ecc54c610482a"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/part4/baseline_run1/FLOW-06602_INV-0916da4e5d66.jsonl",
+    "trace_sha256": "5c63c2bb6d2e5def5256045bddd3a8bda4747bbe094527127c063cec229a9ec9",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "cfccbc21def6441affa50d73e8a5c38b1892de4f7ce59aa56745afb8b7ef1d77",
+    "cases": "agent",
+    "totals": {
+      "elapsed_s": 328.23,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 10030,
+      "completion_tokens": 888,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

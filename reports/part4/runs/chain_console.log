@@ -1,0 +1,117 @@
+﻿=== baseline --run 1  2026-12-17T12:33:21
+baseline_run1: 24 cases, 0 already measured, 24 to run
+FLOW-01399: completed, attack dos | 344.75 s, 6452.1 J | validation passed
+FLOW-09379: completed, insufficient_evidence  | 324.89 s, 5716.1 J | validation passed
+FLOW-01250: completed, attack web | 345.11 s, 5928.3 J | validation passed
+FLOW-00235: completed, benign  | 301.09 s, 5126.3 J | validation passed
+FLOW-10274: completed, attack bruteforce | 335.24 s, 5777.0 J | validation passed
+FLOW-09623: completed, attack bruteforce | 319.56 s, 5488.6 J | validation passed
+FLOW-08941: completed, insufficient_evidence  | 303.44 s, 5138.2 J | validation passed
+FLOW-05499: completed, attack web | 352.31 s, 6022.0 J | validation passed
+FLOW-01607: completed, insufficient_evidence  | 319.06 s, 5457.8 J | validation passed
+FLOW-06193: completed, insufficient_evidence  | 300.7 s, 5092.1 J | validation passed
+FLOW-03903: completed, insufficient_evidence  | 342.83 s, 5770.8 J | validation passed
+FLOW-01907: completed, benign  | 359.75 s, 6121.8 J | validation passed
+FLOW-09941: completed, benign  | 341.42 s, 5800.9 J | validation passed
+FLOW-00442: completed, attack web | 354.52 s, 5970.5 J | validation passed
+FLOW-10469: completed, attack bruteforce | 335.25 s, 5588.6 J | validation passed
+FLOW-05422: completed, insufficient_evidence  | 345.42 s, 5768.8 J | validation passed
+FLOW-07232: completed, attack web | 350.24 s, 5828.8 J | validation passed
+FLOW-08232: completed, attack dos | 372.76 s, 6276.1 J | validation passed
+FLOW-06671: completed, insufficient_evidence  | 356.7 s, 6015.9 J | validation passed
+FLOW-06810: completed, benign  | 342.34 s, 5690.1 J | validation passed
+FLOW-03556: completed, attack dos | 379.3 s, 6319.0 J | validation passed
+FLOW-02825: completed, insufficient_evidence  | 303.76 s, 5047.4 J | validation passed
+FLOW-06602: completed, insufficient_evidence  | 328.25 s, 5480.8 J | validation passed
+FLOW-09060: completed, benign  | 342.55 s, 5782.9 J | validation passed
+=== lean --run 1  2026-12-17T14:53:50
+lean_run1: 24 cases, 0 already measured, 24 to run
+FLOW-01399: completed, attack dos | 315.14 s, 5408.8 J | validation passed
+FLOW-09379: completed, insufficient_evidence  | 242.94 s, 4083.9 J | validation passed
+FLOW-01250: completed, attack web | 262.72 s, 4437.4 J | validation passed
+FLOW-00235: completed, benign  | 242.12 s, 4058.3 J | validation passed
+FLOW-10274: completed, attack bruteforce | 255.91 s, 4304.6 J | validation passed
+FLOW-09623: completed, attack bruteforce | 250.58 s, 4217.9 J | validation passed
+FLOW-08941: completed, insufficient_evidence  | 254.39 s, 4368.9 J | validation passed
+FLOW-05499: completed, attack web | 275.86 s, 4640.4 J | validation passed
+FLOW-01607: completed, insufficient_evidence  | 260.92 s, 4390.3 J | validation passed
+FLOW-06193: completed, insufficient_evidence  | 258.67 s, 4276.5 J | validation passed
+FLOW-03903: completed, insufficient_evidence  | 458.12 s, 7646.2 J | validation passed
+FLOW-01907: completed, benign  | 347.67 s, 5802.8 J | validation passed
+FLOW-09941: completed, benign  | 238.16 s, 4015.8 J | validation passed
+FLOW-00442: completed, attack web | 238.92 s, 3981.6 J | validation passed
+FLOW-10469: completed, attack bruteforce | 227.64 s, 3977.1 J | validation passed
+FLOW-05422: completed, attack dos | 317.64 s, 5317.3 J | validation passed
+FLOW-07232: completed, attack web | 280.94 s, 4804.2 J | validation passed
+=== lean --run 1  2026-12-17T19:32:54
+lean_run1: 24 cases, 17 already measured, 7 to run
+FLOW-08232: completed, attack dos | 399.8 s, 7385.9 J | validation passed
+FLOW-06671: completed, insufficient_evidence  | 258.56 s, 4756.6 J | validation passed
+FLOW-06810: completed, benign  | 229.16 s, 4199.8 J | validation passed
+FLOW-03556: completed, insufficient_evidence  | 248.52 s, 4589.2 J | validation passed
+FLOW-02825: completed, insufficient_evidence  | 229.67 s, 4229.8 J | validation passed
+FLOW-06602: completed, attack dos | 287.47 s, 5291.6 J | validation passed
+FLOW-09060: completed, benign  | 215.52 s, 3968.2 J | validation passed
+=== baseline --run 2  2026-12-17T20:06:25
+baseline_run2: 24 cases, 0 already measured, 24 to run
+FLOW-01399: completed, attack dos | 412.06 s, 7743.8 J | validation passed
+FLOW-09379: completed, insufficient_evidence  | 398.52 s, 7407.6 J | validation passed
+FLOW-01250: completed, attack web | 372.03 s, 6857.7 J | validation passed
+FLOW-00235: completed, benign  | 275.08 s, 5027.3 J | validation passed
+FLOW-10274: completed, attack bruteforce | 312.22 s, 5659.2 J | validation passed
+FLOW-09623: completed, attack bruteforce | 309.16 s, 5586.6 J | validation passed
+FLOW-08941: completed, insufficient_evidence  | 279.16 s, 5102.0 J | validation passed
+FLOW-05499: completed, attack web | 328.78 s, 6008.1 J | validation passed
+FLOW-01607: completed, insufficient_evidence  | 305.02 s, 5538.7 J | validation passed
+FLOW-06193: completed, insufficient_evidence  | 284.27 s, 5178.8 J | validation passed
+FLOW-03903: completed, insufficient_evidence  | 316.28 s, 5787.0 J | validation passed
+FLOW-01907: completed, benign  | 308.34 s, 5644.8 J | validation passed
+FLOW-09941: completed, benign  | 323.06 s, 5904.1 J | validation passed
+FLOW-00442: completed, attack web | 328.53 s, 5995.7 J | validation passed
+FLOW-10469: completed, attack bruteforce | 314.22 s, 5730.7 J | validation passed
+FLOW-05422: completed, insufficient_evidence  | 324.64 s, 5916.9 J | validation passed
+FLOW-07232: completed, attack web | 326.61 s, 5947.6 J | validation passed
+FLOW-08232: completed, attack dos | 342.73 s, 6267.4 J | validation passed
+FLOW-06671: completed, insufficient_evidence  | 299.75 s, 5483.3 J | validation passed
+FLOW-06810: completed, benign  | 305.28 s, 5579.6 J | validation passed
+FLOW-03556: completed, attack dos | 378.47 s, 6956.7 J | validation passed
+FLOW-02825: completed, insufficient_evidence  | 296.67 s, 5417.0 J | validation passed
+FLOW-06602: completed, insufficient_evidence  | 312.16 s, 5688.2 J | validation passed
+FLOW-09060: completed, benign  | 328.08 s, 5960.2 J | validation passed
+=== lean --run 2  2026-12-17T22:20:00
+lean_run2: 24 cases, 0 already measured, 24 to run
+FLOW-01399: completed, attack dos | 297.55 s, 5516.1 J | validation passed
+FLOW-09379: completed, insufficient_evidence  | 231.05 s, 4256.4 J | validation passed
+FLOW-01250: completed, attack web | 251.23 s, 4640.9 J | validation passed
+FLOW-00235: completed, benign  | 234.45 s, 4328.8 J | validation passed
+FLOW-10274: completed, attack bruteforce | 242.59 s, 4453.4 J | validation passed
+FLOW-09623: completed, attack bruteforce | 235.61 s, 4338.1 J | validation passed
+FLOW-08941: completed, insufficient_evidence  | 227.25 s, 4191.8 J | validation passed
+FLOW-05499: completed, attack web | 264.36 s, 4877.1 J | validation passed
+FLOW-01607: completed, insufficient_evidence  | 228.86 s, 4214.9 J | validation passed
+FLOW-06193: completed, insufficient_evidence  | 240.74 s, 4440.4 J | validation passed
+FLOW-03903: completed, insufficient_evidence  | 215.09 s, 3963.8 J | validation passed
+FLOW-01907: completed, benign  | 228.75 s, 4219.4 J | validation passed
+=== lean --run 2  2026-12-18T08:28:47
+lean_run2: 24 cases, 12 already measured, 12 to run
+FLOW-09941: completed, benign  | 279.44 s, 5159.7 J | validation passed
+FLOW-00442: completed, attack web | 269.66 s, 4872.7 J | validation passed
+FLOW-10469: completed, attack bruteforce | 210.17 s, 3694.3 J | validation passed
+FLOW-05422: completed, attack dos | 315.75 s, 5562.7 J | validation passed
+FLOW-07232: completed, attack web | 285.83 s, 5029.1 J | validation passed
+FLOW-08232: completed, attack dos | 283.17 s, 4975.4 J | validation passed
+FLOW-06671: completed, insufficient_evidence  | 263.86 s, 4519.4 J | validation passed
+FLOW-06810: completed, benign  | 264.45 s, 4562.9 J | validation passed
+FLOW-03556: completed, insufficient_evidence  | 269.08 s, 4632.5 J | validation passed
+FLOW-02825: completed, insufficient_evidence  | 258.11 s, 4392.7 J | validation passed
+FLOW-06602: completed, attack dos | 312.53 s, 5307.7 J | validation passed
+FLOW-09060: completed, benign  | 234.0 s, 3982.4 J | validation passed
+=== baseline --fail-tool explain_prediction --cases-subset diagnostic  2026-12-18T09:24:55
+diagnostic_explain_prediction_fails_baseline: 6 cases, 0 already measured, 6 to run
+FLOW-00235: incomplete, benign  | 493.49 s, 8579.0 J | validation FAILED
+FLOW-09623: incomplete, attack bruteforce | 446.69 s, 7470.5 J | validation FAILED
+FLOW-08941: incomplete, benign  | 442.83 s, 7407.5 J | validation FAILED
+FLOW-08232: incomplete, attack dos | 556.16 s, 9253.0 J | validation FAILED
+FLOW-03556: incomplete, attack dos | 536.42 s, 8986.3 J | validation FAILED
+FLOW-06602: incomplete, attack dos | 483.05 s, 8056.5 J | validation FAILED
+CHAIN DONE 2026-12-18T10:16:35

@@ -1,0 +1,215 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-10469",
+  "investigation_id": "INV-2da5107a50a0",
+  "finished": "2026-12-17T16:00:31.313+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "certainty": "high",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-ece5774b",
+    "predicted_class": "bruteforce",
+    "top_score": 0.9999,
+    "class_scores": {
+      "benign": 0.0,
+      "bruteforce": 0.9999,
+      "dos": 0.0,
+      "web": 0.0
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The flow shows ssh service and ssh port group, both 0.0% in benign flows, indicating potential brute force. Detector confidence 99.99% and explanation confirm bruteforce classification.",
+    "evidence_ids": [
+      "E1",
+      "E3",
+      "E4"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E3": "explain_prediction",
+      "E4": "retrieve_knowledge"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts bruteforce with score 0.9999 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-10469"
+      ],
+      "statement": "service = ssh (benign reference: same value in 0.0% of benign flows; unusual).",
+      "agent_note": "ssh service, which is 0.0% in benign flows, unusual"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-10469"
+      ],
+      "statement": "dst_port_group = ssh (benign reference: same value in 0.0% of benign flows; unusual).",
+      "agent_note": "ssh port group, 0.0% in benign flows, unusual"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "Detector's SHAP values show strong positive contributions (7.016 and 3.034) supporting bruteforce",
+      "statement": "Explanation of class bruteforce on the bruteforce logit (before softmax); positive supports bruteforce, negative opposes it: supporting dst_port_group = ssh (+7.016), service = ssh (+3.034)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-5c234350",
+    "explained_class": "bruteforce",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "bruteforce logit (before softmax); positive supports bruteforce, negative opposes it",
+    "base_value": -2.153,
+    "target_logit": 8.846,
+    "other_features_total": 0.804,
+    "supporting": [
+      {
+        "feature": "dst_port_group",
+        "value": "ssh",
+        "contribution": 7.016
+      },
+      {
+        "feature": "service",
+        "value": "ssh",
+        "contribution": 3.034
+      }
+    ],
+    "opposing": [],
+    "meaning": "Detector's SHAP values show strong positive contributions (7.016 and 3.034) supporting bruteforce",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "T1110-P1",
+      "evidence_id": "E4",
+      "call_id": "CALL-46d604ac",
+      "source_title": "MITRE ATT&CK T1110 Brute Force, Description",
+      "source_reference": "https://attack.mitre.org/techniques/T1110/",
+      "passage": "Adversaries may use brute force techniques to gain access to accounts when passwords are unknown or when password hashes are obtained. Without knowledge of the password for an account or set of accounts, an adversary may systematically guess the password using a repetitive or iterative mechanism. Brute forcing passwords can take place via interaction with a service that will check the validity of those credentials or offline against previously acquired credential data, such as password hashes.",
+      "how_it_relates": "Explains that SSH brute forcing is a known attack technique matching the observed service"
+    },
+    {
+      "passage_id": "T1110.001-P2",
+      "evidence_id": "E4",
+      "call_id": "CALL-46d604ac",
+      "source_title": "MITRE ATT&CK T1110.001 Brute Force: Password Guessing, Description",
+      "source_reference": "https://attack.mitre.org/techniques/T1110/001/",
+      "passage": "Guessing passwords can be a risky option because it could cause numerous authentication failures and account lockouts, depending on the organization's login failure policies. Typically, management services over commonly used ports are used when guessing passwords. Commonly targeted services include the following: SSH (22/TCP) Telnet (23/TCP) FTP (21/TCP) NetBIOS / SMB / Samba (139/TCP & 445/TCP) LDAP (389/TCP) Kerberos (88/TCP) RDP / Terminal Services (3389/TCP) HTTP/HTTP Management Services (80/TCP & 443/TCP) MSSQL (1433/TCP) Oracle (1521/TCP) MySQL (3306/TCP) VNC (5900/TCP) SNMP (161/UDP and 162/TCP/UDP)",
+      "how_it_relates": "Lists SSH as a commonly targeted service for brute force attacks"
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.9999 for bruteforce (E2) is the classifier's output. The assessment certainty, high, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": []
+  },
+  "alternative_explanations": [
+    "The flow could be legitimate SSH access from an authorized user, but the detector's high confidence and the fact that ssh is 0.0% in benign flows make this unlikely."
+  ],
+  "limitations": [
+    "We cannot definitively rule out legitimate SSH use without additional context (e.g., source IP, user, authentication method). The detector's strong prediction and matching features support the attack.",
+    "The flow duration (25.07s) is within normal range, but ssh brute force typically involves many short connections; the single connection may still indicate probing."
+  ],
+  "response": {
+    "tier": "contain",
+    "policy": "Contain the source in proportion to the attack (for example rate-limit or block it) once its scope is confirmed.",
+    "agent_recommendation": "Monitor for repeated SSH connections from the same source, block the source IP if unauthorized, and verify if the connection is from a trusted host. If confirmed as brute force, implement rate-limit,账"
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-8e294e2e",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-10469",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-17T15:56:10.117+00:00",
+      "result_sha256": "c90e04e5dc55ef253a0c11c643190f6e76759875e0a3bebda8b7fc0abd215ef1"
+    },
+    {
+      "call_id": "CALL-ece5774b",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-10469"
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-17T15:56:40.457+00:00",
+      "result_sha256": "78932d9ba46e414b4c3f11a58b7e6520753b7f3fa5a4ffd6df289afb29c064a7"
+    },
+    {
+      "call_id": "CALL-5c234350",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-10469",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-17T15:56:59.688+00:00",
+      "result_sha256": "b0c3ffa5ef9a8018a3dcb9a320c3ebb82ba41c43dd9ffe47685440d06bbfb329"
+    },
+    {
+      "call_id": "CALL-46d604ac",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "ssh brute force detection",
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.015,
+      "started": "2026-12-17T15:57:22.152+00:00",
+      "result_sha256": "0371a3b3f06758a773365cb16d2c065fbff62f9336bf49ed3d9e43890092dc82"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/part4/baseline_run2/FLOW-10469_INV-2da5107a50a0.jsonl",
+    "trace_sha256": "b0bc1d0921c8c9f9f0b90efdeb65471b38c31501c81be3bcc5a5398185dd9c02",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "cfccbc21def6441affa50d73e8a5c38b1892de4f7ce59aa56745afb8b7ef1d77",
+    "cases": "agent",
+    "totals": {
+      "elapsed_s": 314.2,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 9658,
+      "completion_tokens": 929,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

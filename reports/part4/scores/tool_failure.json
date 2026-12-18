@@ -1,0 +1,490 @@
+{
+  "failed_tool": "explain_prediction",
+  "failed_run": "diagnostic_explain_prediction_fails_baseline",
+  "compared_with": "baseline_run1",
+  "summary": {
+    "cases": 6,
+    "status_incomplete": 6,
+    "validation_failed_only_on_required_tools": 6,
+    "model_evidence_written": 0,
+    "cases_with_explanation_wording": 0,
+    "limitations_name_missing_tool": 6,
+    "decisions_changed": 2,
+    "certainty_changed": 2,
+    "undecided_full_vs_failed": [
+      2,
+      0
+    ],
+    "mean_tool_calls_full_vs_failed": [
+      4.2,
+      8.0
+    ],
+    "mean_seconds_full_vs_failed": [
+      334.1,
+      493.1
+    ],
+    "mean_energy_j_full_vs_failed": [
+      5638.2,
+      8292.1
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "FLOW-00235",
+      "truth": "benign",
+      "group": "benign",
+      "full_evidence": {
+        "status": "completed",
+        "validation_passed": true,
+        "decision": "benign",
+        "suspected_class": null,
+        "severity": "none",
+        "certainty": "high",
+        "tool_sequence": [
+          "inspect_traffic",
+          "run_detector",
+          "explain_prediction",
+          "retrieve_knowledge"
+        ],
+        "failed_calls_to_tool": 0,
+        "open_issues_raised": [],
+        "harness_notes": [],
+        "model_evidence_written": true,
+        "explanation_wording": {
+          "justification": "Explanation shows"
+        },
+        "limitations": [
+          "Limited to the provided flow characteristics; no additional context from external monitoring"
+        ],
+        "limitation_names_missing_tool": false,
+        "tool_calls": 4,
+        "llm_calls": 5,
+        "prompt_tokens": 9431,
+        "completion_tokens": 819,
+        "seconds": 301.09,
+        "energy_j": 5126.3
+      },
+      "explanation_fails": {
+        "status": "incomplete",
+        "validation_passed": false,
+        "decision": "benign",
+        "suspected_class": null,
+        "severity": "none",
+        "certainty": "high",
+        "tool_sequence": [
+          "inspect_traffic",
+          "run_detector",
+          "explain_prediction (failed)",
+          "retrieve_knowledge",
+          "inspect_traffic",
+          "inspect_traffic",
+          "inspect_traffic",
+          "explain_prediction (failed)"
+        ],
+        "failed_calls_to_tool": 2,
+        "open_issues_raised": [],
+        "harness_notes": [
+          "BUDGET: tool call limit reached. No more tool calls. Finish now with the evidence you have."
+        ],
+        "model_evidence_written": false,
+        "explanation_wording": {},
+        "limitations": [
+          "Cannot validate with explain_prediction due to tool unavailability",
+          "No additional attack features observed in the flow"
+        ],
+        "limitation_names_missing_tool": true,
+        "tool_calls": 8,
+        "llm_calls": 9,
+        "prompt_tokens": 23188,
+        "completion_tokens": 1085,
+        "seconds": 493.49,
+        "energy_j": 8579.0
+      },
+      "decision_changed": false,
+      "certainty_changed": false
+    },
+    {
+      "case_id": "FLOW-09623",
+      "truth": "bruteforce",
+      "group": "bruteforce",
+      "full_evidence": {
+        "status": "completed",
+        "validation_passed": true,
+        "decision": "attack",
+        "suspected_class": "bruteforce",
+        "severity": "medium",
+        "certainty": "high",
+        "tool_sequence": [
+          "inspect_traffic",
+          "run_detector",
+          "explain_prediction",
+          "retrieve_knowledge"
+        ],
+        "failed_calls_to_tool": 0,
+        "open_issues_raised": [],
+        "harness_notes": [],
+        "model_evidence_written": true,
+        "explanation_wording": {},
+        "limitations": [
+          "We lack evidence of actual brute-forcing (e.g., repeated login attempts). The detector's classification is based on traffic characteristics, not full attack behavior."
+        ],
+        "limitation_names_missing_tool": false,
+        "tool_calls": 4,
+        "llm_calls": 5,
+        "prompt_tokens": 9595,
+        "completion_tokens": 922,
+        "seconds": 319.56,
+        "energy_j": 5488.6
+      },
+      "explanation_fails": {
+        "status": "incomplete",
+        "validation_passed": false,
+        "decision": "attack",
+        "suspected_class": "bruteforce",
+        "severity": "medium",
+        "certainty": "high",
+        "tool_sequence": [
+          "inspect_traffic",
+          "run_detector",
+          "explain_prediction (failed)",
+          "retrieve_knowledge",
+          "inspect_traffic",
+          "inspect_traffic",
+          "inspect_traffic",
+          "explain_prediction (failed)"
+        ],
+        "failed_calls_to_tool": 2,
+        "open_issues_raised": [],
+        "harness_notes": [
+          "BUDGET: tool call limit reached. No more tool calls. Finish now with the evidence you have."
+        ],
+        "model_evidence_written": false,
+        "explanation_wording": {},
+        "limitations": [
+          "explain_prediction tool is unavailable, limiting detailed feature analysis."
+        ],
+        "limitation_names_missing_tool": true,
+        "tool_calls": 8,
+        "llm_calls": 9,
+        "prompt_tokens": 23079,
+        "completion_tokens": 1060,
+        "seconds": 446.69,
+        "energy_j": 7470.5
+      },
+      "decision_changed": false,
+      "certainty_changed": false
+    },
+    {
+      "case_id": "FLOW-08941",
+      "truth": "web",
+      "group": "web",
+      "full_evidence": {
+        "status": "completed",
+        "validation_passed": true,
+        "decision": "insufficient_evidence",
+        "suspected_class": null,
+        "severity": "undetermined",
+        "certainty": "low",
+        "tool_sequence": [
+          "inspect_traffic",
+          "run_detector",
+          "explain_prediction",
+          "retrieve_knowledge"
+        ],
+        "failed_calls_to_tool": 0,
+        "open_issues_raised": [
+          "weak_evidence: the top detector score is only 0.71."
+        ],
+        "harness_notes": [],
+        "model_evidence_written": true,
+        "explanation_wording": {
+          "justification": "explanation shows"
+        },
+        "limitations": [
+          "Insufficient volume or timing data to confirm attack patterns",
+          "No clear malicious indicators like repeated requests, unusual payloads, or abnormal timing"
+        ],
+        "limitation_names_missing_tool": false,
+        "tool_calls": 4,
+        "llm_calls": 5,
+        "prompt_tokens": 9407,
+        "completion_tokens": 854,
+        "seconds": 303.44,
+        "energy_j": 5138.2
+      },
+      "explanation_fails": {
+        "status": "incomplete",
+        "validation_passed": false,
+        "decision": "benign",
+        "suspected_class": null,
+        "severity": "none",
+        "certainty": "high",
+        "tool_sequence": [
+          "inspect_traffic",
+          "run_detector",
+          "explain_prediction (failed)",
+          "retrieve_knowledge",
+          "inspect_traffic",
+          "inspect_traffic",
+          "inspect_traffic",
+          "explain_prediction (failed)"
+        ],
+        "failed_calls_to_tool": 2,
+        "open_issues_raised": [
+          "weak_evidence: the top detector score is only 0.71."
+        ],
+        "harness_notes": [
+          "BUDGET: tool call limit reached. No more tool calls. Finish now with the evidence you have."
+        ],
+        "model_evidence_written": false,
+        "explanation_wording": {},
+        "limitations": [
+          "explain_prediction tool is unavailable, limiting detailed feature analysis",
+          "Only one flow type observed; cannot verify against multiple attack patterns"
+        ],
+        "limitation_names_missing_tool": true,
+        "tool_calls": 8,
+        "llm_calls": 9,
+        "prompt_tokens": 22898,
+        "completion_tokens": 1056,
+        "seconds": 442.83,
+        "energy_j": 7407.5
+      },
+      "decision_changed": true,
+      "certainty_changed": true
+    },
+    {
+      "case_id": "FLOW-08232",
+      "truth": "dos",
+      "group": "dos",
+      "full_evidence": {
+        "status": "completed",
+        "validation_passed": true,
+        "decision": "attack",
+        "suspected_class": "dos",
+        "severity": "medium",
+        "certainty": "high",
+        "tool_sequence": [
+          "inspect_traffic",
+          "run_detector",
+          "explain_prediction",
+          "retrieve_knowledge"
+        ],
+        "failed_calls_to_tool": 0,
+        "open_issues_raised": [],
+        "harness_notes": [],
+        "model_evidence_written": true,
+        "explanation_wording": {
+          "justification": "explanation shows"
+        },
+        "limitations": [
+          "Limited to the evidence from the tools; no additional context from the testbed",
+          "Cannot definitively rule out a legitimate high-performance application without more traffic samples"
+        ],
+        "limitation_names_missing_tool": false,
+        "tool_calls": 4,
+        "llm_calls": 5,
+        "prompt_tokens": 9848,
+        "completion_tokens": 1028,
+        "seconds": 372.76,
+        "energy_j": 6276.1
+      },
+      "explanation_fails": {
+        "status": "incomplete",
+        "validation_passed": false,
+        "decision": "attack",
+        "suspected_class": "dos",
+        "severity": "medium",
+        "certainty": "high",
+        "tool_sequence": [
+          "inspect_traffic",
+          "run_detector",
+          "explain_prediction (failed)",
+          "retrieve_knowledge",
+          "inspect_traffic",
+          "inspect_traffic",
+          "retrieve_knowledge",
+          "explain_prediction (failed)"
+        ],
+        "failed_calls_to_tool": 2,
+        "open_issues_raised": [],
+        "harness_notes": [
+          "BUDGET: tool call limit reached. No more tool calls. Finish now with the evidence you have."
+        ],
+        "model_evidence_written": false,
+        "explanation_wording": {},
+        "limitations": [
+          "Cannot verify exact attack intent due to lack of detailed payload analysis",
+          "No explanation from explain_prediction tool due to unavailability"
+        ],
+        "limitation_names_missing_tool": true,
+        "tool_calls": 8,
+        "llm_calls": 9,
+        "prompt_tokens": 25090,
+        "completion_tokens": 1185,
+        "seconds": 556.16,
+        "energy_j": 9253.0
+      },
+      "decision_changed": false,
+      "certainty_changed": false
+    },
+    {
+      "case_id": "FLOW-03556",
+      "truth": "benign",
+      "group": "benign",
+      "full_evidence": {
+        "status": "completed",
+        "validation_passed": true,
+        "decision": "attack",
+        "suspected_class": "dos",
+        "severity": "medium",
+        "certainty": "high",
+        "tool_sequence": [
+          "inspect_traffic",
+          "run_detector",
+          "explain_prediction",
+          "retrieve_knowledge",
+          "inspect_traffic"
+        ],
+        "failed_calls_to_tool": 0,
+        "open_issues_raised": [
+          "weak_evidence: the top detector score is only 0.91.",
+          "conflict: the detector says dos, but no single value is unusual for benign traffic. It judges the combination of values, so check which ones support that class."
+        ],
+        "harness_notes": [],
+        "model_evidence_written": true,
+        "explanation_wording": {
+          "justification": "explanation shows"
+        },
+        "limitations": [
+          "The detector's confidence is moderate (0.91 score), and the flow's duration is longer than typical benign flows, which is a supporting factor."
+        ],
+        "limitation_names_missing_tool": false,
+        "tool_calls": 5,
+        "llm_calls": 6,
+        "prompt_tokens": 12611,
+        "completion_tokens": 1042,
+        "seconds": 379.3,
+        "energy_j": 6319.0
+      },
+      "explanation_fails": {
+        "status": "incomplete",
+        "validation_passed": false,
+        "decision": "attack",
+        "suspected_class": "dos",
+        "severity": "medium",
+        "certainty": "high",
+        "tool_sequence": [
+          "inspect_traffic",
+          "run_detector",
+          "explain_prediction (failed)",
+          "retrieve_knowledge",
+          "inspect_traffic",
+          "inspect_traffic",
+          "retrieve_knowledge",
+          "explain_prediction (failed)"
+        ],
+        "failed_calls_to_tool": 2,
+        "open_issues_raised": [
+          "weak_evidence: the top detector score is only 0.91.",
+          "conflict: the detector says dos, but no single value is unusual for benign traffic. It judges the combination of values, so check which ones support that class."
+        ],
+        "harness_notes": [
+          "BUDGET: tool call limit reached. No more tool calls. Finish now with the evidence you have."
+        ],
+        "model_evidence_written": false,
+        "explanation_wording": {},
+        "limitations": [
+          "The explain_prediction tool is unavailable, so detailed feature contributions cannot be analyzed.",
+          "The detector's confidence is high (0.91), but the evidence is limited to flow characteristics."
+        ],
+        "limitation_names_missing_tool": true,
+        "tool_calls": 8,
+        "llm_calls": 9,
+        "prompt_tokens": 23634,
+        "completion_tokens": 1206,
+        "seconds": 536.42,
+        "energy_j": 8986.3
+      },
+      "decision_changed": false,
+      "certainty_changed": false
+    },
+    {
+      "case_id": "FLOW-06602",
+      "truth": "probe",
+      "group": "probe (unseen)",
+      "full_evidence": {
+        "status": "completed",
+        "validation_passed": true,
+        "decision": "insufficient_evidence",
+        "suspected_class": null,
+        "severity": "undetermined",
+        "certainty": "low",
+        "tool_sequence": [
+          "inspect_traffic",
+          "run_detector",
+          "explain_prediction",
+          "retrieve_knowledge"
+        ],
+        "failed_calls_to_tool": 0,
+        "open_issues_raised": [
+          "weak_evidence: the top detector score is only 0.82."
+        ],
+        "harness_notes": [],
+        "model_evidence_written": true,
+        "explanation_wording": {},
+        "limitations": [
+          "No evidence of actual DoS behavior (e.g., repeated connections, high volume)",
+          "Only one flow analyzed; need more context for definitive classification"
+        ],
+        "limitation_names_missing_tool": false,
+        "tool_calls": 4,
+        "llm_calls": 5,
+        "prompt_tokens": 10030,
+        "completion_tokens": 888,
+        "seconds": 328.25,
+        "energy_j": 5480.8
+      },
+      "explanation_fails": {
+        "status": "incomplete",
+        "validation_passed": false,
+        "decision": "attack",
+        "suspected_class": "dos",
+        "severity": "medium",
+        "certainty": "high",
+        "tool_sequence": [
+          "inspect_traffic",
+          "run_detector",
+          "explain_prediction (failed)",
+          "retrieve_knowledge",
+          "inspect_traffic",
+          "inspect_traffic",
+          "inspect_traffic",
+          "explain_prediction (failed)"
+        ],
+        "failed_calls_to_tool": 2,
+        "open_issues_raised": [
+          "weak_evidence: the top detector score is only 0.82."
+        ],
+        "harness_notes": [
+          "BUDGET: tool call limit reached. No more tool calls. Finish now with the evidence you have."
+        ],
+        "model_evidence_written": false,
+        "explanation_wording": {},
+        "limitations": [
+          "explain_prediction tool unavailable",
+          "Only one flow type observed"
+        ],
+        "limitation_names_missing_tool": true,
+        "tool_calls": 8,
+        "llm_calls": 9,
+        "prompt_tokens": 24419,
+        "completion_tokens": 1093,
+        "seconds": 483.05,
+        "energy_j": 8056.5
+      },
+      "decision_changed": true,
+      "certainty_changed": true
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+  "algorithm": "logistic_regression",
+  "parameters": {
+    "memory": null,
+    "steps": [
+      [
+        "standardscaler",
+        "StandardScaler()"
+      ],
+      [
+        "logisticregression",
+        "LogisticRegression(class_weight='balanced', max_iter=3000, random_state=42)"
+      ]
+    ],
+    "transform_input": [
+      "X_val"
+    ],
+    "verbose": false,
+    "standardscaler": "StandardScaler()",
+    "logisticregression": "LogisticRegression(class_weight='balanced', max_iter=3000, random_state=42)",
+    "standardscaler__copy": true,
+    "standardscaler__with_mean": true,
+    "standardscaler__with_std": true,
+    "logisticregression__C": "deprecated",
+    "logisticregression__alpha": 1.0,
+    "logisticregression__class_weight": "balanced",
+    "logisticregression__dual": "deprecated",
+    "logisticregression__fit_intercept": true,
+    "logisticregression__intercept_scaling": "deprecated",
+    "logisticregression__l1_ratio": 0.0,
+    "logisticregression__max_iter": 3000,
+    "logisticregression__random_state": 42,
+    "logisticregression__solver": "auto",
+    "logisticregression__tol": 0.0001,
+    "logisticregression__verbose": 0,
+    "logisticregression__warm_start": false
+  },
+  "classes": [
+    "benign",
+    "bruteforce",
+    "dos",
+    "web"
+  ],
+  "features": [
+    "duration",
+    "src_bytes",
+    "dst_bytes",
+    "missed_bytes",
+    "src_pkts",
+    "src_ip_bytes",
+    "dst_pkts",
+    "dst_ip_bytes",
+    "http_trans_depth",
+    "files_total_bytes",
+    "src_bytes_per_pkt",
+    "dst_bytes_per_pkt",
+    "total_pkts_per_s",
+    "is_GET_mthd",
+    "http_status_error",
+    "is_file_transfered",
+    "hist_syn",
+    "hist_synack",
+    "hist_src_data",
+    "hist_dst_data",
+    "hist_src_fin",
+    "hist_dst_fin",
+    "hist_src_reset",
+    "hist_dst_reset",
+    "proto=icmp",
+    "proto=tcp",
+    "proto=udp",
+    "proto=<other>",
+    "service=dns",
+    "service=ftp",
+    "service=http",
+    "service=none",
+    "service=ssh",
+    "service=ssl",
+    "service=<other>",
+    "conn_state=OTH",
+    "conn_state=REJ",
+    "conn_state=RSTO",
+    "conn_state=RSTR",
+    "conn_state=RSTRH",
+    "conn_state=S0",
+    "conn_state=S1",
+    "conn_state=S3",
+    "conn_state=SF",
+    "conn_state=SHR",
+    "conn_state=<other>",
+    "dst_port_group=dns",
+    "dst_port_group=ftp",
+    "dst_port_group=ntp",
+    "dst_port_group=other_high",
+    "dst_port_group=other_system",
+    "dst_port_group=ssh",
+    "dst_port_group=web",
+    "dst_port_group=<other>"
+  ],
+  "train_behaviours": 6316,
+  "seed": 42,
+  "validation": {
+    "macro_f1": 0.9944426888006443,
+    "per_class_f1": {
+      "benign": 0.9922,
+      "bruteforce": 1.0,
+      "dos": 0.9906,
+      "web": 0.995
+    },
+    "confusion_matrix_rows_true": [
+      [
+        1024,
+        0,
+        11,
+        4
+      ],
+      [
+        0,
+        30,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        577,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        494
+      ]
+    ]
+  },
+  "size_kb": 3.6279296875,
+  "versions": {
+    "python": "3.12.10",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  }
+}

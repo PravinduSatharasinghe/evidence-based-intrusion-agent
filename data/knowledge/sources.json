@@ -1,0 +1,137 @@
+{
+  "T1498.001": {
+    "title": "MITRE ATT&CK T1498.001 Network Denial of Service: Direct Network Flood",
+    "url": "https://attack.mitre.org/techniques/T1498/001/",
+    "licence": "MITRE ATT&CK terms of use",
+    "attribution": "© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.",
+    "retrieved": "2026-12-14",
+    "sha256": "5a5ca77e45779381dd99938b8cc76d5304a414fbd26bfad24936e585904191e9",
+    "passages": 3
+  },
+  "T1499.001": {
+    "title": "MITRE ATT&CK T1499.001 Endpoint Denial of Service: OS Exhaustion Flood",
+    "url": "https://attack.mitre.org/techniques/T1499/001/",
+    "licence": "MITRE ATT&CK terms of use",
+    "attribution": "© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.",
+    "retrieved": "2026-12-14",
+    "sha256": "e9933ced04180c6f5dc8360fe11f3cde497cbcd7be64084498f1186415e27694",
+    "passages": 4
+  },
+  "T1499.002": {
+    "title": "MITRE ATT&CK T1499.002 Endpoint Denial of Service: Service Exhaustion Flood",
+    "url": "https://attack.mitre.org/techniques/T1499/002/",
+    "licence": "MITRE ATT&CK terms of use",
+    "attribution": "© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.",
+    "retrieved": "2026-12-14",
+    "sha256": "2e3a3f9890f0a94b9b19a503fe5aa64f5bf6a6586f736085b7bcc66dd55b4b5c",
+    "passages": 4
+  },
+  "T1110": {
+    "title": "MITRE ATT&CK T1110 Brute Force",
+    "url": "https://attack.mitre.org/techniques/T1110/",
+    "licence": "MITRE ATT&CK terms of use",
+    "attribution": "© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.",
+    "retrieved": "2026-12-14",
+    "sha256": "9b225649147e1914e6d669d5eb721e8d5b9ecbb2e7b6856112d01919a4c5917d",
+    "passages": 4
+  },
+  "T1110.001": {
+    "title": "MITRE ATT&CK T1110.001 Brute Force: Password Guessing",
+    "url": "https://attack.mitre.org/techniques/T1110/001/",
+    "licence": "MITRE ATT&CK terms of use",
+    "attribution": "© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.",
+    "retrieved": "2026-12-14",
+    "sha256": "af5586652a302a244aed69c3832f4f2cc31d48de8a2371c8963c9ef8636adbe7",
+    "passages": 5
+  },
+  "T1190": {
+    "title": "MITRE ATT&CK T1190 Exploit Public-Facing Application",
+    "url": "https://attack.mitre.org/techniques/T1190/",
+    "licence": "MITRE ATT&CK terms of use",
+    "attribution": "© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.",
+    "retrieved": "2026-12-14",
+    "sha256": "9b1f84bfa99184390e7f7ba692d2e6434c730e784baa38d0acee5bf96fc76503",
+    "passages": 5
+  },
+  "T1595.003": {
+    "title": "MITRE ATT&CK T1595.003 Active Scanning: Wordlist Scanning",
+    "url": "https://attack.mitre.org/techniques/T1595/003/",
+    "licence": "MITRE ATT&CK terms of use",
+    "attribution": "© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.",
+    "retrieved": "2026-12-14",
+    "sha256": "70dffeeae2d343499c0aa469614a09696c64c546b9fbdde92efeddc9f922c8b9",
+    "passages": 4
+  },
+  "T1046": {
+    "title": "MITRE ATT&CK T1046 Network Service Discovery",
+    "url": "https://attack.mitre.org/techniques/T1046/",
+    "licence": "MITRE ATT&CK terms of use",
+    "attribution": "© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.",
+    "retrieved": "2026-12-14",
+    "sha256": "3a8529205afa7d5a25fcf81030ffff1a1b33dcf4260ea71f0c54827f87250f95",
+    "passages": 3
+  },
+  "OWASP-SQLI": {
+    "title": "OWASP SQL Injection",
+    "url": "https://community.owasp.org/attacks/SQL_Injection",
+    "licence": "CC BY-SA 4.0",
+    "attribution": "OWASP Foundation",
+    "retrieved": "2026-12-14",
+    "sha256": "c8fdec51776deb2954f3a276feabddb30ad940dd300b4fbc05e1e68524a522c8",
+    "passages": 6
+  },
+  "OWASP-XSS": {
+    "title": "OWASP Cross Site Scripting (XSS)",
+    "url": "https://community.owasp.org/attacks/xss/",
+    "licence": "CC BY-SA 4.0",
+    "attribution": "OWASP Foundation",
+    "retrieved": "2026-12-14",
+    "sha256": "d4442eecb06a924655597ee013ae7c2cc61123a73722be3ec271f77ac3d6a5b9",
+    "passages": 8
+  },
+  "OWASP-FB": {
+    "title": "OWASP Forced Browsing",
+    "url": "https://community.owasp.org/attacks/Forced_browsing",
+    "licence": "CC BY-SA 4.0",
+    "attribution": "OWASP Foundation",
+    "retrieved": "2026-12-14",
+    "sha256": "bdac8a2c50b041c44b94613c3c6a5ba3d9ac521739cf26feb2b001162e0b3f6d",
+    "passages": 2
+  },
+  "RFC4987": {
+    "title": "RFC 4987 TCP SYN Flooding Attacks and Common Mitigations",
+    "url": "https://www.rfc-editor.org/rfc/rfc4987.txt",
+    "licence": "IETF Trust Legal Provisions 5.0",
+    "attribution": "Unmodified excerpt, attributed to the IETF and the RFC named",
+    "retrieved": "2026-12-14",
+    "sha256": "cde4ce998a6c9e34580c27fa5cafdbc4f9b90017b07e0768217bab1b83273d61",
+    "passages": 14
+  },
+  "RFC4732": {
+    "title": "RFC 4732 Internet Denial-of-Service Considerations",
+    "url": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+    "licence": "IETF Trust Legal Provisions 5.0",
+    "attribution": "Unmodified excerpt, attributed to the IETF and the RFC named",
+    "retrieved": "2026-12-14",
+    "sha256": "27b3234d711d81f19c004c9387de4741ebd54ed6dd4c4c541587c064d5151eff",
+    "passages": 15
+  },
+  "RFC792": {
+    "title": "RFC 792 Internet Control Message Protocol",
+    "url": "https://www.rfc-editor.org/rfc/rfc792.txt",
+    "licence": "IETF Trust Legal Provisions 5.0",
+    "attribution": "Unmodified excerpt, attributed to the IETF and the RFC named",
+    "retrieved": "2026-12-14",
+    "sha256": "58714393ded142bacf188d7e8977eef98f4110c4c87ac94595f750df5664c2c6",
+    "passages": 4
+  },
+  "ZEEK": {
+    "title": "Zeek conn.log documentation",
+    "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+    "licence": "CC BY 4.0 (zeek-docs repository)",
+    "attribution": "The Zeek Project",
+    "retrieved": "2026-12-14",
+    "sha256": "9154f5f0e03e7051cc1689369a38ee15d3781fc2627601ee9c818fd4376f2654",
+    "passages": 4
+  }
+}

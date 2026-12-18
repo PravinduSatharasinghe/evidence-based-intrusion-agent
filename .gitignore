@@ -1,0 +1,15 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Dataset: download it with the command in README.md (CC BY 4.0, 227 MB, over GitHub's file limit).
+# data/processed/ is rebuilt by src/ingest.py and src/prepare.py and holds the labels.
+data/raw/Network_Dataset.csv
+data/processed/
+
+# Local only
+logs/
+.claude/
+*.mp4
+Code_Exercise_*.pdf

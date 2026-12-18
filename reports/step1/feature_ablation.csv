@@ -1,0 +1,7 @@
+features,cv_macro_f1,cv_se
+all_features,0.9879,0.0014
+no_port_group,0.9862,0.0022
+no_service,0.9871,0.0015
+no_port_or_service,0.8177,0.0395
+no_http_fields,0.9815,0.0013
+no_duration_or_rate,0.9869,0.0022

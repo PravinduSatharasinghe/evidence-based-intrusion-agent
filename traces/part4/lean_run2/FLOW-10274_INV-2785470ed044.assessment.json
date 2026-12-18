@@ -1,0 +1,224 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-10274",
+  "investigation_id": "INV-2785470ed044",
+  "finished": "2026-12-17T17:12:14.559+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "certainty": "high",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-e7257369",
+    "predicted_class": "bruteforce",
+    "top_score": 0.9999,
+    "class_scores": {
+      "benign": 0.0001,
+      "bruteforce": 0.9999,
+      "dos": 0.0,
+      "web": 0.0
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The flow uses FTP service and FTP port group, which are both unusual in benign flows (0.0% occurrence). The detector classified it as bruteforce with high confidence (0.9999). The explanation shows strong positive SHAP contributions from service and dst_port_group features.",
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E2": "run_detector",
+      "E3": "explain_prediction",
+      "E4": "retrieve_knowledge"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts bruteforce with score 0.9999 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-10274"
+      ],
+      "statement": "service = ftp (benign reference: same value in 0.0% of benign flows; unusual).",
+      "agent_note": "FTP service (21/TCP) which is uncommon in benign flows (0.0%)"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-10274"
+      ],
+      "statement": "dst_port_group = ftp (benign reference: same value in 0.0% of benign flows; unusual).",
+      "agent_note": "FTP port group (21) which is absent in benign flows"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-10274"
+      ],
+      "statement": "conn_state = SF (benign reference: same value in 65.6% of benign flows; within it).",
+      "agent_note": "State SF (established) which is typical but not definitive"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "Detector strongly supports bruteforce due to FTP service and port group",
+      "statement": "Explanation of class bruteforce on the bruteforce logit (before softmax); positive supports bruteforce, negative opposes it: supporting dst_port_group = ftp (+5.632), service = ftp (+5.206); opposing hist_src_reset = 1 (-0.382)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-01a10172",
+    "explained_class": "bruteforce",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "bruteforce logit (before softmax); positive supports bruteforce, negative opposes it",
+    "base_value": -2.153,
+    "target_logit": 9.16,
+    "other_features_total": 0.858,
+    "supporting": [
+      {
+        "feature": "dst_port_group",
+        "value": "ftp",
+        "contribution": 5.632
+      },
+      {
+        "feature": "service",
+        "value": "ftp",
+        "contribution": 5.206
+      }
+    ],
+    "opposing": [
+      {
+        "feature": "hist_src_reset",
+        "value": 1,
+        "contribution": -0.382
+      }
+    ],
+    "meaning": "Detector strongly supports bruteforce due to FTP service and port group",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "T1110.001-P2",
+      "evidence_id": "E4",
+      "call_id": "CALL-834da4f8",
+      "source_title": "MITRE ATT&CK T1110.001 Brute Force: Password Guessing, Description",
+      "source_reference": "https://attack.mitre.org/techniques/T1110/001/",
+      "passage": "Guessing passwords can be a risky option because it could cause numerous authentication failures and account lockouts, depending on the organization's login failure policies. Typically, management services over commonly used ports are used when guessing passwords. Commonly targeted services include the following: SSH (22/TCP) Telnet (23/TCP) FTP (21/TCP) NetBIOS / SMB / Samba (139/TCP & 445/TCP) LDAP (389/TCP) Kerberos (88/TCP) RDP / Terminal Services (3389/TCP) HTTP/HTTP Management Services (80/TCP & 443/TCP) MSSQL (1433/TCP) Oracle (1521/TCP) MySQL (3306/TCP) VNC (5900/TCP) SNMP (161/UDP and 162/TCP/UDP)",
+      "how_it_relates": "Shows FTP is a common target for brute force attacks per MITRE ATT&CK"
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.9999 for bruteforce (E2) is the classifier's output. The assessment certainty, high, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": [
+      "hist_src_reset = 1 opposes bruteforce (contribution -0.382)"
+    ]
+  },
+  "alternative_explanations": [
+    "The flow could be legitimate FTP usage in a controlled environment where such services are allowed."
+  ],
+  "limitations": [
+    "We lack evidence of actual password guessing attempts (e.g., repeated login failures, varied credentials). The detector relies on service type and port group as proxies for attack intent."
+  ],
+  "response": {
+    "tier": "contain",
+    "policy": "Contain the source in proportion to the attack (for example rate-limit or block it) once its scope is confirmed.",
+    "agent_recommendation": "Monitor for repeated connection attempts and authentication failures. If confirmed, apply rate limiting and credential policies. For now, treat as potential attack pending further evidence."
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-93c7ab85",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-10274",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-17T17:08:23.212+00:00",
+      "result_sha256": "a255786c7d3ce9718f1dd36d3d63ea888e862548392b54fb4f51f2407194d614"
+    },
+    {
+      "call_id": "CALL-e7257369",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-10274"
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-17T17:08:51.044+00:00",
+      "result_sha256": "87256816fb996aa9eb59a9f8d8e0ca9c4b571557470a92e0c5eb6cce90af8d63"
+    },
+    {
+      "call_id": "CALL-01a10172",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-10274",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.015,
+      "started": "2026-12-17T17:09:08.904+00:00",
+      "result_sha256": "9f2e92928eafbe1cf2fc6cac11549b9d4aff6331064e326e0e51e22dde7433bb"
+    },
+    {
+      "call_id": "CALL-834da4f8",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "ftp brute force attack detection",
+        "top_k": 2
+      },
+      "status": "ok",
+      "duration_s": 0.0,
+      "started": "2026-12-17T17:09:27.916+00:00",
+      "result_sha256": "68ba9f58061a77d7b45ea050b070f940c3857ab5991d65a82db5f66bd921e782"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/part4/lean_run2/FLOW-10274_INV-2785470ed044.jsonl",
+    "trace_sha256": "f164c9a580c08952d8e4f7a870d821737bedd78cf84b63a482ed93fd09332438",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "cfccbc21def6441affa50d73e8a5c38b1892de4f7ce59aa56745afb8b7ef1d77",
+    "cases": "agent",
+    "totals": {
+      "elapsed_s": 242.58,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 9217,
+      "completion_tokens": 842,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

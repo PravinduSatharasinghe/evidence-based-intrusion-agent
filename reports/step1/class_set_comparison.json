@@ -1,0 +1,280 @@
+{
+  "with_probe": {
+    "partition_sizes": {
+      "test": {
+        "benign": 1039,
+        "bruteforce": 36,
+        "dos": 511,
+        "probe": 88,
+        "web": 507
+      },
+      "train": {
+        "benign": 3118,
+        "bruteforce": 184,
+        "dos": 1351,
+        "probe": 266,
+        "web": 1663
+      },
+      "val": {
+        "benign": 1039,
+        "bruteforce": 30,
+        "dos": 577,
+        "probe": 87,
+        "web": 495
+      }
+    },
+    "identical_across_classes": {
+      "behaviours": 23,
+      "flows_represented": 51142
+    },
+    "models": {
+      "logistic_regression/all": {
+        "cv_macro_f1": 0.9223255589912871,
+        "cv_sd": 0.02044796784495234,
+        "cv_worst_fold": 0.8845696880579297,
+        "cv_benign_fpr": 0.052920456572141956,
+        "cv_per_class_f1": {
+          "benign": 0.966,
+          "bruteforce": 0.969,
+          "dos": 0.96,
+          "probe": 0.731,
+          "web": 0.985
+        },
+        "val_macro_f1": 0.932565572652045,
+        "val_benign_fpr": 0.04716073147256978,
+        "val_errors": 67
+      },
+      "decision_tree/all": {
+        "cv_macro_f1": 0.8912694554135435,
+        "cv_sd": 0.07325090590173572,
+        "cv_worst_fold": 0.7056053333443202,
+        "cv_benign_fpr": 0.04661326501214143,
+        "cv_per_class_f1": {
+          "benign": 0.959,
+          "bruteforce": 0.933,
+          "dos": 0.92,
+          "probe": 0.681,
+          "web": 0.963
+        },
+        "val_macro_f1": 0.8417976193789917,
+        "val_benign_fpr": 0.03464870067372473,
+        "val_errors": 205
+      },
+      "random_forest/all": {
+        "cv_macro_f1": 0.9434811685998413,
+        "cv_sd": 0.020302103305583352,
+        "cv_worst_fold": 0.9118963804869764,
+        "cv_benign_fpr": 0.02577084276522479,
+        "cv_per_class_f1": {
+          "benign": 0.977,
+          "bruteforce": 0.967,
+          "dos": 0.956,
+          "probe": 0.83,
+          "web": 0.988
+        },
+        "val_macro_f1": 0.9605991946504933,
+        "val_benign_fpr": 0.02791145332050048,
+        "val_errors": 39
+      },
+      "lightgbm/all": {
+        "cv_macro_f1": 0.9453274219334837,
+        "cv_sd": 0.023699443350473925,
+        "cv_worst_fold": 0.899688521322379,
+        "cv_benign_fpr": 0.016578349864866716,
+        "cv_per_class_f1": {
+          "benign": 0.973,
+          "bruteforce": 0.967,
+          "dos": 0.938,
+          "probe": 0.858,
+          "web": 0.991
+        },
+        "val_macro_f1": 0.9679831642855374,
+        "val_benign_fpr": 0.014436958614051972,
+        "val_errors": 29
+      },
+      "lightgbm/no_port_group": {
+        "cv_macro_f1": 0.9405814080300965,
+        "cv_sd": 0.01849209454249644,
+        "cv_worst_fold": 0.9050035878554267,
+        "cv_benign_fpr": 0.01411302492763167,
+        "cv_per_class_f1": {
+          "benign": 0.976,
+          "bruteforce": 0.982,
+          "dos": 0.928,
+          "probe": 0.826,
+          "web": 0.991
+        },
+        "val_macro_f1": 0.9382315678629034,
+        "val_benign_fpr": 0.014436958614051972,
+        "val_errors": 57
+      },
+      "lightgbm/no_port_or_service": {
+        "cv_macro_f1": 0.8549092288889493,
+        "cv_sd": 0.08901509401133109,
+        "cv_worst_fold": 0.73681202863445,
+        "cv_benign_fpr": 0.012186175247973,
+        "cv_per_class_f1": {
+          "benign": 0.962,
+          "bruteforce": 0.568,
+          "dos": 0.932,
+          "probe": 0.822,
+          "web": 0.991
+        },
+        "val_macro_f1": 0.8958822935642843,
+        "val_benign_fpr": 0.011549566891241578,
+        "val_errors": 64
+      }
+    },
+    "identical_pairs": {
+      "benign+dos": {
+        "benign": 21,
+        "dos": 3,
+        "probe": 0
+      },
+      "benign+dos+probe": {
+        "benign": 2,
+        "dos": 6,
+        "probe": 1
+      },
+      "benign+probe": {
+        "benign": 6,
+        "dos": 0,
+        "probe": 5330
+      },
+      "dos+probe": {
+        "benign": 0,
+        "dos": 45737,
+        "probe": 36
+      }
+    }
+  },
+  "without_probe": {
+    "partition_sizes": {
+      "test": {
+        "benign": 1039,
+        "bruteforce": 36,
+        "dos": 511,
+        "web": 507
+      },
+      "train": {
+        "benign": 3118,
+        "bruteforce": 184,
+        "dos": 1351,
+        "web": 1663
+      },
+      "val": {
+        "benign": 1039,
+        "bruteforce": 30,
+        "dos": 577,
+        "web": 495
+      }
+    },
+    "identical_across_classes": {
+      "behaviours": 8,
+      "flows_represented": 32
+    },
+    "models": {
+      "logistic_regression/all": {
+        "cv_macro_f1": 0.9853661273343789,
+        "cv_sd": 0.007372504966514526,
+        "cv_worst_fold": 0.970218232496506,
+        "cv_benign_fpr": 0.02052722558340536,
+        "cv_per_class_f1": {
+          "benign": 0.985,
+          "bruteforce": 0.994,
+          "dos": 0.975,
+          "web": 0.988
+        },
+        "val_macro_f1": 0.9944426888006443,
+        "val_benign_fpr": 0.014436958614051972,
+        "val_errors": 16
+      },
+      "decision_tree/all": {
+        "cv_macro_f1": 0.9494547090445022,
+        "cv_sd": 0.052916442920434334,
+        "cv_worst_fold": 0.8301567350685979,
+        "cv_benign_fpr": 0.0195672305222867,
+        "cv_per_class_f1": {
+          "benign": 0.965,
+          "bruteforce": 0.982,
+          "dos": 0.883,
+          "web": 0.968
+        },
+        "val_macro_f1": 0.9685102044844935,
+        "val_benign_fpr": 0.014436958614051972,
+        "val_errors": 20
+      },
+      "random_forest/all": {
+        "cv_macro_f1": 0.9839119772986809,
+        "cv_sd": 0.009221560548023824,
+        "cv_worst_fold": 0.9692415039576745,
+        "cv_benign_fpr": 0.008765999917685311,
+        "cv_per_class_f1": {
+          "benign": 0.989,
+          "bruteforce": 0.975,
+          "dos": 0.98,
+          "web": 0.993
+        },
+        "val_macro_f1": 0.9963756422937876,
+        "val_benign_fpr": 0.004812319538017324,
+        "val_errors": 10
+      },
+      "lightgbm/all": {
+        "cv_macro_f1": 0.9900596144982589,
+        "cv_sd": 0.005063597097901755,
+        "cv_worst_fold": 0.9800098135683015,
+        "cv_benign_fpr": 0.00855198172613903,
+        "cv_per_class_f1": {
+          "benign": 0.991,
+          "bruteforce": 0.99,
+          "dos": 0.983,
+          "web": 0.996
+        },
+        "val_macro_f1": 0.9989174015413784,
+        "val_benign_fpr": 0.0019249278152069298,
+        "val_errors": 3
+      },
+      "lightgbm/no_port_group": {
+        "cv_macro_f1": 0.9832230677709778,
+        "cv_sd": 0.021482289761484592,
+        "cv_worst_fold": 0.907675625713833,
+        "cv_benign_fpr": 0.009516606988517102,
+        "cv_per_class_f1": {
+          "benign": 0.984,
+          "bruteforce": 0.993,
+          "dos": 0.961,
+          "web": 0.995
+        },
+        "val_macro_f1": 0.9929765647969595,
+        "val_benign_fpr": 0.0038498556304138597,
+        "val_errors": 9
+      },
+      "lightgbm/no_port_or_service": {
+        "cv_macro_f1": 0.8636853751715047,
+        "cv_sd": 0.12662435777741193,
+        "cv_worst_fold": 0.5963013693463581,
+        "cv_benign_fpr": 0.00994447188267413,
+        "cv_per_class_f1": {
+          "benign": 0.96,
+          "bruteforce": 0.572,
+          "dos": 0.927,
+          "web": 0.995
+        },
+        "val_macro_f1": 0.9577495506097546,
+        "val_benign_fpr": 0.006737247353224254,
+        "val_errors": 20
+      }
+    },
+    "probe_as_unknown_class": {
+      "n": 353,
+      "called": {
+        "benign": 228,
+        "dos": 91,
+        "web": 26,
+        "bruteforce": 8
+      },
+      "median_top_score": 0.973870736086079,
+      "share_with_top_score_above_0.9": 0.7252124645892352
+    }
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-03556",
+  "investigation_id": "INV-d085f5adcc78",
+  "finished": "2026-12-18T03:41:26.708+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "undetermined",
+  "certainty": "low",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-92a01692",
+    "predicted_class": "dos",
+    "top_score": 0.9126,
+    "class_scores": {
+      "benign": 0.0874,
+      "bruteforce": 0.0,
+      "dos": 0.9126,
+      "web": 0.0
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The detector classified as dos with high confidence (0.91 score) and SHAP contributions (duration, ICMP, high dst_data) align with DoS characteristics described in knowledge passages.",
+    "evidence_ids": [
+      "E1",
+      "E3",
+      "E4"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E3": "explain_prediction",
+      "E4": "retrieve_knowledge"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts dos with score 0.9126 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-03556"
+      ],
+      "statement": "proto = icmp (benign reference: same value in 1.6% of benign flows; within it).",
+      "agent_note": "ICMP protocol used, which is unusual but not inherently malicious"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-03556"
+      ],
+      "statement": "duration = 152.8 (benign reference: 98% of benign flows: 0 to 994.6, median 2.171; within it).",
+      "agent_note": "Flow lasted 152.8 seconds, which is longer than typical benign flows (median 2.171 seconds)"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-03556"
+      ],
+      "statement": "dst_port_group = other_system (benign reference: same value in 1.6% of benign flows; within it).",
+      "agent_note": "Destination port group is 'other_system', which is uncommon but not definitive"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "SHAP values show features that strongly support dos classification",
+      "statement": "Explanation of class dos on the dos logit (before softmax); positive supports dos, negative opposes it: supporting hist_dst_data = 0 (+3.438), duration = 152.8 (+1.818), proto = icmp (+1.44)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-39451609",
+    "explained_class": "dos",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "dos logit (before softmax); positive supports dos, negative opposes it",
+    "base_value": -0.493,
+    "target_logit": 7.892,
+    "other_features_total": 1.689,
+    "supporting": [
+      {
+        "feature": "hist_dst_data",
+        "value": 0,
+        "contribution": 3.438
+      },
+      {
+        "feature": "duration",
+        "value": 152.8,
+        "contribution": 1.818
+      },
+      {
+        "feature": "proto",
+        "value": "icmp",
+        "contribution": 1.44
+      }
+    ],
+    "opposing": [],
+    "meaning": "SHAP values show features that strongly support dos classification",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "T1498.001-P1",
+      "evidence_id": "E4",
+      "call_id": "CALL-0b64f5c8",
+      "source_title": "MITRE ATT&CK T1498.001 Network Denial of Service: Direct Network Flood, Description",
+      "source_reference": "https://attack.mitre.org/techniques/T1498/001/",
+      "passage": "Adversaries may attempt to cause a denial of service (DoS) by directly sending a high-volume of network traffic to a target. This DoS attack may also reduce the availability and functionality of the targeted system(s) and network. Direct Network Floods are when one or more systems are used to send a high-volume of network packets towards the targeted service's network. Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well.",
+      "how_it_relates": "Explains that high-volume ICMP traffic can cause DoS, matching the flow's duration and protocol"
+    },
+    {
+      "passage_id": "RFC4732-P10",
+      "evidence_id": "E4",
+      "call_id": "CALL-0b64f5c8",
+      "source_title": "RFC 4732 Internet Denial-of-Service Considerations, Section 2.7. DoS Attacks on Links",
+      "source_reference": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "passage": "The simplest DoS attack is to simply send enough non-congestion-controlled traffic such that a link becomes excessively congested, and legitimate traffic suffers unacceptably high packet loss.",
+      "how_it_relates": "Describes flooding attacks that match the flow's long duration"
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.9126 for dos (E2) is the classifier's output. The assessment certainty, low, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": [
+      "Harness note: the top detector score is only 0.91.",
+      "Harness note: the detector says dos, but no single value is unusual for benign traffic. It judges the combination of values, so check which ones support that class."
+    ]
+  },
+  "alternative_explanations": [
+    "The flow could be benign if it's a legitimate ICMP ping with normal duration",
+    "The flow might be a test of network path latency rather than an attack"
+  ],
+  "limitations": [
+    "No evidence of abnormal packet count or payload size that would confirm DoS",
+    "Only one flow observed; cannot assess repeated behavior"
+  ],
+  "response": {
+    "tier": "human_review",
+    "policy": "An analyst reviews the case before any action. No automatic containment.",
+    "agent_recommendation": "Request additional flows or packet captures to verify if the pattern persists, or analyze more detailed traffic metrics."
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-c4f9bc25",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-03556",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.032,
+      "started": "2026-12-18T03:37:17.177+00:00",
+      "result_sha256": "4fcf73ca4f3f0c90ea1b894bdb6fdb4893fc0c3fdb0452c8ff07e1a81d0c5e7c"
+    },
+    {
+      "call_id": "CALL-92a01692",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-03556"
+      },
+      "status": "ok",
+      "duration_s": 0.031,
+      "started": "2026-12-18T03:37:49.782+00:00",
+      "result_sha256": "ce6bfeabcf33ed10e28c596f7313621f7995a250f2b2ed88182f46fcb68a5ca8"
+    },
+    {
+      "call_id": "CALL-39451609",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-03556",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.031,
+      "started": "2026-12-18T03:38:10.325+00:00",
+      "result_sha256": "2311d4bcd32550ffb058d35b07708529d5a3bd9f12226dd5c367e2e003931e38"
+    },
+    {
+      "call_id": "CALL-0b64f5c8",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "dos attack characteristics icmp duration",
+        "top_k": 2
+      },
+      "status": "ok",
+      "duration_s": 0.0,
+      "started": "2026-12-18T03:38:30.338+00:00",
+      "result_sha256": "2547cfbb88a84a5e3252c8e7fc1be64a741b1ade3eebe8b63aebb53dc8c8d77c"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/part4/lean_run2/FLOW-03556_INV-d085f5adcc78.jsonl",
+    "trace_sha256": "8795797583579d8acbfa30e7ddd8bd980c44bd99ebadadb8a03302112fb62525",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "cfccbc21def6441affa50d73e8a5c38b1892de4f7ce59aa56745afb8b7ef1d77",
+    "cases": "agent",
+    "totals": {
+      "elapsed_s": 269.06,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 9267,
+      "completion_tokens": 854,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

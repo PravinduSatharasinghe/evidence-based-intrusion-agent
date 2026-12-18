@@ -1,0 +1,31 @@
+{
+  "selection_seed": 2026,
+  "rule": "src/select_eval_cases.py (docstring)",
+  "case_file": "data/agent/cases.parquet",
+  "cases": [
+    "FLOW-01399",
+    "FLOW-09379",
+    "FLOW-01250",
+    "FLOW-00235",
+    "FLOW-10274",
+    "FLOW-09623",
+    "FLOW-08941",
+    "FLOW-05499",
+    "FLOW-01607",
+    "FLOW-06193",
+    "FLOW-03903",
+    "FLOW-01907",
+    "FLOW-09941",
+    "FLOW-00442",
+    "FLOW-10469",
+    "FLOW-05422",
+    "FLOW-07232",
+    "FLOW-08232",
+    "FLOW-06671",
+    "FLOW-06810",
+    "FLOW-03556",
+    "FLOW-02825",
+    "FLOW-06602",
+    "FLOW-09060"
+  ]
+}

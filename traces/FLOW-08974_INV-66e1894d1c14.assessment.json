@@ -1,0 +1,224 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-08974",
+  "investigation_id": "INV-66e1894d1c14",
+  "finished": "2026-12-17T03:13:13.693+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "undetermined",
+  "certainty": "low",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-3588c9ac",
+    "predicted_class": "dos",
+    "top_score": 0.5909,
+    "class_scores": {
+      "benign": 0.0241,
+      "bruteforce": 0.0009,
+      "dos": 0.5909,
+      "web": 0.3842
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The flow shows one unusual feature (http_status_error) and the detector strongly classifies as dos (score 0.5909). SHAP analysis confirms features supporting dos outweigh those opposing it.",
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E2": "run_detector",
+      "E3": "explain_prediction"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts dos with score 0.5909 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-08974"
+      ],
+      "statement": "http_status_error = 1 (benign reference: same value in 0.0% of benign flows; unusual).",
+      "agent_note": "Value 1, which is unusual (0.0% in benign flows), indicating potential error or abnormal HTTP response"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-08974"
+      ],
+      "statement": "history = ShADTadtFR (not compared with benign traffic).",
+      "agent_note": "ShADTadtFR pattern suggests abnormal connection history, which SHAP values show supports dos"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-08974"
+      ],
+      "statement": "duration = 0.3731 (benign reference: 98% of benign flows: 0 to 994.6, median 2.171; within it).",
+      "agent_note": "0.3731 seconds, which SHAP values show opposes dos (negative contribution)"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "SHAP contributions show strong positive for dos (2.065, 1.845) and negative for duration (-1.012)",
+      "statement": "Explanation of class dos on the dos logit (before softmax); positive supports dos, negative opposes it: supporting hist_src_reset = 1 (+2.065), http_status_error = 1 (+1.845); opposing duration = 0.3731 (-1.012)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-80bc154c",
+    "explained_class": "dos",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "dos logit (before softmax); positive supports dos, negative opposes it",
+    "base_value": -0.493,
+    "target_logit": 2.541,
+    "other_features_total": 0.136,
+    "supporting": [
+      {
+        "feature": "hist_src_reset",
+        "value": 1,
+        "contribution": 2.065
+      },
+      {
+        "feature": "http_status_error",
+        "value": 1,
+        "contribution": 1.845
+      }
+    ],
+    "opposing": [
+      {
+        "feature": "duration",
+        "value": 0.3731,
+        "contribution": -1.012
+      }
+    ],
+    "meaning": "SHAP contributions show strong positive for dos (2.065, 1.845) and negative for duration (-1.012)",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "T1499.002-P2",
+      "evidence_id": "E4",
+      "call_id": "CALL-2e626088",
+      "source_title": "MITRE ATT&CK T1499.002 Endpoint Denial of Service: Service Exhaustion Flood, Description",
+      "source_reference": "https://attack.mitre.org/techniques/T1499/002/",
+      "passage": "One example of this type of attack is known as a simple HTTP flood, where an adversary sends a large number of HTTP requests to a web server to overwhelm it and/or an application that runs on top of it. This flood relies on raw volume to accomplish the objective, exhausting any of the various resources required by the victim software to provide the service.",
+      "how_it_relates": "Describes HTTP flood DoS attack using large request volume, matching the dos prediction"
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.5909 for dos (E2) is the classifier's output. The assessment certainty, low, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": [
+      "Harness note: the top detector score is only 0.59."
+    ]
+  },
+  "alternative_explanations": [
+    "The flow could be benign if http_status_error is a false positive or normal error in a legitimate HTTP session.",
+    "The flow might represent a legitimate application error rather than an attack."
+  ],
+  "limitations": [
+    "Only one unusual feature detected; insufficient volume of data to fully confirm attack pattern.",
+    "Duration is short (0.37s) which may not indicate sustained DoS behavior."
+  ],
+  "response": {
+    "tier": "human_review",
+    "policy": "An analyst reviews the case before any action. No automatic containment.",
+    "agent_recommendation": "Analyze more detailed flow patterns (packet counts, request types, timing) and consider manual inspection of raw packets for attack indicators."
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-a402e4fd",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-08974",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.047,
+      "started": "2026-12-17T03:08:32.452+00:00",
+      "result_sha256": "8dfb4638a2b5a3c20406bd575ed3d75a0e3f64a4ac9e75b7f95216ab742df436"
+    },
+    {
+      "call_id": "CALL-3588c9ac",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-08974"
+      },
+      "status": "ok",
+      "duration_s": 0.187,
+      "started": "2026-12-17T03:09:10.308+00:00",
+      "result_sha256": "b730f94afe767796a62c77c0225f66d36693545ec08d696ee853c2351b19d1c3"
+    },
+    {
+      "call_id": "CALL-80bc154c",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-08974",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.015,
+      "started": "2026-12-17T03:09:35.059+00:00",
+      "result_sha256": "8dca66056efc252d6eeb8b747e9b40ac500832a858960ee866796c35cd2fe088"
+    },
+    {
+      "call_id": "CALL-2e626088",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "dos attack characteristics http_status_error duration",
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.0,
+      "started": "2026-12-17T03:10:04.360+00:00",
+      "result_sha256": "02e2d541eda0a9dae7c534497cae72d5215c2d2204e64ea3a570e89388d0b144"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/FLOW-08974_INV-66e1894d1c14.jsonl",
+    "trace_sha256": "bc02c8e27e43b106dcc55cb371bef9d8353d3befcb4df05a9ee8a05cc128f5a7",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "0506c716fb194db174408340ba3eadf309944badfbd4540595770f1cb4e4de19",
+    "cases": "validation",
+    "totals": {
+      "elapsed_s": 340.16,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 9742,
+      "completion_tokens": 924,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "format": "netlab-incident-assessment/1",
+  "case_id": "FLOW-05422",
+  "investigation_id": "INV-44b1235b19b4",
+  "finished": "2026-12-17T16:06:01.468+00:00",
+  "status": "completed",
+  "stop_reason": "agent finished",
+  "written_by": "agent",
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "undetermined",
+  "certainty": "low",
+  "detector": {
+    "evidence_id": "E2",
+    "call_id": "CALL-8a6a32a3",
+    "predicted_class": "dos",
+    "top_score": 0.6835,
+    "class_scores": {
+      "benign": 0.3163,
+      "bruteforce": 0.0002,
+      "dos": 0.6835,
+      "web": 0.0
+    },
+    "model_id": "netslab-ids-logistic_regression-v2-c73218a9",
+    "note": "classifier output, not the certainty of this assessment"
+  },
+  "justification": {
+    "text": "The detector's high dos score (0.6835) and SHAP contributions (positive for hist_dst_data, hist_src_reset, hist_src_fin) indicate this flow is likely a denial-of-service attack, not benign. The traffic shows repeated reset history typical of dos attempts, and destination port 443 aligns with web service targeting.",
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "tools": {
+      "E1": "inspect_traffic",
+      "E2": "run_detector",
+      "E3": "explain_prediction",
+      "E4": "retrieve_knowledge"
+    }
+  },
+  "key_findings": [
+    {
+      "kind": "detector",
+      "evidence_id": "E2",
+      "agent_note": null,
+      "statement": "The detector (netslab-ids-logistic_regression-v2-c73218a9) predicts dos with score 0.6835 (classifier output, not the certainty of this assessment)."
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-05422"
+      ],
+      "statement": "history = ShR (not compared with benign traffic).",
+      "agent_note": "ShR history indicates repeated resets, which the detector interprets as dos behavior"
+    },
+    {
+      "kind": "observed",
+      "evidence_id": "E1",
+      "records": [
+        "FLOW-05422"
+      ],
+      "statement": "dst_port = 443 (not compared with benign traffic).",
+      "agent_note": "Destination port 443 (web) is typical for dos attempts targeting web services"
+    },
+    {
+      "kind": "model",
+      "evidence_id": "E3",
+      "agent_note": "These features contribute positively to the dos classification according to SHAP values",
+      "statement": "Explanation of class dos on the dos logit (before softmax); positive supports dos, negative opposes it: supporting hist_dst_data = 0 (+3.438), hist_src_reset = 1 (+2.065), hist_src_fin = 0 (+0.758)."
+    }
+  ],
+  "model_evidence": {
+    "evidence_id": "E3",
+    "call_id": "CALL-15b7f5c8",
+    "explained_class": "dos",
+    "method": "exact SHAP values for a linear model",
+    "output_scale": "dos logit (before softmax); positive supports dos, negative opposes it",
+    "base_value": -0.493,
+    "target_logit": 4.779,
+    "other_features_total": -0.989,
+    "supporting": [
+      {
+        "feature": "hist_dst_data",
+        "value": 0,
+        "contribution": 3.438
+      },
+      {
+        "feature": "hist_src_reset",
+        "value": 1,
+        "contribution": 2.065
+      },
+      {
+        "feature": "hist_src_fin",
+        "value": 0,
+        "contribution": 0.758
+      }
+    ],
+    "opposing": [],
+    "meaning": "These features contribute positively to the dos classification according to SHAP values",
+    "caution": "Contributions describe how the detector reached its score. They do not show what caused the traffic."
+  },
+  "source_citations": [
+    {
+      "passage_id": "RFC4732-P10",
+      "evidence_id": "E4",
+      "call_id": "CALL-c526cf33",
+      "source_title": "RFC 4732 Internet Denial-of-Service Considerations, Section 2.7. DoS Attacks on Links",
+      "source_reference": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "passage": "The simplest DoS attack is to simply send enough non-congestion-controlled traffic such that a link becomes excessively congested, and legitimate traffic suffers unacceptably high packet loss.",
+      "how_it_relates": "Explains that sending excessive non-congestion-controlled traffic can cause link congestion, which matches the reset history pattern"
+    }
+  ],
+  "uncertainty": {
+    "score_and_certainty": "The detector score of 0.6835 for dos (E2) is the classifier's output. The assessment certainty, low, is the agent's judgement after weighing all the evidence.",
+    "conflicting_evidence": [
+      "Harness note: the top detector score is only 0.68.",
+      "Harness note: the detector says dos, but no single value is unusual for benign traffic. It judges the combination of values, so check which ones support that class."
+    ]
+  },
+  "alternative_explanations": [
+    "The flow could be benign if the reset history is benign (e.g., normal connection teardown). However, the detector's strong dos score and SHAP contributions make this unlikely.",
+    "The flow might be a legitimate web request with normal reset behavior, but the reset history pattern (ShR) is unusual for benign flows."
+  ],
+  "limitations": [
+    "We lack detailed packet-level data to confirm reset frequency or timing patterns.",
+    "No explicit dos indicators (e.g., packet rate, volume) are present in the traffic summary."
+  ],
+  "response": {
+    "tier": "human_review",
+    "policy": "An analyst reviews the case before any action. No automatic containment.",
+    "agent_recommendation": "Analyze packet-level reset timing and packet counts more precisely; if reset frequency is high, classify as dos; otherwise, re-evaluate as benign."
+  },
+  "for_review": {
+    "numbers_not_in_evidence": [],
+    "steps_beyond_policy": []
+  },
+  "evidence": [
+    {
+      "call_id": "CALL-a7c9227b",
+      "evidence_id": "E1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "case_id": "FLOW-05422",
+        "focus": "overview"
+      },
+      "status": "ok",
+      "duration_s": 0.016,
+      "started": "2026-12-17T16:01:30.416+00:00",
+      "result_sha256": "65335eec9777e1e7cb84fd159d3ae93bf45b9aa0566f9c84606ea1779cef7ae1"
+    },
+    {
+      "call_id": "CALL-8a6a32a3",
+      "evidence_id": "E2",
+      "tool": "run_detector",
+      "arguments": {
+        "case_id": "FLOW-05422"
+      },
+      "status": "ok",
+      "duration_s": 0.047,
+      "started": "2026-12-17T16:01:59.993+00:00",
+      "result_sha256": "d5256b09f38c598ff35c633f39ab53eb2f1c58df238dde5f533cfa3af80c2cad"
+    },
+    {
+      "call_id": "CALL-15b7f5c8",
+      "evidence_id": "E3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "case_id": "FLOW-05422",
+        "target_class": null,
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.015,
+      "started": "2026-12-17T16:02:24.847+00:00",
+      "result_sha256": "e714b44b96ec3877db7a21aee306e352d7bccd99aad6587154b3571775e3aa2a"
+    },
+    {
+      "call_id": "CALL-c526cf33",
+      "evidence_id": "E4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "dos attack 5g oran testbed",
+        "top_k": 3
+      },
+      "status": "ok",
+      "duration_s": 0.0,
+      "started": "2026-12-17T16:02:48.188+00:00",
+      "result_sha256": "cc47fbb199bdbf923a15a16c3dbfc83c24fb5c73b34e75f4fbdeeb7a970c8c02"
+    }
+  ],
+  "provenance": {
+    "trace_file": "traces/part4/baseline_run2/FLOW-05422_INV-44b1235b19b4.jsonl",
+    "trace_sha256": "3ad3fe086569a96c70bd49d45f7e1631ad4510aff4c410304e2baf09226ba7ba",
+    "model": "Granite 4.2 3B, Q4_K_M (4-bit), Apache 2.0",
+    "model_file_sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "runtime": "llama.cpp b13267, CPU only",
+    "code_sha256": "cfccbc21def6441affa50d73e8a5c38b1892de4f7ce59aa56745afb8b7ef1d77",
+    "cases": "agent",
+    "totals": {
+      "elapsed_s": 324.61,
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "prompt_tokens": 9679,
+      "completion_tokens": 955,
+      "rejected_replies": 0
+    },
+    "validation": {
+      "passed": true,
+      "required_tools_completed": true,
+      "checks": 13,
+      "failed": [],
+      "replayed": true
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "investigation_id": "INV-843398df7299",
+  "case_id": "FLOW-08974",
+  "passed": true,
+  "traceable": true,
+  "required_tools_completed": true,
+  "checks": [
+    {
+      "check": "Trace structure",
+      "passed": true,
+      "detail": "17 events from one investigation, in time order"
+    },
+    {
+      "check": "Unique call IDs",
+      "passed": true,
+      "detail": "4 tool calls and 6 LLM calls, each with its own ID; every tool call links to the LLM reply that requested it"
+    },
+    {
+      "check": "Evidence IDs",
+      "passed": true,
+      "detail": "E1 = inspect_traffic (CALL-7e37c62b), E2 = run_detector (CALL-0ff4b783), E3 = explain_prediction (CALL-2a012ea7), E4 = retrieve_knowledge (CALL-c079c6c6)"
+    },
+    {
+      "check": "Results preserved",
+      "passed": true,
+      "detail": "4 results stored in full, hashes match, schemas valid; 0 failed calls kept with their errors"
+    },
+    {
+      "check": "Cached results marked",
+      "passed": true,
+      "detail": "no cached results: every result came from running the tool in this investigation"
+    },
+    {
+      "check": "Required tools completed",
+      "passed": true,
+      "detail": "inspect_traffic: E1; run_detector: E2; explain_prediction: E3; retrieve_knowledge: E4"
+    },
+    {
+      "check": "Status consistent",
+      "passed": true,
+      "detail": "incomplete (LLM unavailable: RuntimeError: HTTP 500: {\"error\":{\"code\":500,\"message\":\"The model produced output that does not match the expected peg-native format\",\"type\":\"server_error\"}}), assessment written by the harness"
+    },
+    {
+      "check": "Assessment valid",
+      "passed": true,
+      "detail": "insufficient_evidence for FLOW-08974"
+    },
+    {
+      "check": "Cited evidence resolves",
+      "passed": true,
+      "detail": "0 observed values and no explanation (0 features in all) resolve to recorded results, with the right sign for each contribution"
+    },
+    {
+      "check": "Cited passages resolve",
+      "passed": true,
+      "detail": "no passages cited"
+    },
+    {
+      "check": "Totals consistent",
+      "passed": true,
+      "detail": "tool_calls 4, llm_calls 6, prompt_tokens 6207, completion_tokens 309, rejected_replies 0"
+    },
+    {
+      "check": "Grounding matches results",
+      "passed": true,
+      "detail": "the values, benign references, contributions and sources in the grounded justification are exactly those in the recorded results"
+    },
+    {
+      "check": "Tool results reproduce",
+      "passed": true,
+      "detail": "4 of 4 successful calls run again with the recorded arguments give identical results"
+    }
+  ],
+  "for_review": {
+    "numbers_not_in_evidence": [
+      {
+        "field": "justification",
+        "number": "500"
+      },
+      {
+        "field": "justification",
+        "number": "500"
+      }
+    ]
+  }
+}
