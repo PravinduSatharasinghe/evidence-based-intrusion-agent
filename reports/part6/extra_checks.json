@@ -1,0 +1,54 @@
+{
+ "tool_sequences": {
+  "inspect_traffic > run_detector > explain_prediction > retrieve_knowledge": 90,
+  "inspect_traffic > run_detector > explain_prediction > retrieve_knowledge > inspect_traffic": 6
+ },
+ "rule_alone": {
+  "baseline_run1": {
+   "right": 11,
+   "undecided": 8,
+   "wrong": 1,
+   "false_positives": 1
+  },
+  "baseline_run2": {
+   "right": 11,
+   "undecided": 8,
+   "wrong": 1,
+   "false_positives": 1
+  },
+  "lean_run1": {
+   "right": 11,
+   "undecided": 8,
+   "wrong": 1,
+   "false_positives": 1
+  },
+  "lean_run2": {
+   "right": 11,
+   "undecided": 8,
+   "wrong": 1,
+   "false_positives": 1
+  }
+ },
+ "impossible_bytes_per_packet": {
+  "benign": {
+   "flows": 0,
+   "of": 1039
+  },
+  "bruteforce": {
+   "flows": 0,
+   "of": 36
+  },
+  "dos": {
+   "flows": 194,
+   "of": 511
+  },
+  "probe": {
+   "flows": 26,
+   "of": 441
+  },
+  "web": {
+   "flows": 0,
+   "of": 507
+  }
+ }
+}

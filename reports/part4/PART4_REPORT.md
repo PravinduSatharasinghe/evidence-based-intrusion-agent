@@ -34,7 +34,7 @@ test-split flows of the trained classes, and Probe flows, none of which was used
 | Web | 5 | dir_bruteforce, http_flood, xss, sql_injection (detector right), and an sql_injection the detector scored benign |
 | Probe (unseen class) | 4 | One for each class the detector gives Probe flows: benign, bruteforce, dos, web |
 
-Of the 20 cases from the trained classes, the detector gets 5 wrong. On the full test set it gets 26 of
+Of the 20 cases from the trained classes, the detector gets 5 wrong. On the full test set it gets 25 of
 2,093 wrong (1.2%). The set is deliberately hard, so the agent's numbers here are **not** an estimate of its
 accuracy on ordinary traffic. The point is to see what the agent does when the detector is right and when it is
 wrong, on the same cases.

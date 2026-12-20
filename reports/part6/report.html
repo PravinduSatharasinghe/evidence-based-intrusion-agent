@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Energy-Efficient AI Agent for Evidence-Based Network Intrusion Investigation</title>
+<style>
+@page { size: A4; margin: 17mm 18mm 17mm 18mm; @bottom-center { content: counter(page); font: 8.5pt "Segoe UI", sans-serif; color: #555; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 10pt/1.36 Cambria, Georgia, serif; color: #191919; hyphens: auto; }
+h1, h2, h3, th, .meta, figcaption, caption, svg { font-family: "Segoe UI", sans-serif; }
+h1 { font-size: 17pt; line-height: 1.2; margin: 0 0 4pt; font-weight: 600; }
+h2 { font-size: 12pt; margin: 11pt 0 3pt; font-weight: 600; break-after: avoid; }
+h3 { font-size: 10pt; margin: 7pt 0 2pt; font-weight: 600; break-after: avoid; }
+p { margin: 0 0 5pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 5pt; padding-left: 15pt; }
+li { margin-bottom: 1.5pt; }
+a { color: #14559e; text-decoration: none; }
+.meta { font-size: 9pt; color: #444; margin-bottom: 7pt; }
+.abstract { border-left: 2.5pt solid #257de0; padding: 1pt 0 1pt 9pt; margin: 0 0 6pt; }
+table { border-collapse: collapse; width: 100%; font-size: 8.6pt; line-height: 1.28; margin: 5pt 0 7pt; break-inside: avoid; }
+caption { text-align: left; font-size: 8.6pt; margin-bottom: 3pt; }
+caption b, figcaption b { font-weight: 600; }
+th { text-align: left; font-weight: 600; font-size: 8pt; border-bottom: 1pt solid #191919; padding: 2pt 6pt 2pt 0; vertical-align: bottom; }
+td { border-bottom: 0.4pt solid #d5d5d5; padding: 2pt 6pt 2pt 0; vertical-align: top; }
+.n { text-align: right; font-variant-numeric: tabular-nums; }
+figure { margin: 6pt 0 7pt; break-inside: avoid; }
+figure svg, figure img { width: 100%; height: auto; display: block; }
+figcaption { font-size: 8.6pt; margin-top: 3pt; }
+code { font: 8.4pt Consolas, monospace; }
+pre { font: 8pt/1.35 Consolas, monospace; background: #f4f4f4; padding: 5pt 7pt; margin: 3pt 0 7pt; white-space: pre-wrap; hyphens: none; }
+.new-page { break-before: page; }
+.refs { font-size: 9pt; }
+.refs li { margin-bottom: 3pt; }
+pre { font-size: 7.1pt; break-inside: avoid; }
+.refs, code, td a { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+
+<h1>Energy-Efficient AI Agent for Evidence-Based Network Intrusion Investigation</h1>
+<div class="meta">Pravindu Satharasinghe, December 2026<br>
+Code, traces and raw logs: <a href="https://github.com/PravinduSatharasinghe/evidence-based-intrusion-agent">github.com/PravinduSatharasinghe/evidence-based-intrusion-agent</a><br>
+Demonstration video (1:23): <a href="https://drive.google.com/file/d/1uYNcPn6lqhfgWojcdlTXCxXKgLSQTvKe/view?usp=sharing">drive.google.com/file/d/1uYNcPn6lqhfgWojcdlTXCxXKgLSQTvKe</a></div>
+
+<p class="abstract">A 3.7-billion-parameter open language model, running only on a laptop CPU, investigates single network flows from the NetsLab-5GORAN-IDD dataset with four tools. The values, contributions and sources in its reports are copied by code from recorded tool results. The detector it uses reaches a macro F1 of 0.991 on unseen traffic families. On 24 deliberately difficult cases, every investigation ran all required tools and every evidence reference resolved. A human audit found 4.9% of the agent's claims unsupported. A leaner configuration cut measured energy by 19.9%, to 4.7 kJ and 4.4 minutes per case, with the same aggregate scores. The agent did not, however, improve on the detector's decisions: it never disagreed with it, and losing a tool made it less cautious rather than more.</p>
+
+<h2>1. Introduction</h2>
+<p>An intrusion detector gives an analyst a class name and a score. The analyst must still find out which observations support the alert, what the model reacted to, and whether a harmless explanation fits. A language-model agent can collect that material by calling tools. It can also write convincing sentences that the evidence does not support. The useful goal is therefore not a persuasive report but a checkable one.</p>
+<p>The objective of this work is a lightweight agent that decides whether one recorded flow is benign, an attack, or undecidable, and justifies the decision with evidence that a reader can trace. It must run locally on open models, and its energy use must be measured. The report is organised around five hypotheses:</p>
+<ul>
+<li><b>H1.</b> A very small detector generalises to traffic families it has not seen (expected macro F1 0.96–1.00).</li>
+<li><b>H2.</b> An agent that weighs several kinds of evidence decides better than the detector alone.</li>
+<li><b>H3.</b> If the agent only points to evidence and code copies the facts, references always resolve and few claims are unsupported.</li>
+<li><b>H4.</b> When a tool fails, the agent cites nothing it does not have and becomes more cautious.</li>
+<li><b>H5.</b> Caching the prompt and shortening the context lowers energy per investigation without lowering quality.</li>
+</ul>
+
+<h2>2. Scientific background</h2>
+<p><b>Attack mechanisms.</b> Three attack classes were selected. <i>Denial of service</i> exhausts a resource. Direct floods fill a link [6: T1498.001; 9: §2.7]. A SYN flood instead fills the target's backlog of half-open connections, so it needs little volume [8], and an ACK flood makes the target search its connection table for connections that do not exist [6: T1499.001]. <i>Brute force</i> guesses passwords systematically, usually against management services such as SSH and FTP [6: T1110.001]. <i>Web attacks</i> target a public application [6: T1190]: SQL injection places a query in input data, cross-site scripting injects a script [7], and wordlist scanning enumerates pages [6: T1595.003]. The dataset also counts HTTP floods as web attacks. These mechanisms limit what one flow can show. Floods and unanswered connections leave marks in connection states and byte counts. An injected query is in the payload, which flow records do not contain, and repetition is only visible across flows.</p>
+<p><b>Tool-using agents.</b> ReAct [1] alternates a short reason, an action and the observed result, so later steps can depend on earlier ones. This suits investigation, and it produces a sequence of calls that can be recorded and checked.</p>
+<p><b>Explanation.</b> SHAP [2] divides a prediction among the input features. For a linear model with features treated as independent, the value for feature <i>i</i> is exact: its coefficient times the difference between the value and its training mean. The contributions here are on the logit scale. They describe the detector, not the cause of the traffic.</p>
+<p><b>Judging a justification.</b> Jacovi and Goldberg [3] separate <i>faithfulness</i>, whether an explanation reflects how a decision was really made, from <i>plausibility</i>, whether it convinces people. A fluent report can be plausible and wrong. Four criteria are therefore used: (i) <i>traceability</i>: each reference resolves to a recorded result; (ii) <i>agreement</i>: stated values and contributions equal the tool output; (iii) <i>factual support</i>: a person finds that the evidence supports the sentence; and (iv) <i>uncertainty</i>: alternatives, limitations and certainty fit the evidence. The agent's text is not claimed to reveal the language model's internal reasoning.</p>
+
+<h2>3. Methodology</h2>
+<h3>3.1 Data and detector</h3>
+<p>The data is the flow summary file of NetsLab-5GORAN-IDD [4], Kaggle version 4: 1,723,817 rows of Zeek features. The classes are benign, DoS, brute force and web. Probing (<i>Probe</i>: mostly OS fingerprinting, some port scans) was kept out of training and used as an unseen attack, because a port scan and a SYN flood against a closed port look the same in a single flow. An audit of the data, guided by known pitfalls of machine learning in security [5], changed the preparation in four ways:</p>
+<ul>
+<li><b>Repeated rows.</b> Three flows filled 57% of all benign rows. One row is kept per flow.</li>
+<li><b>Several capture points.</b> The same connection was recorded before and after address translation. One capture point is kept.</li>
+<li><b>Uncertain labels.</b> Attack captures contain background traffic. Only flows aimed at the lab subnet are used as attacks; this is an inference, not a correction confirmed by the authors. Addresses are never given to the model or the agent.</li>
+<li><b>Leakage.</b> In a random split, 95% of held-out flows have a near-identical twin in training, and macro F1 is 0.997. Flows were instead grouped into <i>families</i> (same protocol, service, state, flags, port group and similar sizes), and no family appears in two partitions.</li>
+</ul>
+<p>One flow is kept per distinct set of model inputs (a <i>behaviour</i>). The 54 inputs are scaled or one-hot encoded, with a separate category for missing services and class weights for imbalance. Preprocessing and the benign reference use training families only. Five models were compared by grouped cross-validation, under a rule fixed in advance: take the smallest model within one standard error of the best. This chose logistic regression (0.988, 3 KB) over LightGBM (0.990, 492 KB). Logistic regression trains in 0.1 s, and its SHAP values are exact.</p>
+
+<h3>3.2 Agent harness</h3>
+<figure>
+<svg viewBox="0 0 700 268" role="img" aria-label="Architecture: a harness connects a local language model and four tools, records a trace, and a validator checks the trace before the assessment and report are written">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill="#444"/></marker></defs>
+<style>.b{fill:#fff;stroke:#444;stroke-width:1}.h{fill:#e8f1fc;stroke:#257de0;stroke-width:1.3}.t{font-size:11.5px;font-weight:600;fill:#191919}.s{font-size:9.6px;fill:#444}.l{stroke:#444;stroke-width:1.1;fill:none}</style>
+<rect x="1" y="1" width="698" height="266" rx="5" fill="none" stroke="#999" stroke-dasharray="4 3"/>
+<text x="12" y="17" class="s">One laptop, CPU only, no network service used</text>
+<rect x="12" y="98" width="88" height="52" rx="4" class="b"/><text x="56" y="120" text-anchor="middle" class="t">Case ID</text><text x="56" y="135" text-anchor="middle" class="s">no labels, no IPs</text>
+<rect x="150" y="30" width="206" height="46" rx="4" class="b"/><text x="253" y="50" text-anchor="middle" class="t">Local LLM: Granite 4.2 3B</text><text x="253" y="65" text-anchor="middle" class="s">llama.cpp on 127.0.0.1</text>
+<rect x="150" y="112" width="206" height="76" rx="4" class="h"/><text x="253" y="130" text-anchor="middle" class="t">Harness</text><text x="253" y="145" text-anchor="middle" class="s">grammar of allowed replies, budgets,</text><text x="253" y="158" text-anchor="middle" class="s">retries, open-issue rule, evidence IDs,</text><text x="253" y="171" text-anchor="middle" class="s">copies facts into the assessment</text>
+<rect x="440" y="28" width="248" height="33" rx="4" class="b"/><text x="450" y="42" class="t">inspect_traffic</text><text x="450" y="55" class="s">values against the benign reference</text>
+<rect x="440" y="67" width="248" height="33" rx="4" class="b"/><text x="450" y="81" class="t">run_detector</text><text x="450" y="94" class="s">logistic regression: class and scores</text>
+<rect x="440" y="106" width="248" height="33" rx="4" class="b"/><text x="450" y="120" class="t">explain_prediction</text><text x="450" y="133" class="s">exact linear SHAP, logit scale</text>
+<rect x="440" y="145" width="248" height="33" rx="4" class="b"/><text x="450" y="159" class="t">retrieve_knowledge</text><text x="450" y="172" class="s">BM25 over 85 passages from 15 sources</text>
+<rect x="150" y="216" width="206" height="40" rx="4" class="b"/><text x="253" y="233" text-anchor="middle" class="t">Execution trace (JSONL)</text><text x="253" y="247" text-anchor="middle" class="s">written as each event happens</text>
+<rect x="400" y="216" width="118" height="40" rx="4" class="b"/><text x="459" y="233" text-anchor="middle" class="t">Validator</text><text x="459" y="247" text-anchor="middle" class="s">13 checks, replay</text>
+<rect x="562" y="216" width="126" height="40" rx="4" class="b"/><text x="625" y="233" text-anchor="middle" class="t">Assessment</text><text x="625" y="247" text-anchor="middle" class="s">JSON and report</text>
+<path class="l" d="M100 124H148" marker-end="url(#a)"/>
+<path class="l" d="M225 112V78" marker-end="url(#a)"/><text x="219" y="98" text-anchor="end" class="s">messages</text>
+<path class="l" d="M281 76V110" marker-end="url(#a)"/><text x="287" y="98" class="s">reason, action</text>
+<path class="l" d="M356 140H404"/><path class="l" d="M404 162V44M404 44H438" marker-end="url(#a)"/><path class="l" d="M404 84H438" marker-end="url(#a)"/><path class="l" d="M404 123H438" marker-end="url(#a)"/><path class="l" d="M404 162H438" marker-end="url(#a)"/>
+<text x="361" y="134" class="s">calls</text>
+<path class="l" d="M564 178V196H372V176H358" marker-end="url(#a)"/><text x="468" y="192" text-anchor="middle" class="s">results with evidence IDs E1, E2, …</text>
+<path class="l" d="M253 188V214" marker-end="url(#a)"/><path class="l" d="M356 236H398" marker-end="url(#a)"/><path class="l" d="M518 236H560" marker-end="url(#a)"/>
+</svg>
+<figcaption><b>Figure 1.</b> Architecture. The language model chooses actions and writes short readings; the harness decides what is allowed, runs the tools and records everything. The validator reads only the trace.</figcaption>
+</figure>
+<p>The harness is a small custom loop in the style of ReAct (Figure 1). At each step the model returns one JSON object with a reason, an action and arguments. A grammar built from the schemas lets it write only replies the harness would accept. The limits are 8 tool calls, 14 LLM calls, 40,000 tokens and 900 s. A failed call stays in the trace and may be retried once. If a required tool never succeeds, the investigation ends as <i>incomplete</i>. If a budget runs out, the harness itself writes an insufficient-evidence assessment.</p>
+<p>An <b>open-issue rule</b> handles weak or conflicting evidence. An issue is raised when the top score is below 0.95, when the detector says attack but no single value is unusual, or when it says benign but two or more values are unusual. The thresholds come from validation data. While an issue is open, the agent may only answer <i>insufficient evidence</i> or make a further call to a tool it has already used.</p>
+<p>Three open models (Qwen3.5 0.8B and 2B, Granite 4.2 3B [12]) were compared on seven validation cases. Granite was chosen: it was the only one with no wrong decision in the final round (4 right, 3 undecided), although it was the slowest. It has 3.66 billion parameters, an Apache 2.0 licence and a 2.09 GB file at 4-bit precision (Q4_K_M). It runs in llama.cpp [13] at temperature 0. No proprietary model is part of the system.</p>
+
+<h3>3.3 Tools, knowledge and verifiable evidence</h3>
+<p>The four tools in Figure 1 are ordinary local code, and all four are required. A value counts as <i>unusual</i> outside the 1st–99th percentile of benign training traffic, or in a category seen in under 1% of it. The knowledge collection holds passages from MITRE ATT&amp;CK [6], OWASP [7], three RFCs and the Zeek documentation [10]. They are found with BM25 keyword search [11], which needs no second model.</p>
+<p>Each successful call receives an evidence ID, and its full result is stored with a hash. In early tests the model wrote "30 million bytes" for 302,421,117, beside a valid citation. The design therefore changed to <b>"the agent points, code copies"</b>: the agent names an evidence ID and a feature and adds a short reading, and code attaches the value, benign reference, contribution or passage source. The grammar offers only IDs, features and passages returned in that case. Afterwards, a separate validator makes 13 checks from the trace alone. They cover required tools, resolving references, matching values and a replay of every tool call. A fixed policy, not the model, maps decision, certainty and severity to a proportionate response.</p>
+
+<h3>3.4 Evaluation and efficiency design</h3>
+<p>Twenty-four held-out cases were fixed before any agent run on held-out data: 7 benign, 3 brute force, 5 DoS, 5 web and 4 Probe. They include five detector errors among the 20 trained-class cases, so the set is much harder than normal traffic. Labels were kept in a file the agent cannot read. An undecided case counts as wrong in accuracy and macro F1; coverage is reported beside them. The <b>unsupported-claim rate</b> is measured in two ways: numbers written by the agent that no tool result contains, and claims that a human auditor judges unsupported. The author judged 61 claims from six cases.</p>
+<p>The <b>baseline</b> starts the model server for each investigation. The <b>lean</b> configuration keeps it running, so the system prompt is reused from the prompt cache, limits each step's reason to 100 characters instead of 200, and retrieves at most two passages instead of three. Everything else is identical. Each ran all 24 cases twice, in alternating order, on an Intel Core i5-10210U with 7.8 GB RAM. Energy was <b>measured</b>, not modelled, from the processor's RAPL counters for package and memory. RAPL readings follow plug power closely [14]; tools such as CodeCarbon [15] use the same source where they can and estimate otherwise. One investigation runs from the first LLM call to the final assessment, including all tools.</p>
+
+<h2>4. Results</h2>
+<h3>4.1 Detector</h3>
+<table>
+<caption><b>Table 1.</b> Detector on 2,093 test behaviours from unseen families. Accuracy 0.988, macro precision 0.989, macro recall 0.993, macro F1 0.991 (95% interval 0.978–0.996), benign false-positive rate 2.1%. Large web families were capped at 200 behaviours, so the web behaviours cover 88,853 of its 94,424 flows.</caption>
+<tr><th rowspan="2">True class</th><th rowspan="2" class="n">Flows in study</th><th rowspan="2" class="n">Train / val. / test behaviours</th><th rowspan="2" class="n">Precision</th><th rowspan="2" class="n">Recall</th><th rowspan="2" class="n">F1</th><th colspan="4" style="text-align:center">Confusion matrix: predicted as</th></tr>
+<tr><th class="n">Benign</th><th class="n">Brute f.</th><th class="n">DoS</th><th class="n">Web</th></tr>
+<tr><td>Benign</td><td class="n">11,081</td><td class="n">3,118 / 1,039 / 1,039</td><td class="n">0.998</td><td class="n">0.979</td><td class="n">0.988</td><td class="n"><b>1,017</b></td><td class="n">0</td><td class="n">17</td><td class="n">5</td></tr>
+<tr><td>Brute force</td><td class="n">3,013</td><td class="n">184 / 30 / 36</td><td class="n">1.000</td><td class="n">1.000</td><td class="n">1.000</td><td class="n">0</td><td class="n"><b>36</b></td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td>DoS</td><td class="n">206,140</td><td class="n">1,351 / 577 / 511</td><td class="n">0.968</td><td class="n">0.998</td><td class="n">0.983</td><td class="n">0</td><td class="n">0</td><td class="n"><b>510</b></td><td class="n">1</td></tr>
+<tr><td>Web</td><td class="n">94,424</td><td class="n">1,663 / 495 / 507</td><td class="n">0.988</td><td class="n">0.996</td><td class="n">0.992</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n"><b>505</b></td></tr>
+</table>
+<p>Table 1 supports H1, with limits. The perfect brute-force score rests on only four independent families. Seven of the 25 errors have a score above 0.9, so the score is not the certainty of a decision. The detector also calls 68% of the 441 unseen Probe behaviours benign.</p>
+
+<h3>4.2 Agent decisions</h3>
+<figure>
+<img src="figure2.svg" alt="Left: right, undecided and wrong decisions for the detector, the agent in both configurations and the abstention rule without the LLM. Right: lean against baseline energy for each case.">
+<figcaption><b>Figure 2.</b> (a) Decision quality. (b) Energy per case, mean of two runs; points below the solid line used less energy in the lean configuration.</figcaption>
+</figure>
+<table>
+<caption><b>Table 2.</b> Decision quality on the 20 trained-class cases. All four batches gave the same agent scores.</caption>
+<tr><th></th><th class="n">Accuracy</th><th class="n">Macro F1</th><th class="n">False-positive rate</th><th class="n">Coverage</th><th class="n">Accuracy on decided</th><th class="n">Abstained</th><th class="n">Incomplete</th></tr>
+<tr><td>Detector alone</td><td class="n">0.75</td><td class="n">0.78</td><td class="n">3/7</td><td class="n">1.00</td><td class="n">0.75 (15/20)</td><td class="n">–</td><td class="n">–</td></tr>
+<tr><td>Agent, baseline and lean</td><td class="n">0.55</td><td class="n">0.68</td><td class="n">2/7</td><td class="n">0.65</td><td class="n">0.85 (11/13)</td><td class="n">0.35</td><td class="n">0</td></tr>
+</table>
+<p>H2 is not supported. The agent never disagreed with the detector. It corrected none of the five detector errors: it repeated two and left three undecided. It also left four attacks undecided that the detector had right. Its better accuracy on decided cases comes from abstaining, and the abstentions come from the open-issue rule, not from the model's reading of the evidence. A check made after the runs shows this (Figure 2a, last bar): the detector with the rule and no LLM would give 11 right, 1 wrong and 8 undecided. The LLM turned one of those abstentions into a false alarm.</p>
+<p>Tool choice was also less adaptive than intended. In 90 of 96 runs the agent made the same four calls in the order the prompt lists them. The other six added one traffic inspection, which closed the open issue without resolving it, and every decision that followed was wrong. Probe flows were never called "other": each was given a trained class, called benign or left undecided.</p>
+
+<h3>4.3 Execution evidence and justification audit</h3>
+<p>All 96 investigations completed the four required tools and passed all 13 checks, and every reference resolved (836 of 836). This is true by construction, so it shows that the mechanism works, not that the claims are right. Of the numbers the agent wrote, 12 of 521 (2.3%) appear in no tool result. Six of the 12 are HTTP status codes such as "404", where the evidence holds only a yes/no error flag; two are a wrongly computed sum; four are false flags, correct numbers taken from the agent's instructions.</p>
+<table>
+<caption><b>Table 3.</b> Manual audit of 61 claims from six baseline investigations. Unsupported: 3/61 = 4.9%. Strict rate, also counting "partly": 12/61 = 19.7%.</caption>
+<tr><th></th><th class="n">Observed behaviour</th><th class="n">Model evidence</th><th class="n">Source citations</th><th class="n">Justi&shy;fication</th><th class="n">Alter&shy;natives</th><th class="n">Limita&shy;tions</th><th class="n">Response</th><th class="n">All</th></tr>
+<tr><td>Supported</td><td class="n">17</td><td class="n">3</td><td class="n">6</td><td class="n">6</td><td class="n">6</td><td class="n">6</td><td class="n">5</td><td class="n">49</td></tr>
+<tr><td>Partly</td><td class="n">0</td><td class="n">3</td><td class="n">1</td><td class="n">0</td><td class="n">2</td><td class="n">2</td><td class="n">1</td><td class="n">9</td></tr>
+<tr><td>Unsupported</td><td class="n">0</td><td class="n">0</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">3</td></tr>
+</table>
+<p>H3 is supported for facts and only partly for interpretation. Every observation and justification was supported. Citations were weakest: one SSH case cites a passage on macOS service discovery. The search had returned the passage, so the reference is valid, but it does not support the claim. All three partly supported model-evidence claims call a contribution "strong", which the numbers alone do not establish. For the audited cases as a whole, the decision was judged supported in 4 of 6, the alternatives in 5 of 6, and the certainty, limitations and response in 4 of 6; the rest were judged partly supported.</p>
+
+<h3>4.4 Diagnostic experiment: a failing tool</h3>
+<p>In a separate batch of six cases, <code>explain_prediction</code> failed on every call. These runs are not part of any score above. The evidence rules held: all six were marked incomplete, validation failed only on the required-tools check, all 47 references resolved, no explanation was invented, and the limitations named the missing tool in all six. The judgement did not hold. Certainty was "high" in all six. Two cases that were undecided with full evidence were now decided, both wrongly: an SQL injection became benign, and a Probe flow became DoS. While retrying, the agent repeated other calls, and those repeats closed the open issue. It also used 47% more energy. H4 is therefore only partly supported: citations stayed honest, but caution fell.</p>
+
+<h3>4.5 Quality and resources</h3>
+<table>
+<caption><b>Table 4.</b> Resources per investigation (mean ± SD, 48 investigations per configuration). Change: paired by case, with the 95% interval of the mean difference.</caption>
+<tr><th></th><th class="n">Baseline</th><th class="n">Lean</th><th class="n">Change</th></tr>
+<tr><td>Energy, package and memory (J)</td><td class="n">5,834 ± 557</td><td class="n">4,673 ± 775</td><td class="n">−19.9% (−1,420 to −904 J)</td></tr>
+<tr><td>Latency (s)</td><td class="n">330.9 ± 29.4</td><td class="n">265.4 ± 46.1</td><td class="n">−19.8% (−79.6 to −51.3 s)</td></tr>
+<tr><td>Prompt tokens (of which from cache)</td><td class="n">9,779 (7,257)</td><td class="n">9,562 (8,200)</td><td class="n">−2.2% (+943 cached)</td></tr>
+<tr><td>Tokens written</td><td class="n">934 ± 57</td><td class="n">831 ± 59</td><td class="n">−11.0% (−129 to −76)</td></tr>
+<tr><td>LLM calls / tool calls</td><td class="n">5.0 / 4.0</td><td class="n">5.1 / 4.1</td><td class="n">no clear difference</td></tr>
+<tr><td>Peak resident memory (MB)</td><td class="n">4,035 ± 233</td><td class="n">2,866 ± 437</td><td class="n">not claimed as a saving (Section 5)</td></tr>
+<tr><td>Setup: start server, load model (separate)</td><td class="n">7.3 s, 135 J</td><td class="n">2.3 s, 43 J</td><td class="n">once per case / shared by the batch</td></tr>
+</table>
+<p>H5 is supported for aggregate quality. Lean used less energy in 23 of 24 cases (Figure 2b; Wilcoxon <i>p</i> = 2.4 × 10<sup>−7</sup>), and the energy difference between configurations is about six times that between repeats. The number of calls did not change. The saving comes from reading 943 more tokens from the cache and writing 103 fewer. Accuracy, macro F1 and false-positive rate are the same, but three borderline cases changed decision, and the changes cancel in the totals. Lean also accounts for all six invented status codes.</p>
+
+<h3>4.6 Worked example: the sample incident</h3>
+<p>FLOW-08232 is the case shown in the video and submitted as the sample incident (an ACK flood; the agent never sees this label). It was decided <i>attack, DoS, medium severity, high certainty</i>, with the response "contain", and passed 13 of 13 checks. This run took 571.7 s, while the screen was being recorded.</p>
+<table>
+<caption><b>Table 5.</b> How the sample report is tied to evidence, and what a reader should still question.</caption>
+<tr><th style="width:15%">Evidence</th><th style="width:42%">Copied by code from the result</th><th>Critical reading</th></tr>
+<tr><td>E1 traffic</td><td>conn_state RSTRH, in 0.2% of benign flows; src_bytes 1,195,025,345, where 98% of benign flows have at most 859,100</td><td>The agent added that another state is "98% typical". The result does not say this. The audit had marked the same sentence supported, so 4.9% may be too low.</td></tr>
+<tr><td>E2 detector</td><td>DoS, score 0.9995</td><td>A classifier score, reported apart from the agent's certainty.</td></tr>
+<tr><td>E3 SHAP</td><td>No data from the server +3.438, RSTRH +1.898, no FIN from the client +0.758, other features +1.258; with the base value −0.493 they sum to the DoS logit of 6.859</td><td>Explains the detector, not the cause. The top features are connection marks, not the implausible byte count (Section 5).</td></tr>
+<tr><td>E4 passages</td><td>RFC4732-P10 and -P12, on link congestion [9]</td><td>Fits a flood in general. The collection also holds a passage on ACK floods [6: T1499.001], but the agent's broad query did not find it.</td></tr>
+</table>
+
+<h2>5. Discussion and conclusion</h2>
+<table>
+<caption><b>Table 6.</b> Hypotheses and outcome.</caption>
+<tr><th style="width:38%">Hypothesis</th><th style="width:17%">Outcome</th><th>Main evidence</th></tr>
+<tr><td>H1. Small detector generalises to unseen families</td><td>Supported</td><td>Macro F1 0.991, inside the expected range; not for unseen attack types</td></tr>
+<tr><td>H2. Agent decides better than the detector</td><td>Not supported</td><td>Accuracy 0.55 against 0.75; no detector error corrected</td></tr>
+<tr><td>H3. Pointing, not copying, keeps claims supported</td><td>Partly supported</td><td>836 of 836 references resolve; 4.9% of claims unsupported, mostly citations</td></tr>
+<tr><td>H4. A failed tool makes the agent careful</td><td>Partly supported</td><td>Nothing missing was cited, but certainty stayed high in 6 of 6</td></tr>
+<tr><td>H5. Lean saves energy without losing quality</td><td>Supported in aggregate</td><td>−19.9% energy, equal scores; three borderline decisions changed</td></tr>
+</table>
+<p><b>What the agent adds.</b> The detector classifies a flow in milliseconds. The agent needs about five minutes and does not decide better. Its value is the record: a decision tied to exact values, contributions and sources, which an analyst can check and a validator can replay. That has a cost, 4.7 to 5.8 kJ per case, and is best spent on alerts that need explaining rather than on every flow.</p>
+<p><b>Unsupported claims.</b> Structure worked where instructions did not. Prompting the model to cite evidence IDs or to avoid copying web addresses had little effect; a required field and a grammar fixed both. What remains is meaning: a real passage cited for the wrong reason, or "strong" beside a correct number. Automatic checks and the human audit found different problems, so both are needed. Correct claims are also not enough. In one audited false alarm, 9 of 10 claims were supported and the decision was still wrong, because the agent trusted the detector.</p>
+<p><b>Errors and uncertainty.</b> The main design fault is that the open-issue rule accepts <i>any</i> repeated call. The diagnostic runs made this plain: being busy was rewarded as if it were evidence. A follow-up should count only if it addresses the open issue, and an incomplete investigation should force human review. These changes were not made, because tuning on held-out cases would turn them into training data.</p>
+<p><b>Data limitations.</b> Of the 511 DoS test flows, 194 (38%) average more than 65,535 bytes per packet, the largest possible IPv4 packet; no benign flow does. The sample incident is one of them. These values are probably an artefact of how Zeek counts bytes on connections it saw only in part. They are real entries in the dataset, but not real traffic volumes, and the detector may profit from them. With one testbed and an inferred labelling rule, the detector scores describe this dataset, not 5G O-RAN networks in general.</p>
+<p><b>Measurement limitations.</b> RAPL covers the whole processor and memory, including other programs, but not the display, disk, network or power supply. The idle reading varied from 1.9 to 13.3 W, so total energy is the headline figure; subtracting one common idle power gives the same 19.9%. The lower peak memory reflects how much of the model file Windows kept loaded, not a smaller need. Detector training took 0.1 s; its energy was not measured. Quality rests on 20 difficult cases and one auditor, who is also the author, so no significance is claimed for it.</p>
+<p><b>Lessons on efficiency.</b> Most of the energy goes into tokens, not tools: the four tools together take well under a second. The cheapest improvements were therefore to stop rereading the same prompt and to write less. Shorter text also changed some decisions, so efficiency has to be evaluated case by case, not only on averages.</p>
+<p><b>Conclusion.</b> A small open model on a laptop CPU can produce intrusion reports whose evidence is fully traceable, at about 1.3 Wh each. Traceability did not give it independent judgement. The next steps are a rule that ties follow-up calls to the open issue, human review for incomplete cases, context from related flows, and a test on new cases with a second auditor.</p>
+
+<h2 class="new-page">References</h2>
+<ol class="refs">
+<li>S. Yao, J. Zhao, D. Yu, N. Du, I. Shafran, K. Narasimhan, Y. Cao. ReAct: Synergizing Reasoning and Acting in Language Models. ICLR 2023. <a href="https://arxiv.org/abs/2210.03629">arXiv:2210.03629</a></li>
+<li>S. M. Lundberg, S.-I. Lee. A Unified Approach to Interpreting Model Predictions. NeurIPS 2017. <a href="https://arxiv.org/abs/1705.07874">arXiv:1705.07874</a></li>
+<li>A. Jacovi, Y. Goldberg. Towards Faithfully Interpretable NLP Systems: How Should We Define and Evaluate Faithfulness? ACL 2020, pp. 4198–4205. <a href="https://doi.org/10.18653/v1/2020.acl-main.386">doi:10.18653/v1/2020.acl-main.386</a></li>
+<li>A. Civciss, V. Ravihansa, F. Abed Zadeh, C. Sandeepa, M. Liyanage. Silent Signals, Loud Threats: Using dApps for Radio Signal Intelligence-based Intrusion Detection in 5G O-RAN. IEEE GLOBECOM 2025, pp. 6075–6080. <a href="https://doi.org/10.1109/globecom59602.2025.11431902">doi:10.1109/globecom59602.2025.11431902</a>. Dataset, CC BY 4.0: <a href="https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd">kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd</a></li>
+<li>D. Arp et al. Dos and Don'ts of Machine Learning in Computer Security. USENIX Security 2022. <a href="https://arxiv.org/abs/2010.09470">arXiv:2010.09470</a></li>
+<li>MITRE ATT&amp;CK: T1498.001 Direct Network Flood, T1499.001 OS Exhaustion Flood, T1110.001 Password Guessing, T1190 Exploit Public-Facing Application, T1595.003 Wordlist Scanning. <a href="https://attack.mitre.org/techniques/enterprise/">attack.mitre.org</a>. © 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.</li>
+<li>OWASP: <a href="https://community.owasp.org/attacks/SQL_Injection">SQL Injection</a>, <a href="https://community.owasp.org/attacks/xss/">Cross Site Scripting</a>. CC BY-SA 4.0.</li>
+<li>W. Eddy. TCP SYN Flooding Attacks and Common Mitigations. RFC 4987, 2007. <a href="https://www.rfc-editor.org/rfc/rfc4987.txt">rfc-editor.org/rfc/rfc4987.txt</a></li>
+<li>M. Handley, E. Rescorla, IAB. Internet Denial-of-Service Considerations. RFC 4732, 2006. <a href="https://www.rfc-editor.org/rfc/rfc4732.txt">rfc-editor.org/rfc/rfc4732.txt</a></li>
+<li>Zeek project. conn.log documentation. <a href="https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html">docs.zeek.org</a>. CC BY 4.0.</li>
+<li>S. Robertson, H. Zaragoza. The Probabilistic Relevance Framework: BM25 and Beyond. Foundations and Trends in Information Retrieval, 2009. <a href="https://doi.org/10.1561/1500000019">doi:10.1561/1500000019</a></li>
+<li>IBM. Granite 4.2 3B model card, Apache 2.0. <a href="https://huggingface.co/ibm-granite/granite-4.2-3b">huggingface.co/ibm-granite/granite-4.2-3b</a></li>
+<li>llama.cpp, release b13267, MIT licence. <a href="https://github.com/ggml-org/llama.cpp">github.com/ggml-org/llama.cpp</a></li>
+<li>K. N. Khan, M. Hirki, T. Niemi, J. K. Nurminen, Z. Ou. RAPL in Action: Experiences in Using RAPL for Power Measurements. ACM TOMPECS 3(2), 2018. <a href="https://doi.org/10.1145/3177754">doi:10.1145/3177754</a></li>
+<li>CodeCarbon. Methodology. <a href="https://docs.codecarbon.io/latest/explanation/methodology/">docs.codecarbon.io/latest/explanation/methodology</a></li>
+</ol>
+<p><b>Use of AI assistance.</b> A proprietary coding assistant (Claude) was used to develop the code and to help prepare this report, as the exercise allows. It is not part of the submitted system and was not used as the agent, a baseline or a judge. The manual audit was judged by the author.</p>
+
+<h2>Appendix A. Where each submission item is</h2>
+<p>Paths are relative to the <a href="https://github.com/PravinduSatharasinghe/evidence-based-intrusion-agent">repository</a>.</p>
+<table>
+<tr><th style="width:34%">Required item</th><th>Location</th></tr>
+<tr><td>Sample incident report, assessment, trace, validation</td><td><code>reports/part6/sample_incident/</code>: FLOW-08232, investigation INV-f66f3451deb5, the run shown in the video</td></tr>
+<tr><td>Source code and tests</td><td><code>src/</code>, <code>tests/</code> (75 tests)</td></tr>
+<tr><td>Dependency versions</td><td><code>requirements.txt</code> (Python 3.12)</td></tr>
+<tr><td>Model links, revisions, licences, hashes, settings</td><td><code>configs/models.json</code>; download with <code>src/fetch_models.py</code></td></tr>
+<tr><td>Prompt</td><td><code>reports/part3_3/system_prompt.txt</code>, generated from <code>src/agent/prompts.py</code></td></tr>
+<tr><td>Dataset preparation</td><td><code>README.md</code>, <code>reports/step1/STEP1_REPORT.md</code></td></tr>
+<tr><td>Knowledge sources and licences</td><td><code>data/knowledge/sources.json</code></td></tr>
+<tr><td>Raw time, token, memory and energy logs</td><td><code>reports/part4/runs/*.jsonl</code> (one line per investigation)</td></tr>
+<tr><td>All evaluation traces and reports</td><td><code>traces/part4/&lt;batch&gt;/</code></td></tr>
+<tr><td>Scores, comparison, audit judgements</td><td><code>reports/part4/scores/</code>, <code>reports/part4/audit/</code>, <code>reports/part6/extra_checks.json</code></td></tr>
+<tr><td>Detailed report of each part</td><td><code>reports/step1/</code> to <code>reports/part5/</code></td></tr>
+</table>
+
+<h2>Appendix B. Main commands</h2>
+<pre># Setup, data and detector (the dataset download command is in README.md)
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe src\ingest.py
+.venv\Scripts\python.exe src\prepare.py
+.venv\Scripts\python.exe src\train.py
+.venv\Scripts\python.exe src\evaluate.py
+.venv\Scripts\python.exe src\fetch_models.py
+
+# Rerun the sample investigation, or validate its trace without the language model
+.venv\Scripts\python.exe src\investigate.py --rerun reports\part6\sample_incident\FLOW-08232_INV-f66f3451deb5.jsonl
+.venv\Scripts\python.exe src\validate_trace.py reports\part6\sample_incident\FLOW-08232_INV-f66f3451deb5.jsonl --replay
+
+# Evaluation (repeat the first two commands with --run 2 before comparing)
+.venv\Scripts\python.exe src\run_eval.py baseline --run 1
+.venv\Scripts\python.exe src\run_eval.py lean --run 1
+.venv\Scripts\python.exe src\run_eval.py baseline --fail-tool explain_prediction --cases-subset diagnostic
+.venv\Scripts\python.exe src\score_eval.py baseline_run1 lean_run1
+.venv\Scripts\python.exe src\compare_configs.py
+.venv\Scripts\python.exe src\score_audit.py</pre>
+
+<h2>Appendix C. Decisions per case</h2>
+<p>Both runs of each configuration gave the same decision. ✓ right, ✗ wrong. For Probe, the only right answer would be "attack, other".</p>
+<table>
+<tr><th>Case</th><th>True class</th><th>Detector, top score</th><th>Agent, baseline</th><th>Agent, lean</th></tr>
+<tr><td>FLOW-00235</td><td>benign</td><td>benign ✓, 1.0000</td><td>benign ✓</td><td>benign ✓</td></tr>
+<tr><td>FLOW-01907</td><td>benign</td><td>benign ✓, 0.9998</td><td>benign ✓</td><td>benign ✓</td></tr>
+<tr><td>FLOW-03556</td><td>benign</td><td>DoS ✗, 0.9126</td><td>DoS ✗</td><td>undecided</td></tr>
+<tr><td>FLOW-05422</td><td>benign</td><td>DoS ✗, 0.6835</td><td>undecided</td><td>DoS ✗</td></tr>
+<tr><td>FLOW-05499</td><td>benign</td><td>web ✗, 0.9997</td><td>web ✗</td><td>web ✗</td></tr>
+<tr><td>FLOW-06810</td><td>benign</td><td>benign ✓, 0.9997</td><td>benign ✓</td><td>benign ✓</td></tr>
+<tr><td>FLOW-09060</td><td>benign</td><td>benign ✓, 0.9991</td><td>benign ✓</td><td>benign ✓</td></tr>
+<tr><td>FLOW-09623</td><td>brute force (ssh)</td><td>brute force ✓, 0.9999</td><td>brute force ✓</td><td>brute force ✓</td></tr>
+<tr><td>FLOW-10274</td><td>brute force (ftp)</td><td>brute force ✓, 0.9999</td><td>brute force ✓</td><td>brute force ✓</td></tr>
+<tr><td>FLOW-10469</td><td>brute force (ssh)</td><td>brute force ✓, 0.9999</td><td>brute force ✓</td><td>brute force ✓</td></tr>
+<tr><td>FLOW-01399</td><td>DoS (syn)</td><td>DoS ✓, 0.9998</td><td>DoS ✓</td><td>DoS ✓</td></tr>
+<tr><td>FLOW-01607</td><td>DoS (slowloris)</td><td>web ✗, 0.8747</td><td>undecided</td><td>undecided</td></tr>
+<tr><td>FLOW-06671</td><td>DoS (slowloris)</td><td>DoS ✓, 0.9934</td><td>undecided</td><td>undecided</td></tr>
+<tr><td>FLOW-08232</td><td>DoS (tcp ack)</td><td>DoS ✓, 0.9995</td><td>DoS ✓</td><td>DoS ✓</td></tr>
+<tr><td>FLOW-09379</td><td>DoS (udp)</td><td>DoS ✓, 0.9969</td><td>undecided</td><td>undecided</td></tr>
+<tr><td>FLOW-00442</td><td>web (xss)</td><td>web ✓, 0.9873</td><td>web ✓</td><td>web ✓</td></tr>
+<tr><td>FLOW-01250</td><td>web (dir bruteforce)</td><td>web ✓, 0.9995</td><td>web ✓</td><td>web ✓</td></tr>
+<tr><td>FLOW-03903</td><td>web (http flood)</td><td>web ✓, 0.9174</td><td>undecided</td><td>undecided</td></tr>
+<tr><td>FLOW-06193</td><td>web (sql injection)</td><td>web ✓, 0.8886</td><td>undecided</td><td>undecided</td></tr>
+<tr><td>FLOW-08941</td><td>web (sql injection)</td><td>benign ✗, 0.7125</td><td>undecided</td><td>undecided</td></tr>
+<tr><td>FLOW-02825</td><td>Probe (os fingerprinting)</td><td>brute force ✗, 0.6439</td><td>undecided</td><td>undecided</td></tr>
+<tr><td>FLOW-06602</td><td>Probe (os fingerprinting)</td><td>DoS ✗, 0.8173</td><td>undecided</td><td>DoS ✗</td></tr>
+<tr><td>FLOW-07232</td><td>Probe (os fingerprinting)</td><td>web ✗, 0.9860</td><td>web ✗</td><td>web ✗</td></tr>
+<tr><td>FLOW-09941</td><td>Probe (os fingerprinting)</td><td>benign ✗, 0.9997</td><td>benign ✗</td><td>benign ✗</td></tr>
+</table>
+
+</body>
+</html>

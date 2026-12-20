@@ -3,6 +3,10 @@
 The video shows one live investigation of held-out flow FLOW-08232, run by `src/demo.py`, in at most 5 minutes,
 with on-screen captions and no voice.
 
+**Final video:** https://drive.google.com/file/d/1uYNcPn6lqhfgWojcdlTXCxXKgLSQTvKe/view?usp=sharing (1:23). It is
+shorter than the plan in section 5: instead of a label on each sped-up part, one caption at the start of the
+investigation says that waiting time is cut or sped up and that the real run took about 9.5 minutes.
+
 ## 1. What the brief asks, and where it appears
 
 | Brief (Part 5) | Demo step | On screen |
@@ -91,7 +95,7 @@ it is **not installed** on this laptop.
 | 2:08–2:12 | Fourth LLM step | ×8 | ▶▶ ×8 |
 | 2:12–2:27 | CALL … retrieve_knowledge, E4 | 1× | Tool 4, knowledge search: RFC 4732 passages on DoS, with IDs and sources. |
 | 2:27–2:42 | Final LLM step (240 s) | ×16 | The agent writes its assessment: 740 tokens on a 4-core CPU. ▶▶ ×16 |
-| 2:42–2:47 | "Finished" line | 1× | 4 tool calls, 5 LLM calls, about 6 minutes. |
+| 2:42–2:47 | "Finished" line | 1× | 4 tool calls, 5 LLM calls, in the real time printed on the "Finished" line (571.7 s, about 9.5 minutes, in the recorded run; 372.8 s in the quieter test run). |
 | 2:47–3:45 | Step 4, scrolled | 1× | Decision: attack / DoS. Each finding cites its evidence ID; the passages are cited by ID and source. Then: classifier score ≠ assessment certainty. Alternatives and limitations stated. Response: contain, in proportion. |
 | 3:45–4:10 | Step 5: validation | 1× | Validation from the trace alone: 13/13 checks, including a replay of every tool call. |
 | 4:10–4:40 | Step 5: resources | 1× | Energy measured with RAPL counters. Lean configuration: −20% time and energy, same quality scores. |

@@ -1,6 +1,12 @@
 ﻿# Evidence-based network intrusion investigation agent
 
-Code exercise on NetsLab-5GORAN-IDD. Done so far:
+Code exercise on NetsLab-5GORAN-IDD. **Start here:**
+
+- **[Main report (PDF)](reports/part6/REPORT.pdf)**
+- [Demonstration video](https://drive.google.com/file/d/1uYNcPn6lqhfgWojcdlTXCxXKgLSQTvKe/view?usp=sharing) (1:23) and its [recording guide](reports/part5/VIDEO_GUIDE.md)
+- Sample incident: [report](reports/part6/sample_incident/FLOW-08232_INV-f66f3451deb5.report.md), [assessment](reports/part6/sample_incident/FLOW-08232_INV-f66f3451deb5.assessment.json), [execution trace](reports/part6/sample_incident/FLOW-08232_INV-f66f3451deb5.jsonl), [validation](reports/part6/sample_incident/FLOW-08232_INV-f66f3451deb5.validation.json)
+
+Detailed report of each part:
 
 - [Data preparation and detector training](reports/step1/STEP1_REPORT.md)
 - [Detector evaluation](reports/part1_2/PART1_2_REPORT.md)
@@ -11,7 +17,6 @@ Code exercise on NetsLab-5GORAN-IDD. Done so far:
 - [Grounded justification](reports/part3_2/PART3_2_REPORT.md)
 - [Final assessment and incident report](reports/part3_3/PART3_3_REPORT.md)
 - [Evaluation: quality and efficiency](reports/part4/PART4_REPORT.md)
-- [Demonstration video guide](reports/part5/VIDEO_GUIDE.md)
 
 ## Setup (Windows, Python 3.12)
 
@@ -121,8 +126,25 @@ One live investigation of a held-out flow, shown in five steps: environment, cas
 their evidence, final assessment, then validation and resource use. `--pause` waits for Enter before each step.
 The recording guide is `reports/part5/VIDEO_GUIDE.md`.
 
+The [video](https://drive.google.com/file/d/1uYNcPn6lqhfgWojcdlTXCxXKgLSQTvKe/view?usp=sharing) shows run
+`INV-f66f3451deb5`. Its waiting time is cut or sped up; the investigation really took 571.7 s (about 9.5 minutes).
+The full trace, assessment, incident report and validation are in `traces/demo/FLOW-08232_INV-f66f3451deb5.*`.
+
 ```powershell
 .venv\Scripts\python.exe src\demo.py FLOW-08232 --pause
+```
+
+## Report (Part 6)
+
+`extra_checks.py` computes three checks made after the evaluation (order of tool calls, the abstention rule without
+the LLM, impossible packet sizes). `build_report.py` draws Figure 2 and prints `report.html` to `REPORT.pdf` with
+Microsoft Edge. The sample incident is a copy of the run in the video. Rerun it, or check its trace without the LLM:
+
+```powershell
+.venv\Scripts\python.exe reports\part6\extra_checks.py
+.venv\Scripts\python.exe reports\part6\build_report.py
+.venv\Scripts\python.exe src\investigate.py --rerun reports\part6\sample_incident\FLOW-08232_INV-f66f3451deb5.jsonl
+.venv\Scripts\python.exe src\validate_trace.py reports\part6\sample_incident\FLOW-08232_INV-f66f3451deb5.jsonl --replay
 ```
 
 ## Dataset citation
